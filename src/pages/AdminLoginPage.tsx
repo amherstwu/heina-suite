@@ -161,16 +161,16 @@ export function AdminLoginPage() {
   const locked = lockState.locked
   const isMc = brand.id === 'mcurator'
   const codeCls = isMc
-    ? 'rounded bg-[#dceae4] px-1 text-[#1a2e28]'
+    ? 'rounded bg-[#e9f2ec] px-1 text-[#172b24]'
     : 'rounded bg-violet-100 px-1 text-violet-800'
   const linkCls = isMc
-    ? 'font-medium text-[#2a4f44] underline-offset-2 hover:text-[#3d6b5c] hover:underline'
+    ? 'font-medium text-[#1b4232] underline-offset-2 hover:text-[#245540] hover:underline'
     : 'font-medium text-violet-600 underline-offset-2 hover:text-violet-500 hover:underline'
   const inputFocus = isMc
-    ? 'focus:border-[#7ab8a4] focus:ring-2 focus:ring-[#c8ebe0]'
+    ? 'focus:border-[#8ccfa8] focus:ring-2 focus:ring-[#e9f2ec]'
     : 'focus:border-violet-400 focus:ring-2 focus:ring-violet-200'
   const tipBox = isMc
-    ? 'mb-4 rounded-xl border border-[#3d6b5c]/25 bg-[#dceae4]/70 px-3 py-2.5 text-xs leading-relaxed text-[#1a2e28]'
+    ? 'mb-4 rounded-xl border border-[#245540]/25 bg-[#e9f2ec]/70 px-3 py-2.5 text-xs leading-relaxed text-[#172b24]'
     : 'mb-4 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2.5 text-xs leading-relaxed text-violet-900/90'
 
   return (
@@ -197,7 +197,7 @@ export function AdminLoginPage() {
               alt=""
               className={
                 isMc
-                  ? 'mb-4 h-14 w-14 rounded-2xl object-cover ring-1 ring-[#7ab8a4]/55'
+                  ? 'mb-4 h-14 w-14 rounded-2xl object-cover ring-1 ring-[#245540]/35'
                   : 'mb-4 h-14 w-14 rounded-2xl object-cover ring-1 ring-emerald-300/50'
               }
             />
@@ -205,12 +205,12 @@ export function AdminLoginPage() {
             <div
               className={
                 isMc
-                  ? 'mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#dceae4] ring-1 ring-[#7ab8a4]/50'
+                  ? 'mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e9f2ec] ring-1 ring-[#8ccfa8]/50'
                   : 'mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-200/60 ring-1 ring-violet-300/50'
               }
             >
               <Shield
-                className={isMc ? 'h-7 w-7 text-[#3d6b5c]' : 'h-7 w-7 text-violet-600'}
+                className={isMc ? 'h-7 w-7 text-[#245540]' : 'h-7 w-7 text-violet-600'}
                 strokeWidth={1.75}
               />
             </div>
@@ -234,13 +234,13 @@ export function AdminLoginPage() {
         <Card
           className={
             isMc
-              ? 'mc-login-card !border-[#3d6b5c]/20 !bg-white/90 !p-6 shadow-xl backdrop-blur-xl'
+              ? 'mc-login-card !border-[#245540]/20 !bg-white/90 !p-6 shadow-xl backdrop-blur-xl'
               : '!border-violet-200/80 !bg-white/90 !p-6 shadow-xl shadow-violet-200/30 backdrop-blur-xl'
           }
         >
           <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700">
             <Lock
-              className={isMc ? 'h-4 w-4 text-[#3d6b5c]' : 'h-4 w-4 text-violet-500'}
+              className={isMc ? 'h-4 w-4 text-[#245540]' : 'h-4 w-4 text-violet-500'}
               strokeWidth={1.75}
             />
             {setupMode ? '首次使用：建立管理密碼' : '管理員登入'}

@@ -10,18 +10,19 @@
 
 與 Heina 共用程式碼；以 `VITE_BRAND=mcurator`（或 `vite --mode mcurator`）建置，**本機儲存鍵、後台 session、優惠券碼、預設文案** 皆與 Heina 隔離，可同瀏覽器並存兩套預覽資料。
 
-## 視覺（Field Curator）
+## 視覺（對齊 MCurator-App）
 
-MCurator 使用獨立配色與字體（`html[data-brand="mcurator"]` + `src/brand/mcuratorTheme.css`），與 Heina 粉色手帳／靛紫商城分離：
+配色與字體來自 **MCurator-App**（`token-spec.md` / `mco/tokens.css` / museum landing），掛在 `html[data-brand="mcurator"]` + `src/brand/mcuratorTheme.css`：
 
 | Token | 用途 |
 |-------|------|
-| `#3d6b5c` / `#7ab8a4` / `#c8ebe0` | 主色、霧綠、標記漸層（對齊 logo） |
-| `#1a2e28` / `#eef2ef` | 墨色字、頁面底 |
-| `#a8893f` | 礦物黃銅強調（CTA／點綴） |
-| Fraunces + Noto Sans TC | 標題／內文 |
+| `#245540` / `#8ccfa8` / `#e9f2ec` | 主色、霧綠、soft（workspace light） |
+| `#172b24` / `#f5f7f6` | 墨色字、頁面底 |
+| `#8a6d1f` / `#d8b26e` | 金銅強調（light / museum night） |
+| `#05080a` / `#8fd6b0` | 行銷／商城夜間底與 museum accent |
+| Instrument Serif + Inter / Noto | 標題／內文（同 App `UI.html`） |
 
-後台預設殼層與 `colorPreset=default` 在 mcurator 建置下改走森林策展色，不沿用馬卡龍粉。
+品牌圖：`public/brand/mcurator-mark-app.jpg`、lockup green light/dark（自 `sat-marketplace/public/brand`）。行銷圖：`src/assets/marketing/mcurator/gas/*`（田野／標本／herbarium 素材）。
 
 ## 本機開發
 

@@ -53,10 +53,21 @@ export const brandGuideImages = isMc
       exchangeRate: heinaGuideFx,
     }
 
-export const brandLogoUrl = isMc ? `${import.meta.env.BASE_URL}brand/mcurator-logo.svg` : ''
+/** Official MCurator-App mark (stone M / fossil). Prefer square mark for chrome. */
+export const brandLogoUrl = isMc ? `${import.meta.env.BASE_URL}brand/mcurator-mark-app.jpg` : ''
+
+/** Stacked lockup for light surfaces (optional marketing). */
+export const brandLockupLightUrl = isMc
+  ? `${import.meta.env.BASE_URL}brand/mcurator-lockup-green-light.jpg`
+  : ''
+
+/** Stacked lockup for dark / night surfaces. */
+export const brandLockupDarkUrl = isMc
+  ? `${import.meta.env.BASE_URL}brand/mcurator-lockup-green-dark.jpg`
+  : ''
 
 export const brandFaviconUrl = isMc
-  ? `${import.meta.env.BASE_URL}favicon-mcurator.svg`
+  ? `${import.meta.env.BASE_URL}favicon-mcurator.png`
   : `${import.meta.env.BASE_URL}favicon.svg`
 
 export const brandMarkLetter = isMc ? 'M' : 'H'

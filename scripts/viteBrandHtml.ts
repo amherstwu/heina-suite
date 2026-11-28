@@ -12,7 +12,7 @@ const HEINA_FONTS =
   'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap'
 
 const MCURATOR_FONTS =
-  'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap'
+  'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap'
 
 const BRANDS: Record<string, BrandTitles> = {
   heina: {
@@ -24,7 +24,7 @@ const BRANDS: Record<string, BrandTitles> = {
   mcurator: {
     documentTitle: 'MCurator — 代購 · 現購商城 · 團購 · HelpMeBuy Pro',
     gasDocumentTitle: 'HelpMeBuy Pro MCurator — 團務後台',
-    themeColor: '#3d6b5c',
+    themeColor: '#245540',
     fontsHref: MCURATOR_FONTS,
   },
 }
@@ -44,18 +44,20 @@ export function brandHtmlPlugin(mode: string) {
   const brandId = resolveBrandIdFromEnv(mode, process.env)
   const titles = BRANDS[brandId] || BRANDS.heina
   const favicon =
-    brandId === 'mcurator' ? '%BASE_URL%favicon-mcurator.svg' : '%BASE_URL%favicon.svg'
+    brandId === 'mcurator' ? '%BASE_URL%favicon-mcurator.png' : '%BASE_URL%favicon.svg'
   return {
     name: 'brand-html-title',
     transformIndexHtml(html: string, ctx: { filename?: string; path?: string }) {
       const isGas = String(ctx?.filename || ctx?.path || '').includes('gas-app-entry')
       const title = isGas ? titles.gasDocumentTitle : titles.documentTitle
       const faviconHref = favicon.replace('%BASE_URL%', '/')
+      const faviconAbs = faviconHref.startsWith('/') ? faviconHref : `/${faviconHref}`
+      const faviconType = brandId === 'mcurator' ? 'image/png' : 'image/svg+xml'
       return html
         .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
         .replace(
-          /href="(?:%BASE_URL%)?\/?favicon[^"]*"/,
-          `href="${faviconHref.startsWith('/') ? faviconHref : `/${faviconHref}`}"`,
+          /<link rel="icon"[^>]*>/,
+          `<link rel="icon" type="${faviconType}" href="${faviconAbs}" />`,
         )
         .replace(
           /<meta name="theme-color" content="[^"]*"\s*\/>/,

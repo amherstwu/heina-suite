@@ -82,6 +82,6 @@ export function useApplyVisualTheme() {
     root.classList.toggle('theme-dark', theme !== 'light')
 
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', isMc ? '#3d6b5c' : shell.bg)
+    if (meta) meta.setAttribute('content', isMc ? '#245540' : shell.bg)
   }, [settings])
 }

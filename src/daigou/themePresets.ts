@@ -64,32 +64,32 @@ export const LIGHT_SHELL = {
   danger: '#e87890',
 }
 
-/** MCurator 深色殼：夜間標本櫃 */
+/** MCurator 深色殼 — MCurator-App workspace dark */
 export const MCURATOR_DARK_SHELL = {
-  bg: '#0f1915',
-  surface: '#16241e',
-  surfaceRaised: '#1e3028',
-  card: '#243832',
-  text: '#e8f0eb',
-  textSecondary: '#a8c4b8',
-  textMuted: '#7a958a',
-  success: '#7ab8a4',
-  warning: '#d4bc74',
+  bg: '#0f1613',
+  surface: '#16201b',
+  surfaceRaised: '#1b2721',
+  card: '#213029',
+  text: '#e7eeea',
+  textSecondary: '#c9d6cf',
+  textMuted: '#a9b8b0',
+  success: '#8ccfa8',
+  warning: '#d8b56d',
   danger: '#d08080',
 }
 
-/** MCurator 淺色殼：田野策展 */
+/** MCurator 淺色殼 — MCurator-App workspace light */
 export const MCURATOR_LIGHT_SHELL = {
-  bg: '#eef2ef',
-  surface: '#f7faf8',
+  bg: '#f5f7f6',
+  surface: '#ffffff',
   surfaceRaised: '#ffffff',
-  card: '#fcfdfc',
-  text: '#1a2e28',
-  textSecondary: '#3a524a',
-  textMuted: '#6a7f76',
-  success: '#3d6b5c',
-  warning: '#a8893f',
-  danger: '#b54a4a',
+  card: '#ffffff',
+  text: '#172b24',
+  textSecondary: '#3d5249',
+  textMuted: '#61736b',
+  success: '#245540',
+  warning: '#8a6d1f',
+  danger: '#b42318',
 }
 
 export const CHROME_DARK = {
@@ -111,28 +111,28 @@ export const CHROME_LIGHT = {
 }
 
 export const MCURATOR_CHROME_DARK = {
-  border: 'rgba(200, 235, 224, 0.12)',
-  borderFaint: 'rgba(200, 235, 224, 0.07)',
-  hoverBg: 'rgba(61, 107, 92, 0.18)',
-  activeBg: 'rgba(61, 107, 92, 0.28)',
+  border: 'rgba(180, 220, 200, 0.14)',
+  borderFaint: 'rgba(180, 220, 200, 0.08)',
+  hoverBg: 'rgba(140, 207, 168, 0.14)',
+  activeBg: 'rgba(140, 207, 168, 0.22)',
   insetLine: 'rgba(255, 255, 255, 0.04)',
-  cardTopLine: 'rgba(200, 235, 224, 0.18)',
+  cardTopLine: 'rgba(143, 214, 176, 0.2)',
 }
 
 export const MCURATOR_CHROME_LIGHT = {
-  border: 'rgba(45, 79, 68, 0.16)',
-  borderFaint: 'rgba(45, 79, 68, 0.1)',
-  hoverBg: 'rgba(61, 107, 92, 0.1)',
-  activeBg: 'rgba(61, 107, 92, 0.18)',
+  border: 'rgba(36, 85, 64, 0.16)',
+  borderFaint: 'rgba(36, 85, 64, 0.1)',
+  hoverBg: 'rgba(36, 85, 64, 0.1)',
+  activeBg: 'rgba(36, 85, 64, 0.18)',
   insetLine: 'rgba(255, 255, 255, 0.7)',
-  cardTopLine: 'rgba(200, 235, 224, 0.55)',
+  cardTopLine: 'rgba(233, 242, 236, 0.85)',
 }
 
-/** MCurator 預設強調色（覆蓋馬卡龍 default） */
+/** MCurator 預設強調色 — App primary / mint / soft */
 export const MCURATOR_DEFAULT_ACCENT: AccentSet = {
-  primary: '#3d6b5c',
-  secondary: '#7ab8a4',
-  highlight: '#c8ebe0',
+  primary: '#245540',
+  secondary: '#8ccfa8',
+  highlight: '#e9f2ec',
 }
 
 export function resolveAccentColors(
