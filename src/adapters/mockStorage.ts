@@ -1,8 +1,10 @@
+import { brandStorage } from '../brand'
+
 const KEYS = {
-  groupbuy: 'heina_suite_gb_v1',
-  ledger: 'heina_suite_ledger_v1',
-  preorder: 'heina_suite_preorder_v1',
-  storefrontCatalog: 'heina.storefront.catalog',
+  groupbuy: brandStorage.groupbuy,
+  ledger: brandStorage.ledger,
+  preorder: brandStorage.preorder,
+  storefrontCatalog: brandStorage.storefrontCatalog,
 } as const
 
 export function loadJson<T>(key: string, fallback: T): T {

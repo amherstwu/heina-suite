@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
+import { brandStorage } from '../brand'
 
 /** 後台版面：自動依螢幕，或可強制網站版／手機版（與顧客前台分開儲存） */
 export type AdminLayoutMode = 'auto' | 'desktop' | 'mobile'
 
-const STORAGE_KEY = 'heina.admin.layoutMode'
+const STORAGE_KEY = brandStorage.adminLayoutMode
 
 function modeFromSearch(): AdminLayoutMode | null {
   if (typeof window === 'undefined') return null

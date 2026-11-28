@@ -7,25 +7,13 @@ import type {
 } from '../../api/types'
 import { parseSocialIconSlots } from './portalSocialIcons'
 import { parseTeachCards } from './portalTeachCards'
-import {
-  HEINA_COMMUNITY_LINE_URL,
-  HEINA_INSTAGRAM_URL,
-  HEINA_OFFICIAL_LINE_URL,
-  HEINA_PORTAL_ABOUT_DEFAULT,
-  HEINA_PORTAL_OFFICIAL_INFO_DEFAULT,
-  HEINA_THREADS_URL,
-} from '../../daigou/heinaPublicCopy'
+import { portalFallback, publicCopy } from '../../brand'
 import { HEINA_GUIDE_INFOGRAPHICS } from './heinaGuideInfographicData'
 
 export const HOME_OPEN_GROUP_PIN_LIMIT = 3
 
 const PORTAL_FALLBACK: PortalConfig = {
-  title: 'Heina訂單自助查詢',
-  intro: '輸入您的社群暱稱，即可快速查看訂單、付款與出貨狀態。',
-  websiteUrl: '',
-  groupUrl: '',
-  extraNote: '付款後請回傳後五碼；金額疑問請先聯絡代購主再匯款。',
-  lookupDesc: '請輸入在社群裡的名字。若有改名或無法查詢請私訊官方 LINE。查單密碼為 4 位數字，可自行修改。',
+  ...portalFallback,
 }
 
 function parseJsonArray<T>(raw: unknown): T[] | undefined {
@@ -45,7 +33,7 @@ function parseAnnouncements(raw: unknown): PortalAnnouncement[] | undefined {
   return parseJsonArray<PortalAnnouncement>(raw)
 }
 
-/** 合併試算表／GAS 回傳的 portal（可多欄位），缺值時使用 Heina Shop 顧客專區預設文案 */
+/** 合併試算表／GAS 回傳的 portal（可多欄位），缺值時使用目前品牌顧客專區預設文案 */
 export function normalizePortal(raw: unknown): PortalConfig {
   const o = typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {}
   const announcements = parseAnnouncements(o.announcements)
@@ -91,13 +79,23 @@ export function normalizePortal(raw: unknown): PortalConfig {
     socialIconSlots: parseSocialIconSlots(o.socialIconSlots),
     teachCards: parseTeachCards(o.teachCards),
   }
-  if (!String(merged.lineFriendUrl || '').trim()) merged.lineFriendUrl = HEINA_OFFICIAL_LINE_URL
-  if (!String(merged.serviceUrl || '').trim()) merged.serviceUrl = HEINA_OFFICIAL_LINE_URL
-  if (!String(merged.groupUrl || '').trim()) merged.groupUrl = HEINA_COMMUNITY_LINE_URL
-  if (!String(merged.instagramUrl || '').trim()) merged.instagramUrl = HEINA_INSTAGRAM_URL
-  if (!String(merged.threadsUrl || '').trim()) merged.threadsUrl = HEINA_THREADS_URL
-  if (!String(merged.officialInfo || '').trim()) merged.officialInfo = HEINA_PORTAL_OFFICIAL_INFO_DEFAULT
-  if (!String(merged.about || '').trim()) merged.about = HEINA_PORTAL_ABOUT_DEFAULT
+  if (!String(merged.lineFriendUrl || '').trim() && publicCopy.officialLineUrl) {
+    merged.lineFriendUrl = publicCopy.officialLineUrl
+  }
+  if (!String(merged.serviceUrl || '').trim() && publicCopy.officialLineUrl) {
+    merged.serviceUrl = publicCopy.officialLineUrl
+  }
+  if (!String(merged.groupUrl || '').trim() && publicCopy.communityLineUrl) {
+    merged.groupUrl = publicCopy.communityLineUrl
+  }
+  if (!String(merged.instagramUrl || '').trim() && publicCopy.instagramUrl) {
+    merged.instagramUrl = publicCopy.instagramUrl
+  }
+  if (!String(merged.threadsUrl || '').trim() && publicCopy.threadsUrl) {
+    merged.threadsUrl = publicCopy.threadsUrl
+  }
+  if (!String(merged.officialInfo || '').trim()) merged.officialInfo = publicCopy.portalOfficialInfoDefault
+  if (!String(merged.about || '').trim()) merged.about = publicCopy.portalAboutDefault
   return merged
 }
 

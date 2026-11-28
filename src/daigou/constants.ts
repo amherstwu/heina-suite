@@ -17,14 +17,13 @@ import type {
   TransactionType,
 } from './types'
 
-/** 產品線（頂欄、文件標題、匯出檔說明） */
-export const APP_BRAND_CORE = 'HelpMeBuy Pro'
-/** 賣場／店家品牌，與 Pro 並列於同一列 */
-export const APP_BRAND_SHOP = 'Heina shop'
-/** 完整主標（單行展示用） */
-export const APP_NAME = `${APP_BRAND_CORE} ${APP_BRAND_SHOP}`
-/** 副標：營運定位 */
-export const APP_SUB = 'Daigou OS · 日貨代購團務'
+/** 產品線／賣場品牌（依 VITE_BRAND：heina｜mcurator） */
+export {
+  APP_BRAND_CORE,
+  APP_BRAND_SHOP,
+  APP_NAME,
+  APP_SUB,
+} from '../brand'
 
 export const SPOT_STATUS_LABEL: Record<SpotListingStatus, string> = {
   on_sale: '上架中',

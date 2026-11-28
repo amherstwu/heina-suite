@@ -1,13 +1,7 @@
 import type { PortalAnnouncement, PortalConfig, PortalFaqItem, PortalProcessStep } from '../../api/types'
+import { footerStats } from '../../brand'
 
-export const FOOTER_STATS = {
-  todayViews: 392,
-  monthViews: 13292,
-  designerLine: '本網頁由 Heina Shop 設計與維護',
-  /** 若無統編可留空字串，頁尾將隱藏該行 */
-  taxId: '',
-  copyright: '© 2026 Heina Shop. All Rights Reserved.',
-} as const
+export const FOOTER_STATS = footerStats
 
 export const DEFAULT_ANNOUNCEMENTS: PortalAnnouncement[] = [
   {

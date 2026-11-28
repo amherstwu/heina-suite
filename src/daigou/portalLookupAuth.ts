@@ -11,7 +11,7 @@ export function isValidLookupPin(pin: string): boolean {
 
 /**
  * 客人資料上已存的 4 碼。未設定則回傳空字串。
- * 正式站的預設查單密碼只放在 Apps Script 指令碼屬性 HEINA_LOOKUP_PIN，不進前端。
+ * 正式站的預設查單密碼只放在 Apps Script 指令碼屬性（HEINA_LOOKUP_PIN 或 MCURATOR_LOOKUP_PIN），不進前端。
  */
 export function effectiveLookupPin(raw: string | undefined | null): string {
   const pin = normalizeLookupPin(raw ?? '')

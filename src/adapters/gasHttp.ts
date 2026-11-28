@@ -1,6 +1,7 @@
 import type { UnifiedClient } from '../api/client'
 import type { UnifiedRequest } from '../api/types'
 import { attachAdminToken } from '../auth/attachAdminToken'
+import { brand } from '../brand'
 import { gasWebAppUrl, hasRemoteGas } from '../config/gasEndpoint'
 
 export { hasRemoteGas }
@@ -49,7 +50,7 @@ async function postCall<T>(url: string, req: UnifiedRequest): Promise<T> {
 
 function jsonpCall<T>(url: string, req: UnifiedRequest): Promise<T> {
   const payload = JSON.stringify(req)
-  const callback = `heina_cb_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`
+  const callback = `${brand.jsonpCallbackPrefix}${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`
   const joiner = url.includes('?') ? '&' : '?'
   const src = `${url}${joiner}callback=${encodeURIComponent(callback)}&payload=${encodeURIComponent(payload)}`
   if (src.length > 7000) {

@@ -16,6 +16,7 @@ import {
   DEFAULT_ADMIN_LOGIN_MAX_ATTEMPTS,
 } from '../auth/adminDefaults'
 import { clearLoginLock, getLoginLockState, recordFailedLogin } from '../auth/adminFirewall'
+import { brand } from '../brand'
 import { APP_NAME } from '../daigou/constants'
 import { useApi } from '../context/useApi'
 import { hasRemoteGas } from '../config/gasEndpoint'
@@ -205,7 +206,8 @@ export function AdminLoginPage() {
 
           {remote && !setupMode ? (
             <p className="mb-4 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2.5 text-xs leading-relaxed text-violet-900/90">
-              管理密碼由 Apps Script 驗證，不會寫在這個網站裡。若尚未設定，請到指令碼屬性新增 HEINA_ADMIN_PASSWORD。
+              管理密碼由 Apps Script 驗證，不會寫在這個網站裡。若尚未設定，請到指令碼屬性新增{' '}
+              {brand.secretsPrefix}ADMIN_PASSWORD。
             </p>
           ) : null}
 

@@ -16,5 +16,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["vite.config.ts", "vite.config.gas.ts", "scripts/**/*.mjs"]
+  "include": ["vite.config.ts", "vite.config.gas.ts", "scripts/viteBrandHtml.ts", "scripts/**/*.mjs"]
 }
