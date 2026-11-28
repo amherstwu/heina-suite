@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { HEINA_OFFICIAL_LINE_URL } from '../../daigou/heinaPublicCopy'
 import { APP_BRAND_SHOP } from '../../daigou/constants'
+import { brandCoupons } from '../../brand'
 import { PORTAL_MARKETING_IMAGES } from '../customer-portal/portalMarketingImages'
 import { usePortalLayoutMode } from '../customer-portal/portalLayoutPreference'
 import { usePublicCatalog } from '../../storefront/usePublicCatalog'
@@ -92,14 +93,15 @@ export function PublicHomePage() {
           <div>
             <span className="mkt-badge">
               <Sparkles size={14} />
-              日本動漫週邊代購
+              代購 · 現購 · 團購
             </span>
             <h1>
               {APP_BRAND_SHOP}
               <span>連線現貨 · 預購 · 一站查物流</span>
             </h1>
             <p className="mkt-hero-lead">
-              從連線喊單到回國出貨，Heina 把日本動漫、雜貨與零食代購變得清楚好跟。現貨可直購，跟團訂單隨時查進度。
+              從連線喊單到回國出貨，{APP_BRAND_SHOP}{' '}
+              把代購、現購商城與團購進度變得清楚好跟。現貨可直購，跟團訂單隨時查進度。
             </p>
             <div className="mkt-cta-row">
               <Link to="/shop" className="mkt-btn-glow">
@@ -110,29 +112,31 @@ export function PublicHomePage() {
                 <Search size={18} />
                 查訂單／物流
               </Link>
-              <a href={HEINA_OFFICIAL_LINE_URL} target="_blank" rel="noreferrer" className="mkt-btn-outline">
-                <MessageCircle size={18} />
-                官方 LINE
-              </a>
+              {HEINA_OFFICIAL_LINE_URL ? (
+                <a href={HEINA_OFFICIAL_LINE_URL} target="_blank" rel="noreferrer" className="mkt-btn-outline">
+                  <MessageCircle size={18} />
+                  官方 LINE
+                </a>
+              ) : null}
             </div>
           </div>
           <div className="mkt-hero-visual">
             <img
               src={PORTAL_MARKETING_IMAGES.hero}
-              alt="日本動漫週邊代購示意"
+              alt={`${APP_BRAND_SHOP} 代購與現貨示意`}
               className="mkt-hero-photo"
               loading="eager"
               decoding="async"
             />
             <div className="mkt-hero-card-stack">
               <div className="mkt-float-card a">
-                <h3>本週連線預告</h3>
-                <p>駿河屋 · 安美 · 零食專賣</p>
+                <h3>本週開團預告</h3>
+                <p>代購連線 · 團購 · 現貨補貨</p>
                 <div className="mkt-float-stat">許願版開放中</div>
               </div>
               <div className="mkt-float-card b">
                 <h3>現貨熱銷</h3>
-                <p>咒術 · 我英 · 排球周邊</p>
+                <p>商城上架精選</p>
                 <div className="mkt-float-stat">{loading ? '…' : `${products.length} 件`}</div>
               </div>
             </div>
@@ -151,7 +155,7 @@ export function PublicHomePage() {
 
       <section className="mkt-section">
         <div className="mkt-section-head">
-          <h2>為什麼跟 Heina？</h2>
+          <h2>為什麼跟 {APP_BRAND_SHOP}？</h2>
           <p>代購不只是買東西——是從喊單、付款到取貨都說清楚的一條龍服務。</p>
         </div>
         <div className="mkt-bento">
@@ -175,7 +179,10 @@ export function PublicHomePage() {
           <Link to="/shop" className="mkt-promo hot">
             <span className="mkt-promo-tag">限時優惠</span>
             <h3>現貨滿千折百</h3>
-            <p>官網購物車輸入優惠碼 HEINA100，現貨商品滿 NT$1,000 現折 $100。</p>
+            <p>
+              官網購物車輸入優惠碼 {brandCoupons[0]?.code || 'SPOT95'}
+              ，現貨商品滿門檻即可折抵。
+            </p>
             <span className="mkt-promo-arrow">
               前往商城 <ArrowRight size={16} />
             </span>
@@ -234,14 +241,16 @@ export function PublicHomePage() {
 
       <section className="mkt-cta-band">
         <h2>準備好了嗎？</h2>
-        <p>無論是搶現貨、跟連線，或查詢手上的訂單，Heina Shop 都在這裡。</p>
+        <p>無論是搶現貨、跟連線，或查詢手上的訂單，{APP_BRAND_SHOP} 都在這裡。</p>
         <div className="mkt-cta-row">
           <Link to="/lookup" className="mkt-btn-glow">
             進入顧客專區
           </Link>
-          <a href={HEINA_OFFICIAL_LINE_URL} target="_blank" rel="noreferrer" className="mkt-btn-outline">
-            聯絡官方 LINE
-          </a>
+          {HEINA_OFFICIAL_LINE_URL ? (
+            <a href={HEINA_OFFICIAL_LINE_URL} target="_blank" rel="noreferrer" className="mkt-btn-outline">
+              聯絡官方 LINE
+            </a>
+          ) : null}
         </div>
       </section>
     </div>

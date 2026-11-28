@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { PortalConfig } from '../../api/types'
+import { APP_BRAND_SHOP } from '../../daigou/constants'
 import {
   HEINA_OFFICIAL_LINE_URL,
   HEINA_PORTAL_HERO_INTRO_DEFAULT,
@@ -34,8 +35,8 @@ export function PortalDesktopHero({ portal }: { portal: PortalConfig }) {
       <div className="kp-desktop-hero-inner">
         <div className="kp-desktop-hero-copy">
           <div className="kp-desktop-hero-badges">
-            <span className="kp-desktop-pill kp-desktop-pill--brand">Heina Shop 顧客專區</span>
-            <span className="kp-desktop-pill">日本代購 · 動漫週邊</span>
+            <span className="kp-desktop-pill kp-desktop-pill--brand">{APP_BRAND_SHOP} 顧客專區</span>
+            <span className="kp-desktop-pill">代購 · 現購 · 團購</span>
           </div>
           <h1 id="kp-desktop-hero-title" className="kp-desktop-hero-title">
             {title}
@@ -70,7 +71,7 @@ export function PortalDesktopHero({ portal }: { portal: PortalConfig }) {
           <div className="kp-desktop-hero-visual">
             <img
               src={PORTAL_MARKETING_IMAGES.hero}
-              alt="日本動漫週邊代購 — 連線喊單與現貨購物示意"
+              alt={`${APP_BRAND_SHOP} 代購與現貨示意`}
               className="kp-desktop-hero-img kp-desktop-hero-img--main"
               width={560}
               height={420}

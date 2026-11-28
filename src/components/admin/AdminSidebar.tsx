@@ -1,5 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Eye, Search, SearchCheck } from 'lucide-react'
+import { APP_BRAND_CORE, APP_BRAND_SHOP, APP_SUB } from '../../daigou/constants'
+import { brandLogoUrl, brandMarkLetter } from '../../brand/assets'
 import { ADMIN_NAV_ITEMS } from '../../shell/adminNavConfig'
 import { AdminLayoutToggle } from '../../shell/AdminLayoutToggle'
 import type { AdminLayoutMode } from '../../layout/adminLayoutPreference'
@@ -47,16 +49,29 @@ export function AdminSidebar({
           )}
         >
           <div className={cx('flex items-center gap-3', collapsed && 'flex-col justify-center gap-2')}>
-            <div
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 via-orange-500 to-orange-600 text-sm font-extrabold tracking-tight text-white shadow-[0_6px_20px_rgba(234,88,12,0.45)] ring-2 ring-white/15"
-              aria-hidden
-            >
-              HM
-            </div>
+            {brandLogoUrl ? (
+              <img
+                src={brandLogoUrl}
+                alt=""
+                className="h-11 w-11 shrink-0 rounded-full object-cover shadow-[0_6px_20px_rgba(61,107,92,0.35)] ring-2 ring-white/15"
+                aria-hidden
+              />
+            ) : (
+              <div
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 via-orange-500 to-orange-600 text-sm font-extrabold tracking-tight text-white shadow-[0_6px_20px_rgba(234,88,12,0.45)] ring-2 ring-white/15"
+                aria-hidden
+              >
+                {brandMarkLetter === 'H' ? 'HM' : brandMarkLetter}
+              </div>
+            )}
             {!collapsed ? (
               <div className="min-w-0 flex-1 pr-2">
-                <div className="truncate text-[15px] font-bold tracking-tight text-ds-text">HelpMeBuy</div>
-                <div className="truncate text-[11px] font-medium text-ds-text-secondary">代購營運後台</div>
+                <div className="truncate text-[15px] font-bold tracking-tight text-ds-text">
+                  {APP_BRAND_CORE}
+                </div>
+                <div className="truncate text-[11px] font-medium text-ds-text-secondary">
+                  {APP_BRAND_SHOP} · {APP_SUB.split('·')[0]?.trim() || '代購營運後台'}
+                </div>
               </div>
             ) : null}
           </div>

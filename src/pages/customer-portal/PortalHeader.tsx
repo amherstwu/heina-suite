@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { PortalConfig } from '../../api/types'
+import { APP_BRAND_SHOP } from '../../daigou/constants'
+import { brandLogoUrl, brandMarkLetter } from '../../brand/assets'
 import { usePortalBrowse } from './usePortalBrowse'
 import { smoothScrollTo } from './portalUtils'
 import { PortalLayoutBadge } from './PortalLayoutBadge'
@@ -28,7 +30,7 @@ export function PortalHeader({
   onLayoutModeChange?: (m: PortalLayoutMode) => void
 }) {
   const [open, setOpen] = useState(false)
-  const brand = portal.brandName || 'Heina Shop'
+  const brand = portal.brandName || APP_BRAND_SHOP
   const { navigatePortalAnchor } = usePortalBrowse()
 
   function go(id: string) {
@@ -40,9 +42,13 @@ export function PortalHeader({
     <header className="kp-header">
       <div className="kp-header-inner">
         <button type="button" className="kp-brand" onClick={() => { setOpen(false); smoothScrollTo('kp-hero') }} aria-label="回到頁首">
-          <span className="kp-brand-mark" aria-hidden>
-            H
-          </span>
+          {brandLogoUrl ? (
+            <img src={brandLogoUrl} alt="" className="kp-brand-mark kp-brand-mark--logo" aria-hidden />
+          ) : (
+            <span className="kp-brand-mark" aria-hidden>
+              {brandMarkLetter}
+            </span>
+          )}
           <span className="kp-brand-text">{brand}</span>
           <span className="kp-brand-sub">顧客專區</span>
         </button>

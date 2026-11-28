@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import type { PortalConfig } from '../../api/types'
+import { APP_BRAND_SHOP } from '../../daigou/constants'
 import {
   announcementsFor,
   buildSocialRows,
@@ -207,7 +208,7 @@ export function PortalMarketingSections({ portal }: { portal: PortalConfig }) {
           >
             <div className="kp-about-shell">
               <div className="kp-about-hero">
-                <h3 className="kp-about-hero-title">關於 Heina Shop</h3>
+                <h3 className="kp-about-hero-title">關於 {APP_BRAND_SHOP}</h3>
                 <p className="kp-about-hero-sub">代購規則、首次交易與匯率說明集中於此；官方 LINE 請使用下方按鈕，不在此暴露完整網址。</p>
                 <a href={lineHref} className="kp-about-line-btn" target="_blank" rel="noreferrer">
                   <IconLine className="kp-about-line-btn-ic" aria-hidden />

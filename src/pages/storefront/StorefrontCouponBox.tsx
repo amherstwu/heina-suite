@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { brandCoupons } from '../../brand'
 import { COUPONS, resolveCoupon, useStorefrontCart } from '../../storefront/cartStore'
 
 export function StorefrontCouponBox() {
@@ -26,7 +27,7 @@ export function StorefrontCouponBox() {
           value={input}
           onChange={(e) => setInput(e.target.value.toUpperCase())}
           className="flex-1 rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-sm text-white"
-          placeholder="HEINA100"
+          placeholder={brandCoupons[0]?.code || 'SPOT95'}
         />
         <button type="button" className="sf-btn-primary !px-4" onClick={apply}>
           套用

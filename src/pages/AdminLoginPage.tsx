@@ -17,6 +17,7 @@ import {
 } from '../auth/adminDefaults'
 import { clearLoginLock, getLoginLockState, recordFailedLogin } from '../auth/adminFirewall'
 import { brand } from '../brand'
+import { brandLogoUrl } from '../brand/assets'
 import { APP_NAME } from '../daigou/constants'
 import { useApi } from '../context/useApi'
 import { hasRemoteGas } from '../config/gasEndpoint'
@@ -167,9 +168,17 @@ export function AdminLoginPage() {
       />
       <div className="relative mx-auto w-full max-w-md">
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-200/60 ring-1 ring-violet-300/50">
-            <Shield className="h-7 w-7 text-violet-600" strokeWidth={1.75} />
-          </div>
+          {brandLogoUrl ? (
+            <img
+              src={brandLogoUrl}
+              alt=""
+              className="mb-4 h-14 w-14 rounded-2xl object-cover ring-1 ring-emerald-300/50"
+            />
+          ) : (
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-200/60 ring-1 ring-violet-300/50">
+              <Shield className="h-7 w-7 text-violet-600" strokeWidth={1.75} />
+            </div>
+          )}
           <h1 className="text-xl font-bold tracking-tight text-slate-800">{APP_NAME} 後台</h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             顧客專區 <code className="rounded bg-violet-100 px-1 text-violet-800">#/lookup</code>、

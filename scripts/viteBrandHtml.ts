@@ -31,12 +31,16 @@ export function resolveBrandIdFromEnv(
 export function brandHtmlPlugin(mode: string) {
   const brandId = resolveBrandIdFromEnv(mode, process.env)
   const titles = BRANDS[brandId] || BRANDS.heina
+  const favicon =
+    brandId === 'mcurator' ? '%BASE_URL%favicon-mcurator.svg' : '%BASE_URL%favicon.svg'
   return {
     name: 'brand-html-title',
     transformIndexHtml(html: string, ctx: { filename?: string; path?: string }) {
       const isGas = String(ctx?.filename || ctx?.path || '').includes('gas-app-entry')
       const title = isGas ? titles.gasDocumentTitle : titles.documentTitle
-      return html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+      return html
+        .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+        .replace(/href="%BASE_URL%favicon[^"]*"/, `href="${favicon}"`)
     },
   }
 }
