@@ -10,6 +10,19 @@
 
 與 Heina 共用程式碼；以 `VITE_BRAND=mcurator`（或 `vite --mode mcurator`）建置，**本機儲存鍵、後台 session、優惠券碼、預設文案** 皆與 Heina 隔離，可同瀏覽器並存兩套預覽資料。
 
+## 視覺（Field Curator）
+
+MCurator 使用獨立配色與字體（`html[data-brand="mcurator"]` + `src/brand/mcuratorTheme.css`），與 Heina 粉色手帳／靛紫商城分離：
+
+| Token | 用途 |
+|-------|------|
+| `#3d6b5c` / `#7ab8a4` / `#c8ebe0` | 主色、霧綠、標記漸層（對齊 logo） |
+| `#1a2e28` / `#eef2ef` | 墨色字、頁面底 |
+| `#a8893f` | 礦物黃銅強調（CTA／點綴） |
+| Fraunces + Noto Sans TC | 標題／內文 |
+
+後台預設殼層與 `colorPreset=default` 在 mcurator 建置下改走森林策展色，不沿用馬卡龍粉。
+
 ## 本機開發
 
 ```bash

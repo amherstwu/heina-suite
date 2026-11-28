@@ -1,10 +1,16 @@
 import { useEffect } from 'react'
+import { brand } from '../brand'
 import { useDaigouStore } from '../daigou/store'
 import {
   CHROME_DARK,
   CHROME_LIGHT,
   DARK_SHELL,
   LIGHT_SHELL,
+  MCURATOR_CHROME_DARK,
+  MCURATOR_CHROME_LIGHT,
+  MCURATOR_DARK_SHELL,
+  MCURATOR_DEFAULT_ACCENT,
+  MCURATOR_LIGHT_SHELL,
   resolveAccentColors,
 } from '../daigou/themePresets'
 
@@ -20,14 +26,33 @@ export function useApplyVisualTheme() {
     const root = document.documentElement
     const theme = settings.theme ?? 'light'
     const { colorPreset, accentPrimary, accentSecondary, accentHighlight } = settings
-    const shell = theme === 'light' ? LIGHT_SHELL : DARK_SHELL
-    const chrome = theme === 'light' ? CHROME_LIGHT : CHROME_DARK
-    const acc = resolveAccentColors({
-      colorPreset: colorPreset ?? 'default',
-      accentPrimary,
-      accentSecondary,
-      accentHighlight,
-    })
+    const isMc = brand.id === 'mcurator'
+    const shell =
+      theme === 'light'
+        ? isMc
+          ? MCURATOR_LIGHT_SHELL
+          : LIGHT_SHELL
+        : isMc
+          ? MCURATOR_DARK_SHELL
+          : DARK_SHELL
+    const chrome =
+      theme === 'light'
+        ? isMc
+          ? MCURATOR_CHROME_LIGHT
+          : CHROME_LIGHT
+        : isMc
+          ? MCURATOR_CHROME_DARK
+          : CHROME_DARK
+    const preset = colorPreset ?? 'default'
+    const acc =
+      isMc && preset === 'default'
+        ? MCURATOR_DEFAULT_ACCENT
+        : resolveAccentColors({
+            colorPreset: preset,
+            accentPrimary,
+            accentSecondary,
+            accentHighlight,
+          })
 
     setVar(root, '--color-ds-primary', acc.primary)
     setVar(root, '--color-ds-secondary', acc.secondary)
@@ -51,11 +76,12 @@ export function useApplyVisualTheme() {
     setVar(root, '--ds-chrome-inset-line', chrome.insetLine)
     setVar(root, '--ds-chrome-card-top', chrome.cardTopLine)
 
+    root.dataset.brand = brand.id
     root.dataset.theme = theme
     root.classList.toggle('theme-light', theme === 'light')
     root.classList.toggle('theme-dark', theme !== 'light')
 
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', shell.bg)
+    if (meta) meta.setAttribute('content', isMc ? '#3d6b5c' : shell.bg)
   }, [settings])
 }

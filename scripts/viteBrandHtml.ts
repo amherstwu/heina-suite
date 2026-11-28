@@ -1,19 +1,31 @@
 /**
- * Vite plugin：依 VITE_BRAND / mode 改寫 index.html、gas-app-entry.html 的 <title>。
+ * Vite plugin：依 VITE_BRAND / mode 改寫 index.html、gas-app-entry.html 的 <title>／favicon／字體。
  */
 type BrandTitles = {
   documentTitle: string
   gasDocumentTitle: string
+  themeColor: string
+  fontsHref: string
 }
+
+const HEINA_FONTS =
+  'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap'
+
+const MCURATOR_FONTS =
+  'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap'
 
 const BRANDS: Record<string, BrandTitles> = {
   heina: {
     documentTitle: 'Heina Shop — 官網現貨 · 查物流 · HelpMeBuy Pro',
     gasDocumentTitle: 'HelpMeBuy Pro Heina shop — 團務後台',
+    themeColor: '#4f46e5',
+    fontsHref: HEINA_FONTS,
   },
   mcurator: {
     documentTitle: 'MCurator — 代購 · 現購商城 · 團購 · HelpMeBuy Pro',
     gasDocumentTitle: 'HelpMeBuy Pro MCurator — 團務後台',
+    themeColor: '#3d6b5c',
+    fontsHref: MCURATOR_FONTS,
   },
 }
 
@@ -38,9 +50,25 @@ export function brandHtmlPlugin(mode: string) {
     transformIndexHtml(html: string, ctx: { filename?: string; path?: string }) {
       const isGas = String(ctx?.filename || ctx?.path || '').includes('gas-app-entry')
       const title = isGas ? titles.gasDocumentTitle : titles.documentTitle
+      const faviconHref = favicon.replace('%BASE_URL%', '/')
       return html
         .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
-        .replace(/href="%BASE_URL%favicon[^"]*"/, `href="${favicon}"`)
+        .replace(
+          /href="(?:%BASE_URL%)?\/?favicon[^"]*"/,
+          `href="${faviconHref.startsWith('/') ? faviconHref : `/${faviconHref}`}"`,
+        )
+        .replace(
+          /<meta name="theme-color" content="[^"]*"\s*\/>/,
+          `<meta name="theme-color" content="${titles.themeColor}" />`,
+        )
+        .replace(
+          /href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]+"/,
+          `href="${titles.fontsHref}"`,
+        )
+        .replace(/<html\b([^>]*)>/, (_m, attrs: string) => {
+          const cleaned = String(attrs).replace(/\sdata-brand="[^"]*"/, '')
+          return `<html${cleaned} data-brand="${brandId}">`
+        })
     },
   }
 }
