@@ -10,6 +10,7 @@ gas-web/
 .env
 .env.*
 !.env.example
+!.env.mcurator
 *.pem
 *credentials*
 *.secret

@@ -5,7 +5,14 @@
  */
 import * as XLSX from 'xlsx'
 import type { DaigouState, Product, ProductStatus } from './types'
-import { ORDER_STATUS_LABEL, PAYMENT_STATUS_LABEL, GROUP_STATUS_LABEL, TRANSACTION_TYPE_LABEL, TRANSACTION_CATEGORY_LABEL } from './constants'
+import {
+  APP_BRAND_SHOP,
+  ORDER_STATUS_LABEL,
+  PAYMENT_STATUS_LABEL,
+  GROUP_STATUS_LABEL,
+  TRANSACTION_TYPE_LABEL,
+  TRANSACTION_CATEGORY_LABEL,
+} from './constants'
 
 /** Google 試算表 ID 轉成「瀏覽器下載 CSV」連結（需已登入 Google 且有權限） */
 export function googleSheetCsvExportUrl(spreadsheetId: string, gid = '0') {
@@ -157,7 +164,7 @@ export function exportDaigouStateToXlsx(s: DaigouState, filename?: string) {
   const ts = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')
 
   const readme: (string | number)[][] = [
-    ['HelpMeBuy Pro Heina shop 資料匯出'],
+    [`HelpMeBuy Pro ${APP_BRAND_SHOP} 資料匯出`],
     ['匯出時間', new Date().toLocaleString('zh-TW')],
     [''],
     ['使用方式'],

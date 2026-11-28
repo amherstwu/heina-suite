@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { APP_BRAND_CORE, APP_BRAND_SHOP, APP_NAME } from '../daigou/constants'
+import { brandLogoUrl } from '../brand/assets'
 import { useDaigouStore } from '../daigou/store'
 import { AppDrawer } from '../components/app/AppDrawer'
 import { PageLayout } from '../components/app/PageLayout'
@@ -80,9 +81,14 @@ export function ProShell() {
           <header
             className="admin-mobile-only admin-mobile-top sticky top-0 z-40 min-h-[3.25rem] touch-manipulation items-center justify-between gap-2 border-b border-[color:var(--ds-chrome-border-faint)] bg-ds-surface/90 px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur-2xl"
           >
-            <div className="min-w-0 flex-1 truncate text-sm font-bold tracking-tight text-ds-text" title={APP_NAME}>
-              <span>{APP_BRAND_CORE}</span>
-              <span className="text-ds-highlight/90"> {APP_BRAND_SHOP}</span>
+            <div className="flex min-w-0 flex-1 items-center gap-2 truncate text-sm font-bold tracking-tight text-ds-text" title={APP_NAME}>
+              {brandLogoUrl ? (
+                <img src={brandLogoUrl} alt="" className="h-7 w-7 shrink-0 rounded-md object-cover" />
+              ) : null}
+              <span className="min-w-0 truncate">
+                <span>{APP_BRAND_CORE}</span>
+                <span className="text-ds-highlight/90"> {APP_BRAND_SHOP}</span>
+              </span>
             </div>
             <div className="admin-mobile-top-actions flex shrink-0 items-center gap-1">
               <AdminLayoutToggle mode={layoutMode} onChange={setLayoutMode} className="admin-layout-toggle--compact" />

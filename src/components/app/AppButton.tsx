@@ -20,9 +20,9 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    'border border-white/[0.08] bg-gradient-to-br from-ds-primary via-[#6b7cff] to-ds-secondary text-white shadow-[0_4px_24px_rgba(91,140,255,0.35)] hover:shadow-[0_8px_36px_rgba(91,140,255,0.5),0_0_28px_rgba(34,211,238,0.12)] hover:brightness-[1.06] active:brightness-95',
+    'border border-white/[0.08] bg-gradient-to-br from-ds-primary to-ds-secondary text-white shadow-[0_4px_24px_color-mix(in_srgb,var(--color-ds-primary)_38%,transparent)] hover:shadow-[0_8px_36px_color-mix(in_srgb,var(--color-ds-primary)_52%,transparent)] hover:brightness-[1.06] active:brightness-95',
   secondary:
-    'border border-white/[0.1] bg-white/[0.04] text-ds-text shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md hover:border-ds-primary/25 hover:bg-white/[0.07] hover:shadow-[0_0_24px_rgba(91,140,255,0.1)]',
+    'border border-white/[0.1] bg-white/[0.04] text-ds-text shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md hover:border-ds-primary/25 hover:bg-white/[0.07] hover:shadow-[0_0_24px_color-mix(in_srgb,var(--color-ds-primary)_12%,transparent)]',
   ghost:
     'border border-transparent text-ds-text-secondary hover:border-white/[0.06] hover:bg-white/[0.05] hover:text-ds-text',
   danger:

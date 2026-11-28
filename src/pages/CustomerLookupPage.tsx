@@ -1,22 +1,24 @@
 import { useCallback, useEffect, useState, type MouseEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import { brand } from '../brand'
+import { APP_BRAND_SHOP } from '../daigou/constants'
+import { brandLogoUrl, brandMarkLetter } from '../brand/assets'
 import { useApi } from '../context/useApi'
 import './customer-lookup.css'
 import { CustomerLookupExperience } from './customer-portal/CustomerLookupExperience'
 import { CustomerLookupSiteSections } from './customer-portal/CustomerLookupSiteSections'
 import { useCustomerPortalSearch } from './customer-portal/useCustomerPortalSearch'
 
-const PAGE_TITLE = 'Heina訂單自助查詢'
-const BRAND_HEINA = 'Heina'
 const BRAND_SYSTEM = '訂單自助查詢'
+const isMc = brand.id === 'mcurator'
 
 const NAV = [
   { href: '#order-search', label: '訂單查詢' },
   { href: '#closing-soon', label: '即將結單' },
   { href: '#open-groups', label: '開團專區' },
   { href: '#news', label: '最新公告' },
-  { href: '#guide', label: '代購流程' },
+  { href: '#guide', label: isMc ? '化石代購指南' : '代購流程' },
   { href: '#faq', label: '常見問題' },
   { href: '#contact', label: '聯絡客服' },
 ] as const
@@ -81,11 +83,17 @@ export function CustomerLookupPage() {
             }}
           >
             <span className="lk-brand-mark" aria-hidden>
-              {portal.avatarUrl?.trim() ? <img src={portal.avatarUrl.trim()} alt="" /> : 'H'}
+              {portal.avatarUrl?.trim() ? (
+                <img src={portal.avatarUrl.trim()} alt="" />
+              ) : brandLogoUrl ? (
+                <img src={brandLogoUrl} alt="" />
+              ) : (
+                brandMarkLetter
+              )}
             </span>
             <span className="lk-site-brand-text">
               <span className="lk-brand-name">
-                <span className="lk-brand-heina">{BRAND_HEINA}</span>
+                <span className="lk-brand-heina">{APP_BRAND_SHOP}</span>
                 <span className="lk-brand-system">{BRAND_SYSTEM}</span>
               </span>
               <span className="lk-brand-sub">顧客專區</span>
@@ -148,7 +156,7 @@ export function CustomerLookupPage() {
         <div className="lk-hero-inner">
           <h1 className="lk-hero-title">
             <span className="lk-spark" aria-hidden />
-            {PAGE_TITLE}
+            {portal.title?.trim() || `${APP_BRAND_SHOP}${BRAND_SYSTEM}`}
             <span className="lk-spark" aria-hidden />
           </h1>
         </div>
@@ -183,7 +191,9 @@ export function CustomerLookupPage() {
       <footer className="lk-site-footer">
         <div className="lk-site-footer-inner">
           <div className="lk-site-footer-brand">
-            <p className="lk-footer-brand-name">{PAGE_TITLE}</p>
+            <p className="lk-footer-brand-name">
+              {portal.title?.trim() || `${APP_BRAND_SHOP}${BRAND_SYSTEM}`}
+            </p>
           </div>
           <div className="lk-site-footer-meta">
             {portal.footer?.trim() ? <p className="lk-footer-text">{portal.footer.trim()}</p> : null}

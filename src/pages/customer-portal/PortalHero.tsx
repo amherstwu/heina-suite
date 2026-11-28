@@ -1,4 +1,5 @@
 import type { PortalConfig } from '../../api/types'
+import { APP_BRAND_SHOP, APP_SUB } from '../../daigou/constants'
 import { HEINA_PORTAL_HERO_INTRO_DEFAULT, HEINA_PORTAL_HERO_SUBTITLE_DEFAULT } from '../../daigou/heinaPublicCopy'
 import { usePortalBrowse } from './usePortalBrowse'
 import { smoothScrollTo } from './portalUtils'
@@ -13,7 +14,9 @@ export function PortalHero({ portal }: { portal: PortalConfig }) {
     <section id="kp-hero" className="kp-hero">
       <div className="kp-hero-grid">
         <div className="kp-hero-copy">
-          <p className="kp-eyebrow">Heina Shop · 日貨代購／動漫週邊</p>
+          <p className="kp-eyebrow">
+            {APP_BRAND_SHOP} · {APP_SUB}
+          </p>
           <h1 className="kp-hero-title">{title}</h1>
           <p className="kp-hero-sub">{subtitle}</p>
           <p className="kp-hero-desc">{desc}</p>

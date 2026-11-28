@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { brandStorage } from '../../brand'
 
 export type PortalLayoutMode = 'auto' | 'desktop' | 'mobile'
 export type PortalEffectiveLayout = 'desktop' | 'mobile'
@@ -6,7 +7,7 @@ export type PortalEffectiveLayout = 'desktop' | 'mobile'
 /** 與 CustomerPortal.layout.css 斷點一致 */
 export const PORTAL_DESKTOP_MIN_PX = 1200
 
-const STORAGE_KEY = 'heina.portal.layoutMode'
+const STORAGE_KEY = brandStorage.portalLayoutMode
 
 function modeFromSearch(): PortalLayoutMode | null {
   if (typeof window === 'undefined') return null

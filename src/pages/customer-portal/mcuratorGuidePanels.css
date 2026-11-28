@@ -1,0 +1,442 @@
+/* 跡錄 MCurator guide panels — cream museum catalog aesthetic */
+
+.mc-guide {
+  --mcg-cream: #faf9f6;
+  --mcg-paper: #f5f5ed;
+  --mcg-card: #ffffff;
+  --mcg-sage: #e6ede8;
+  --mcg-tan: #e8e4d9;
+  --mcg-ink: #2e4d48;
+  --mcg-ink-soft: #4a5f59;
+  --mcg-muted: #6b736e;
+  --mcg-brown: #8c6b4f;
+  --mcg-line: rgba(46, 77, 72, 0.12);
+  --mcg-display: 'Instrument Serif', 'Noto Serif TC', Georgia, serif;
+  --mcg-body: 'Inter', 'Noto Sans TC', ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--mcg-body);
+  color: var(--mcg-ink);
+}
+
+.mc-guide-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid var(--mcg-line);
+  background:
+    radial-gradient(circle at 88% 8%, rgba(232, 228, 217, 0.9), transparent 28%),
+    linear-gradient(180deg, var(--mcg-cream) 0%, var(--mcg-paper) 100%);
+  box-shadow: 0 12px 40px -24px rgba(46, 77, 72, 0.35);
+  padding: 1.1rem 1.15rem 1rem;
+}
+
+.mc-guide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.mc-guide-brand {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--mcg-ink);
+}
+
+.mc-guide-page {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--mcg-tan);
+  color: var(--mcg-ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.mc-guide-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem 1rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.mc-guide-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mcg-brown);
+}
+
+.mc-guide-title {
+  margin: 0.2rem 0 0;
+  font-family: var(--mcg-display);
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--mcg-ink);
+}
+
+.mc-guide-lead {
+  margin: 0.45rem 0 0;
+  max-width: 28rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--mcg-ink-soft);
+}
+
+.mc-guide-specimen {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px rgba(46, 77, 72, 0.16);
+  background: var(--mcg-tan);
+  flex-shrink: 0;
+}
+
+.mc-guide-specimen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mc-guide-body {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.mc-guide-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  position: relative;
+}
+
+.mc-guide-step {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 0.55rem 0.65rem;
+  align-items: start;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--mcg-line);
+  position: relative;
+}
+
+.mc-guide-step:last-child {
+  border-bottom: 0;
+}
+
+.mc-guide-step-num {
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--mcg-brown);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.mc-guide-step-icon {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--mcg-sage);
+  color: var(--mcg-ink);
+}
+
+.mc-guide-step h4 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--mcg-ink);
+}
+
+.mc-guide-step p {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--mcg-muted);
+}
+
+.mc-guide-example {
+  border-radius: 0.9rem;
+  border: 1px solid rgba(196, 120, 90, 0.22);
+  background: #f7ece4;
+  padding: 0.8rem 0.95rem;
+}
+
+.mc-guide-example strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--mcg-brown);
+}
+
+.mc-guide-example p {
+  margin: 0.35rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--mcg-ink-soft);
+}
+
+.mc-guide-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.mc-guide-card {
+  border-radius: 0.95rem;
+  border: 1px solid var(--mcg-line);
+  background: var(--mcg-card);
+  padding: 0.85rem 0.8rem;
+}
+
+.mc-guide-card-icon {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.45rem;
+}
+
+.mc-guide-card--teal .mc-guide-card-icon {
+  background: #d7e8df;
+  color: #2e4d48;
+}
+.mc-guide-card--gold .mc-guide-card-icon {
+  background: #efe4c8;
+  color: #8a6d1f;
+}
+.mc-guide-card--coral .mc-guide-card-icon {
+  background: #f3ddd4;
+  color: #a85a3c;
+}
+.mc-guide-card--sky .mc-guide-card-icon {
+  background: #d9e7ef;
+  color: #3d6276;
+}
+
+.mc-guide-card h4 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.mc-guide-card p {
+  margin: 0.3rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--mcg-muted);
+}
+
+.mc-guide-cta {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  border-radius: 0.95rem;
+  background: var(--mcg-ink);
+  color: #f7faf8;
+  padding: 0.95rem 1rem;
+}
+
+.mc-guide-cta strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.mc-guide-cta p {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(247, 250, 248, 0.82);
+}
+
+.mc-guide-block {
+  border-radius: 0.95rem;
+  border: 1px solid var(--mcg-line);
+  background: var(--mcg-card);
+  padding: 0.9rem;
+}
+
+.mc-guide-block-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.7rem;
+  color: var(--mcg-ink);
+}
+
+.mc-guide-block-head h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.mc-guide-rates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.mc-guide-rate {
+  position: relative;
+  border-radius: 0.75rem;
+  background: var(--mcg-sage);
+  padding: 0.7rem 0.55rem;
+  min-height: 4.5rem;
+}
+
+.mc-guide-rate-code {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.45rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: rgba(46, 77, 72, 0.45);
+}
+
+.mc-guide-rate-label {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--mcg-ink-soft);
+}
+
+.mc-guide-rate-value {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  color: var(--mcg-muted);
+  line-height: 1.35;
+}
+
+.mc-guide-rate-value strong {
+  display: inline;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--mcg-ink);
+  margin-left: 0.1rem;
+}
+
+.mc-guide-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--mcg-muted);
+}
+
+.mc-guide-note--top {
+  margin: 0 0 0.55rem;
+}
+
+.mc-guide-calc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 0.95rem;
+  background: var(--mcg-ink);
+  color: #fff;
+  padding: 0.95rem 1rem;
+}
+
+.mc-guide-calc span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.mc-guide-calc p {
+  margin: 0.2rem 0 0;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.mc-guide-calc strong {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  padding-left: 0.85rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.mc-guide-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--mcg-line);
+  font-size: 0.75rem;
+  color: var(--mcg-ink-soft);
+}
+
+.mc-guide-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.mc-guide-foot em {
+  font-style: normal;
+  color: var(--mcg-muted);
+}
+
+.mc-guide-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.mc-guide-dots button {
+  border: 1px solid var(--mcg-line);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--mcg-ink-soft);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.mc-guide-dots button.is-active {
+  background: var(--mcg-ink);
+  border-color: var(--mcg-ink);
+  color: #fff;
+}
+
+@media (max-width: 520px) {
+  .mc-guide-heading {
+    grid-template-columns: 1fr;
+  }
+  .mc-guide-specimen {
+    width: 4.5rem;
+    height: 4.5rem;
+    justify-self: end;
+  }
+  .mc-guide-rates {
+    grid-template-columns: 1fr;
+  }
+  .mc-guide-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { KEYS } from '../adapters/mockStorage'
+import { brandStorage } from '../brand'
 import { HEINA_DEFAULT_WORKBOOK_PROFILE } from './heinaWorkbookSheetProfile'
 import {
   gatherPreorderBlocksFromSheets,
@@ -195,7 +196,7 @@ export const useDaigouStore = create<DaigouStore>()(
           localStorage.removeItem(KEYS.groupbuy)
           localStorage.removeItem(KEYS.ledger)
           localStorage.removeItem(KEYS.preorder)
-          localStorage.removeItem('heina_suite_ledger_cid_v1')
+          localStorage.removeItem(brandStorage.ledgerClientId)
         } catch {
           /* ignore */
         }

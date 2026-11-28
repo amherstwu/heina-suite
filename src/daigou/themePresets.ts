@@ -64,6 +64,34 @@ export const LIGHT_SHELL = {
   danger: '#e87890',
 }
 
+/** MCurator 深色殼 — MCurator-App workspace dark */
+export const MCURATOR_DARK_SHELL = {
+  bg: '#0f1613',
+  surface: '#16201b',
+  surfaceRaised: '#1b2721',
+  card: '#213029',
+  text: '#e7eeea',
+  textSecondary: '#c9d6cf',
+  textMuted: '#a9b8b0',
+  success: '#8ccfa8',
+  warning: '#d8b56d',
+  danger: '#d08080',
+}
+
+/** MCurator 淺色殼 — 跡錄 cream catalog */
+export const MCURATOR_LIGHT_SHELL = {
+  bg: '#faf9f6',
+  surface: '#ffffff',
+  surfaceRaised: '#ffffff',
+  card: '#ffffff',
+  text: '#2e4d48',
+  textSecondary: '#4a5f59',
+  textMuted: '#6b736e',
+  success: '#2e4d48',
+  warning: '#8a6d1f',
+  danger: '#b42318',
+}
+
 export const CHROME_DARK = {
   border: 'rgba(255, 255, 255, 0.1)',
   borderFaint: 'rgba(255, 255, 255, 0.06)',
@@ -80,6 +108,31 @@ export const CHROME_LIGHT = {
   activeBg: 'rgba(232, 164, 184, 0.2)',
   insetLine: 'rgba(255, 252, 253, 0.9)',
   cardTopLine: 'rgba(255, 232, 239, 0.95)',
+}
+
+export const MCURATOR_CHROME_DARK = {
+  border: 'rgba(180, 220, 200, 0.14)',
+  borderFaint: 'rgba(180, 220, 200, 0.08)',
+  hoverBg: 'rgba(140, 207, 168, 0.14)',
+  activeBg: 'rgba(140, 207, 168, 0.22)',
+  insetLine: 'rgba(255, 255, 255, 0.04)',
+  cardTopLine: 'rgba(143, 214, 176, 0.2)',
+}
+
+export const MCURATOR_CHROME_LIGHT = {
+  border: 'rgba(36, 85, 64, 0.16)',
+  borderFaint: 'rgba(36, 85, 64, 0.1)',
+  hoverBg: 'rgba(36, 85, 64, 0.1)',
+  activeBg: 'rgba(36, 85, 64, 0.18)',
+  insetLine: 'rgba(255, 255, 255, 0.7)',
+  cardTopLine: 'rgba(233, 242, 236, 0.85)',
+}
+
+/** MCurator 預設強調色 — 跡錄 teal / sage */
+export const MCURATOR_DEFAULT_ACCENT: AccentSet = {
+  primary: '#2e4d48',
+  secondary: '#8ccfa8',
+  highlight: '#e6ede8',
 }
 
 export function resolveAccentColors(

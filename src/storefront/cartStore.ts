@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { PublicSpotProduct } from '../api/types'
+import { brandCoupons, brandStorage } from '../brand'
 
 export type CartLine = { productId: string; qty: number }
 
@@ -15,11 +16,7 @@ type CartState = {
   itemCount: () => number
 }
 
-export const COUPONS = [
-  { code: 'HEINA100', label: '滿千折百', type: 'fixed' as const, value: 100, minSpend: 1000 },
-  { code: 'SPOT95', label: '現貨 95 折', type: 'percent' as const, value: 5, minSpend: 500 },
-  { code: 'VIPSHIP', label: '滿 2000 運費補貼', type: 'fixed' as const, value: 38, minSpend: 2000 },
-]
+export const COUPONS = brandCoupons
 
 export function resolveCoupon(code: string | null) {
   if (!code) return null
@@ -67,6 +64,6 @@ export const useStorefrontCart = create<CartState>()(
       setCoupon: (code) => set({ couponCode: code }),
       itemCount: () => get().lines.reduce((n, l) => n + l.qty, 0),
     }),
-    { name: 'heina-storefront-cart' },
+    { name: brandStorage.storefrontCart },
   ),
 )

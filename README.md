@@ -1,6 +1,8 @@
 # Heina Suite
 
-整合 **團購訂單**、**記帳**、**預購** 的前端 SPA，以及可佈署至同一本 Google 試算表綁定專案的 **Google Apps Script** 後端（`unifiedApi` 單一入口）。
+整合 **團購訂單**、**記帳**、**預購**、**現購商城**、**代購後台** 的前端 SPA，以及可佈署至同一本 Google 試算表綁定專案的 **Google Apps Script** 後端（`unifiedApi` 單一入口）。
+
+同一架構可切換為 **MCurator** 團務部署（代購／現購／團購）：見 [`docs/MCURATOR.md`](docs/MCURATOR.md)。本機：`npm run dev:mcurator`。
 
 ## 正式網站（GitHub Pages）
 

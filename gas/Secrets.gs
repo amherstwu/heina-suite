@@ -2,18 +2,18 @@
  * Secrets live in Apps Script → Project Settings → Script properties.
  * Do not put passwords or PINs in source. This file only names the keys.
  *
- *   HEINA_ADMIN_PASSWORD   organizer login (required before admin API calls)
- *   HEINA_LOOKUP_PIN       default 4-digit order lookup PIN when a customer has none stored
- *   HEINA_BANK_PASSWORD    shared bank-account lookup password
- *   HEINA_PAGES_URL        optional public site URL (defaults to the GitHub Pages project URL)
- *   HEINA_ADMIN_SESSIONS   managed automatically (token → expiry). Do not edit by hand.
+ * Shared:
+ *   SUITE_BRAND              heina | mcurator (default heina)
+ *
+ * Per brand (prefix HEINA_ or MCURATOR_):
+ *   *_ADMIN_PASSWORD         organizer login (required before admin API calls)
+ *   *_LOOKUP_PIN             default 4-digit order lookup PIN when a customer has none stored
+ *   *_BANK_PASSWORD          shared bank-account lookup password
+ *   *_PAGES_URL              optional public site URL
+ *   *_ADMIN_SESSIONS         managed automatically (token → expiry). Do not edit by hand.
  */
-var HEINA_PROP_ADMIN_PASSWORD = 'HEINA_ADMIN_PASSWORD';
-var HEINA_PROP_LOOKUP_PIN = 'HEINA_LOOKUP_PIN';
-var HEINA_PROP_BANK_PASSWORD = 'HEINA_BANK_PASSWORD';
-var HEINA_PROP_PAGES_URL = 'HEINA_PAGES_URL';
-var HEINA_PROP_ADMIN_SESSIONS = 'HEINA_ADMIN_SESSIONS';
 var HEINA_DEFAULT_PAGES_URL = 'https://heinashop.github.io/';
+var MCURATOR_DEFAULT_PAGES_URL = '';
 
 function heinaScriptProp_(key) {
   try {
@@ -28,22 +28,46 @@ function heinaSetScriptProp_(key, value) {
   PropertiesService.getScriptProperties().setProperty(key, String(value));
 }
 
+function suiteBrandId_() {
+  var raw = String(heinaScriptProp_('SUITE_BRAND') || '')
+    .trim()
+    .toLowerCase();
+  if (raw === 'mcurator' || raw === 'mc') return 'mcurator';
+  return 'heina';
+}
+
+function suiteSecretsPrefix_() {
+  return suiteBrandId_() === 'mcurator' ? 'MCURATOR_' : 'HEINA_';
+}
+
+function suiteMenuName_() {
+  return suiteBrandId_() === 'mcurator' ? 'MCurator Suite' : 'Heina Suite';
+}
+
+function suitePropKey_(suffix) {
+  return suiteSecretsPrefix_() + suffix;
+}
+
+function suiteDefaultPagesUrl_() {
+  return suiteBrandId_() === 'mcurator' ? MCURATOR_DEFAULT_PAGES_URL : HEINA_DEFAULT_PAGES_URL;
+}
+
 function heinaAdminPassword_() {
-  return heinaScriptProp_(HEINA_PROP_ADMIN_PASSWORD);
+  return heinaScriptProp_(suitePropKey_('ADMIN_PASSWORD'));
 }
 
 function heinaLookupPin_() {
-  var pin = heinaScriptProp_(HEINA_PROP_LOOKUP_PIN).replace(/\D/g, '').slice(0, 4);
+  var pin = heinaScriptProp_(suitePropKey_('LOOKUP_PIN')).replace(/\D/g, '').slice(0, 4);
   return /^\d{4}$/.test(pin) ? pin : '';
 }
 
 function heinaBankPassword_() {
-  return String(heinaScriptProp_(HEINA_PROP_BANK_PASSWORD) || '').trim();
+  return String(heinaScriptProp_(suitePropKey_('BANK_PASSWORD')) || '').trim();
 }
 
 function heinaPagesUrl_() {
-  var fromProp = String(heinaScriptProp_(HEINA_PROP_PAGES_URL) || '').trim();
-  return fromProp || HEINA_DEFAULT_PAGES_URL;
+  var fromProp = String(heinaScriptProp_(suitePropKey_('PAGES_URL')) || '').trim();
+  return fromProp || suiteDefaultPagesUrl_();
 }
 
 function heinaSafeEqual_(a, b) {
@@ -61,7 +85,7 @@ function heinaSafeEqual_(a, b) {
 
 function heinaAdminSessions_() {
   try {
-    var raw = heinaScriptProp_(HEINA_PROP_ADMIN_SESSIONS);
+    var raw = heinaScriptProp_(suitePropKey_('ADMIN_SESSIONS'));
     if (!raw) return {};
     var parsed = JSON.parse(raw);
     return parsed && typeof parsed === 'object' ? parsed : {};
@@ -71,7 +95,7 @@ function heinaAdminSessions_() {
 }
 
 function heinaSaveAdminSessions_(map) {
-  heinaSetScriptProp_(HEINA_PROP_ADMIN_SESSIONS, JSON.stringify(map || {}));
+  heinaSetScriptProp_(suitePropKey_('ADMIN_SESSIONS'), JSON.stringify(map || {}));
 }
 
 function heinaAdminTokenValid_(token) {
@@ -107,7 +131,8 @@ function heinaClearAdminSessions_() {
 }
 
 function heinaAdminFailCount_() {
-  var n = Number(CacheService.getScriptCache().get('heina_admin_fail') || '0');
+  var cacheKey = suiteBrandId_() === 'mcurator' ? 'mcurator_admin_fail' : 'heina_admin_fail';
+  var n = Number(CacheService.getScriptCache().get(cacheKey) || '0');
   return Number.isFinite(n) ? n : 0;
 }
 
@@ -116,13 +141,15 @@ function heinaAdminLocked_() {
 }
 
 function heinaNoteAdminFail_() {
+  var cacheKey = suiteBrandId_() === 'mcurator' ? 'mcurator_admin_fail' : 'heina_admin_fail';
   var n = heinaAdminFailCount_() + 1;
-  CacheService.getScriptCache().put('heina_admin_fail', String(n), 900);
+  CacheService.getScriptCache().put(cacheKey, String(n), 900);
   return n;
 }
 
 function heinaClearAdminFail_() {
-  CacheService.getScriptCache().remove('heina_admin_fail');
+  var cacheKey = suiteBrandId_() === 'mcurator' ? 'mcurator_admin_fail' : 'heina_admin_fail';
+  CacheService.getScriptCache().remove(cacheKey);
 }
 
 function heinaAdminLogin_(pl) {
@@ -130,11 +157,15 @@ function heinaAdminLogin_(pl) {
     return { ok: false, message: '嘗試次數過多，請約 15 分鐘後再試' };
   }
   var expected = heinaAdminPassword_();
+  var propName = suitePropKey_('ADMIN_PASSWORD');
   if (!String(expected).trim()) {
     return {
       ok: false,
       needsSetup: true,
-      message: '尚未設定管理密碼。請到 Apps Script → 專案設定 → 指令碼屬性，新增 HEINA_ADMIN_PASSWORD 後重新部署 Web App。'
+      message:
+        '尚未設定管理密碼。請到 Apps Script → 專案設定 → 指令碼屬性，新增 ' +
+        propName +
+        ' 後重新部署 Web App。'
     };
   }
   var given = pl && pl.password != null ? String(pl.password) : '';
@@ -168,7 +199,7 @@ function heinaAdminChangePassword_(pl) {
   }
   if (String(next).length < 6) return { ok: false, message: '新密碼至少 6 字元' };
   if (heinaSafeEqual_(next, expected)) return { ok: false, message: '新密碼不可與目前密碼相同' };
-  heinaSetScriptProp_(HEINA_PROP_ADMIN_PASSWORD, next);
+  heinaSetScriptProp_(suitePropKey_('ADMIN_PASSWORD'), next);
   heinaClearAdminSessions_();
   heinaClearAdminFail_();
   return { ok: true, message: '已更新管理密碼，請重新登入' };

@@ -16,6 +16,8 @@ import {
   DEFAULT_ADMIN_LOGIN_MAX_ATTEMPTS,
 } from '../auth/adminDefaults'
 import { clearLoginLock, getLoginLockState, recordFailedLogin } from '../auth/adminFirewall'
+import { brand } from '../brand'
+import { brandLogoUrl } from '../brand/assets'
 import { APP_NAME } from '../daigou/constants'
 import { useApi } from '../context/useApi'
 import { hasRemoteGas } from '../config/gasEndpoint'
@@ -157,43 +159,90 @@ export function AdminLoginPage() {
   if (!enabled) return null
 
   const locked = lockState.locked
+  const isMc = brand.id === 'mcurator'
+  const codeCls = isMc
+    ? 'rounded bg-[#e9f2ec] px-1 text-[#172b24]'
+    : 'rounded bg-violet-100 px-1 text-violet-800'
+  const linkCls = isMc
+    ? 'font-medium text-[#1b4232] underline-offset-2 hover:text-[#245540] hover:underline'
+    : 'font-medium text-violet-600 underline-offset-2 hover:text-violet-500 hover:underline'
+  const inputFocus = isMc
+    ? 'focus:border-[#8ccfa8] focus:ring-2 focus:ring-[#e9f2ec]'
+    : 'focus:border-violet-400 focus:ring-2 focus:ring-violet-200'
+  const tipBox = isMc
+    ? 'mb-4 rounded-xl border border-[#245540]/25 bg-[#e9f2ec]/70 px-3 py-2.5 text-xs leading-relaxed text-[#172b24]'
+    : 'mb-4 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2.5 text-xs leading-relaxed text-violet-900/90'
 
   return (
-    <div className="relative min-h-dvh bg-gradient-to-b from-[#f6f4ff] via-[#faf9fc] to-[#f1f5f9] px-4 py-12 text-slate-800">
+    <div
+      className={
+        isMc
+          ? 'mc-login-page relative min-h-dvh px-4 py-12'
+          : 'relative min-h-dvh bg-gradient-to-b from-[#f6f4ff] via-[#faf9fc] to-[#f1f5f9] px-4 py-12 text-slate-800'
+      }
+    >
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(196,181,253,0.35),_transparent_55%)]"
+        className={
+          isMc
+            ? 'mc-login-orb pointer-events-none absolute inset-0'
+            : 'pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(196,181,253,0.35),_transparent_55%)]'
+        }
         aria-hidden
       />
       <div className="relative mx-auto w-full max-w-md">
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-200/60 ring-1 ring-violet-300/50">
-            <Shield className="h-7 w-7 text-violet-600" strokeWidth={1.75} />
-          </div>
+          {brandLogoUrl ? (
+            <img
+              src={brandLogoUrl}
+              alt=""
+              className={
+                isMc
+                  ? 'mb-4 h-14 w-14 rounded-2xl object-cover ring-1 ring-[#245540]/35'
+                  : 'mb-4 h-14 w-14 rounded-2xl object-cover ring-1 ring-emerald-300/50'
+              }
+            />
+          ) : (
+            <div
+              className={
+                isMc
+                  ? 'mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e9f2ec] ring-1 ring-[#8ccfa8]/50'
+                  : 'mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-200/60 ring-1 ring-violet-300/50'
+              }
+            >
+              <Shield
+                className={isMc ? 'h-7 w-7 text-[#245540]' : 'h-7 w-7 text-violet-600'}
+                strokeWidth={1.75}
+              />
+            </div>
+          )}
           <h1 className="text-xl font-bold tracking-tight text-slate-800">{APP_NAME} 後台</h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            顧客專區 <code className="rounded bg-violet-100 px-1 text-violet-800">#/lookup</code>、
-            <code className="rounded bg-violet-100 px-1 text-violet-800">#/portal</code>、現貨{' '}
-            <code className="rounded bg-violet-100 px-1 text-violet-800">#/shop</code> 不需登入；以下為管理區域閘道。
+            顧客專區 <code className={codeCls}>#/lookup</code>、
+            <code className={codeCls}>#/portal</code>、現貨 <code className={codeCls}>#/shop</code>{' '}
+            不需登入；以下為管理區域閘道。
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm">
-            <Link
-              to="/lookup"
-              className="font-medium text-violet-600 underline-offset-2 hover:text-violet-500 hover:underline"
-            >
+            <Link to="/lookup" className={linkCls}>
               ← 完整顧客專區
             </Link>
-            <Link
-              to="/portal"
-              className="font-medium text-violet-600 underline-offset-2 hover:text-violet-500 hover:underline"
-            >
+            <Link to="/portal" className={linkCls}>
               ← 簡易查單
             </Link>
           </div>
         </div>
 
-        <Card className="!border-violet-200/80 !bg-white/90 !p-6 shadow-xl shadow-violet-200/30 backdrop-blur-xl">
+        <Card
+          className={
+            isMc
+              ? 'mc-login-card !border-[#245540]/20 !bg-white/90 !p-6 shadow-xl backdrop-blur-xl'
+              : '!border-violet-200/80 !bg-white/90 !p-6 shadow-xl shadow-violet-200/30 backdrop-blur-xl'
+          }
+        >
           <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700">
-            <Lock className="h-4 w-4 text-violet-500" strokeWidth={1.75} />
+            <Lock
+              className={isMc ? 'h-4 w-4 text-[#245540]' : 'h-4 w-4 text-violet-500'}
+              strokeWidth={1.75}
+            />
             {setupMode ? '首次使用：建立管理密碼' : '管理員登入'}
           </div>
 
@@ -204,8 +253,9 @@ export function AdminLoginPage() {
           ) : null}
 
           {remote && !setupMode ? (
-            <p className="mb-4 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2.5 text-xs leading-relaxed text-violet-900/90">
-              管理密碼由 Apps Script 驗證，不會寫在這個網站裡。若尚未設定，請到指令碼屬性新增 HEINA_ADMIN_PASSWORD。
+            <p className={tipBox}>
+              管理密碼由 Apps Script 驗證，不會寫在這個網站裡。若尚未設定，請到指令碼屬性新增{' '}
+              {brand.secretsPrefix}ADMIN_PASSWORD。
             </p>
           ) : null}
 
@@ -217,7 +267,7 @@ export function AdminLoginPage() {
                   type="password"
                   autoComplete="new-password"
                   disabled={locked}
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-200 disabled:opacity-50"
+                  className={`mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition disabled:opacity-50 ${inputFocus}`}
                   value={pwd}
                   onChange={(e) => setPwd(e.target.value)}
                 />
@@ -228,7 +278,7 @@ export function AdminLoginPage() {
                   type="password"
                   autoComplete="new-password"
                   disabled={locked}
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 disabled:opacity-50"
+                  className={`mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none disabled:opacity-50 ${inputFocus}`}
                   value={pwd2}
                   onChange={(e) => setPwd2(e.target.value)}
                 />
@@ -246,7 +296,7 @@ export function AdminLoginPage() {
                   type="password"
                   autoComplete="current-password"
                   disabled={locked}
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 disabled:opacity-50"
+                  className={`mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none disabled:opacity-50 ${inputFocus}`}
                   value={pwd}
                   onChange={(e) => setPwd(e.target.value)}
                 />

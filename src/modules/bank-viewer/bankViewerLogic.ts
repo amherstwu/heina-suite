@@ -41,7 +41,7 @@ export function defaultBankViewerConfig(): BankViewerConfig {
     accessPassword: '',
     passwordUpdatedAt: 0,
     bankInfo:
-      '請向團主索取查詢密碼後於此頁查看匯款帳號。\n\n（後台可編輯實際銀行帳號資訊。正式站密碼放在 Apps Script 指令碼屬性 HEINA_BANK_PASSWORD）',
+      '請向團主索取查詢密碼後於此頁查看匯款帳號。\n\n（後台可編輯實際銀行帳號資訊。正式站密碼放在 Apps Script 指令碼屬性：Heina 用 HEINA_BANK_PASSWORD、MCurator 用 MCURATOR_BANK_PASSWORD）',
     logs: [],
   }
 }

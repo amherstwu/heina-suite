@@ -31,25 +31,40 @@ function fileInfo(p) {
   return { bytes: st.size, sha256Prefix: sha256File(p), mtime: st.mtime.toISOString() }
 }
 
-function writeDeployGuide(builtAt) {
-  const guide = `Heina Suite — GitHub Pages 前端 + Apps Script API
+function resolveBrandId() {
+  const raw = String(process.env.VITE_BRAND || process.env.SUITE_BRAND || '')
+    .trim()
+    .toLowerCase()
+  if (raw === 'mcurator' || raw === 'mc') return 'mcurator'
+  return 'heina'
+}
+
+function writeDeployGuide(builtAt, brandId) {
+  const isMc = brandId === 'mcurator'
+  const suiteName = isMc ? 'MCurator Suite' : 'Heina Suite'
+  const pagesHint = isMc ? '（請設定 MCURATOR_PAGES_URL 或獨立 GitHub Pages）' : 'https://heinashop.github.io/'
+  const prefix = isMc ? 'MCURATOR_' : 'HEINA_'
+  const guide = `${suiteName} — GitHub Pages 前端 + Apps Script API
 ==================================================
 建置時間：${builtAt}
+品牌：${brandId}
 
-顧客網站：https://heinashop.github.io/
+顧客網站：${pagesHint}
 （GitHub Pages，來源選 GitHub Actions。私人倉庫需要付費方案。）
 
 Apps Script Web App（結尾 /exec）是資料 API，不是網站本體。
 部署：執行身分「我」、存取權「任何人」。把 /exec 網址設成 GitHub Actions 變數 VITE_GAS_URL 後重新跑 workflow。
 
 指令碼屬性（不要提交到 Git）：
-  HEINA_ADMIN_PASSWORD
-  HEINA_LOOKUP_PIN
-  HEINA_BANK_PASSWORD
-  HEINA_PAGES_URL（選用）
+  SUITE_BRAND=${brandId}
+  ${prefix}ADMIN_PASSWORD
+  ${prefix}LOOKUP_PIN
+  ${prefix}BANK_PASSWORD
+  ${prefix}PAGES_URL（選用）
 
 Code.gs 由 gas/*.gs 合併而來。index.html 只是說明頁，請顧客開 GitHub Pages。
 Hash 路由：#/lookup、#/shop、#/login、#/dashboard、#/procurement、#/integrations。
+詳見 docs/MCURATOR.md（mcurator）或 README.md。
 
 `
   writeFileSync(guidePath, guide, 'utf8')
@@ -57,13 +72,16 @@ Hash 路由：#/lookup、#/shop、#/login、#/dashboard、#/procurement、#/inte
 }
 
 function main() {
-  console.log('=== Heina Suite · deploy (GAS bundle) ===\n')
+  const brandId = resolveBrandId()
+  const buildCmd = brandId === 'mcurator' ? 'npm run build:mcurator' : 'npm run build'
+  const gasCmd = brandId === 'mcurator' ? 'npm run build:gas:mcurator' : 'npm run build:gas'
+  console.log(`=== ${brandId === 'mcurator' ? 'MCurator' : 'Heina'} Suite · deploy (GAS bundle) ===\n`)
 
-  run('TypeScript + Vite 正式建置', 'npm run build')
+  run('TypeScript + Vite 正式建置', buildCmd)
   run('路由白名單', 'node scripts/verify-app-routes.mjs')
   run('進貨整合診斷', 'node scripts/diagnose-procurement.mjs')
   run('Seed 資料', 'npx tsx scripts/verify-seed.ts')
-  run('GAS 單檔 HTML + Code.gs bundle', 'npm run build:gas')
+  run('GAS 單檔 HTML + Code.gs bundle', gasCmd)
 
   if (!existsSync(indexPath) || !existsSync(codePath)) {
     console.error('\n❌ 缺少 deploy 產物：', indexPath, codePath)
@@ -76,7 +94,8 @@ function main() {
   const manifest = {
     builtAt,
     package: 'heina-suite',
-    command: 'npm run deploy',
+    brand: brandId,
+    command: brandId === 'mcurator' ? 'npm run deploy:mcurator' : 'npm run deploy',
     files: {
       'index.html': fileInfo(indexPath),
       'Code.gs': fileInfo(codePath),
@@ -84,7 +103,7 @@ function main() {
     checks: ['verify-app-routes', 'diagnose-procurement', 'verify-seed'],
   }
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8')
-  writeDeployGuide(builtAt)
+  writeDeployGuide(builtAt, brandId)
   run('本機預覽首頁資訊', 'node scripts/write-preview-hub-meta.mjs')
 
   console.log('\n✅ 部署產物就緒：')

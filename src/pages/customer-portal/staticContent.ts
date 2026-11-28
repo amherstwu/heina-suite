@@ -1,15 +1,9 @@
 import type { PortalAnnouncement, PortalConfig, PortalFaqItem, PortalProcessStep } from '../../api/types'
+import { brand, footerStats, publicCopy } from '../../brand'
 
-export const FOOTER_STATS = {
-  todayViews: 392,
-  monthViews: 13292,
-  designerLine: '本網頁由 Heina Shop 設計與維護',
-  /** 若無統編可留空字串，頁尾將隱藏該行 */
-  taxId: '',
-  copyright: '© 2026 Heina Shop. All Rights Reserved.',
-} as const
+export const FOOTER_STATS = footerStats
 
-export const DEFAULT_ANNOUNCEMENTS: PortalAnnouncement[] = [
+const HEINA_ANNOUNCEMENTS: PortalAnnouncement[] = [
   {
     id: 'a1',
     title: '官賴回覆延遲公告',
@@ -47,77 +41,39 @@ export const DEFAULT_ANNOUNCEMENTS: PortalAnnouncement[] = [
   },
 ]
 
-export const FAQ_ITEMS: { q: string; a: string }[] = [
+const MCURATOR_ANNOUNCEMENTS: PortalAnnouncement[] = [
   {
-    q: '查不到訂單怎麼辦？',
-    a: '請確認輸入的社群暱稱是否與下單時一致。若您更改過名稱，請私訊官方 LINE 協助修改。',
+    id: 'mc1',
+    title: '確認訂單前請閱讀交易須知',
+    date: '2026/11/28',
+    category: '重要',
+    description: '請核對 LINE 報價中的標本照片、品項、金額、付款方式、預計交付與是否可能需補運費。',
   },
   {
-    q: '第一次交易要注意什麼？',
-    a: '請先加官方 LINE 並告知群組暱稱、留資料。首次交易超過 NT$1,000 需先付訂金；喊單後原則不可取消。',
+    id: 'mc2',
+    title: '匯率與運費二補說明',
+    date: '2026/11/28',
+    category: '系統',
+    description: '歐元／美金為參考換算；日圓固定 ¥1＝NT$0.30。大件包裹依出貨地計費重量二補。',
   },
   {
-    q: '匯率怎麼算？',
-    a: '一般日幣 × 0.3（尾數取 0／5）；當次合計達 NT$5,000 可降至 0.29。盲抽、二手店另有定價，重物另報價。詳見「代購流程」匯率圖。',
-  },
-  {
-    q: '多久會更新一次訂單狀態？',
-    a: '一般會依照訂單整理與出貨進度更新，特殊延遲會公告於最新公告區。',
-  },
-  {
-    q: '付款狀態顯示錯誤怎麼辦？',
-    a: '請提供付款截圖與社群暱稱，私訊客服協助確認。',
-  },
-  {
-    q: '什麼時候會出貨？',
-    a: '回國後會統一通知結帳／出貨，國內以 7-11 賣貨便為主；面交僅台北萬華／桃園八德。',
-  },
-  {
-    q: '可以修改社群暱稱嗎？',
-    a: '可以，請私訊官方 LINE，客服會協助更新，避免查詢不到訂單。',
-  },
-  {
-    q: '預購商品可以取消嗎？',
-    a: '預購／喊單後原則視為成立，不接受任意取消；詳細規則請見代購流程圖與社群公告。',
-  },
-  {
-    q: '如何聯絡客服？',
-    a: '請使用官方 LINE 客服，並提供社群暱稱與問題內容。',
+    id: 'mc3',
+    title: '標本品相與修補核對',
+    date: '2026/11/28',
+    category: '提醒',
+    description: '下單前可要求正反面、比例尺與修補處近照；未提供資料會標註待確認。',
   },
 ]
 
-export const PROCESS_STEPS: { n: number; title: string; detail: string }[] = [
-  {
-    n: 1,
-    title: '第一次交易先加官方 LINE',
-    detail: '加好友後主動告知群組暱稱並留資料；之後改名也請私訊更新，才查得到單。',
-  },
-  {
-    n: 2,
-    title: '連線／記事本喊單',
-    detail: '在當天記事本截圖＋留言數量。首次交易超過 NT$1,000 需先付訂金；有買到會按貼圖。',
-  },
-  {
-    n: 3,
-    title: '討論串問價與許願',
-    detail: '各店有獨立討論串，問價／庫存／許願請留言在對應串（如駿河屋、安美）。',
-  },
-  {
-    n: 4,
-    title: '預購：留言 → 結單通知付款 → 匯款後採購',
-    detail: '預購於記事本留言；結單後通知金額與期限；確認匯款後才開始購買。',
-  },
-  {
-    n: 5,
-    title: '回國後統一通知結帳／出貨',
-    detail: '以 7-11 賣貨便為主；可加購紙板／紙箱。面交僅台北萬華／桃園八德（需配合時間）。',
-  },
-  {
-    n: 6,
-    title: '匯率與價格',
-    detail: '一般日幣×0.3（尾數取 0/5）；滿 NT$5,000 可用 0.29。盲抽／二手店另有定價表，重物另報價。',
-  },
-]
+export const DEFAULT_ANNOUNCEMENTS: PortalAnnouncement[] =
+  brand.id === 'mcurator' ? MCURATOR_ANNOUNCEMENTS : HEINA_ANNOUNCEMENTS
+
+/** Brand-aware defaults (Heina vs 跡錄 MCurator). */
+export const FAQ_ITEMS: { q: string; a: string }[] = publicCopy.faqItems.map((x) => ({ ...x }))
+
+export const PROCESS_STEPS: { n: number; title: string; detail: string }[] = publicCopy.processSteps.map(
+  (s) => ({ ...s }),
+)
 
 export type SocialRow = {
   id: string
@@ -135,48 +91,49 @@ export function buildSocialRows(p: PortalConfig): SocialRow[] {
   const threads = p.threadsUrl || ''
   const preorder = p.preorderShopUrl || ''
   const spot = p.spotShopUrl || p.linePayUrl || ''
+  const isMc = brand.id === 'mcurator'
 
   return [
     {
       id: 'line-friend',
-      label: '加官方賴好友',
-      description: '訂單問題、改名、付款與客服協助',
+      label: isMc ? '官方 LINE 私訊' : '加官方賴好友',
+      description: isMc ? '化石詢價、報價確認、付款與售後協助' : '訂單問題、改名、付款與客服協助',
       href: lineFriend || '#',
       icon: 'line',
     },
     {
       id: 'line-shop',
-      label: 'LINE購物社群',
-      description: '新品公告、喊單與社群更新',
+      label: isMc ? '標本代尋詢價' : 'LINE購物社群',
+      description: isMc ? '傳連結、照片或標本名稱即可詢價' : '新品公告、喊單與社群更新',
       href: lineShop || '#',
       icon: 'users',
     },
     {
       id: 'ig',
       label: 'Official Instagram',
-      description: '商品分享、開箱與最新消息',
+      description: isMc ? '標本分享與最新到貨' : '商品分享、開箱與最新消息',
       href: insta || '#',
       icon: 'insta',
     },
     {
       id: 'threads',
       label: 'Official Threads',
-      description: '日常更新與公告提醒',
+      description: isMc ? '代購公告與到貨提醒' : '日常更新與公告提醒',
       href: threads || '#',
       icon: 'threads',
     },
     {
       id: 'preorder',
-      label: '預購下單賣場',
-      description: '目前開放預購商品',
-      href: preorder || '#',
+      label: isMc ? '代購指南' : '預購下單賣場',
+      description: isMc ? '流程、品相、匯率與運費二補' : '目前開放預購商品',
+      href: preorder || (isMc ? '#guide' : '#'),
       icon: 'bag',
     },
     {
       id: 'spot',
-      label: '現貨賣場',
-      description: '可直接購買的現貨商品',
-      href: spot || '#',
+      label: isMc ? '訂單查詢' : '現貨賣場',
+      description: isMc ? '查付款狀態與到貨進度' : '可直接購買的現貨商品',
+      href: spot || (isMc ? '#order-search' : '#'),
       icon: 'box',
     },
   ]

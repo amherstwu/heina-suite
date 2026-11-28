@@ -69,13 +69,10 @@ import {
   PROCESS_STEPS,
 } from '../pages/customer-portal/staticContent'
 
+import { portalFallback } from '../brand'
+
 const defaultPortal = {
-  title: 'Heina訂單自助查詢',
-  intro: '輸入社群暱稱即可查詢訂單狀態與付款資訊。',
-  websiteUrl: '',
-  groupUrl: '',
-  extraNote: '付款後請回傳後五碼；金額疑問請先聯絡代購主再匯款。',
-  lookupDesc: '請輸入在社群裡的名字。若有改名或無法查詢請私訊官方 LINE。查單密碼為 4 位數字，可自行修改。',
+  ...portalFallback,
   announcements: DEFAULT_ANNOUNCEMENTS,
   faqItems: FAQ_ITEMS,
   processSteps: PROCESS_STEPS,

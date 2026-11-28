@@ -1,7 +1,7 @@
 /** 試算表開啟時：建立選單（可手動執行初始化） */
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu('Heina Suite')
+    .createMenu(suiteMenuName_())
     .addItem('初始化分頁（團購／記帳／預購）', 'heinaSuiteSetupSheets')
     .addItem('記帳 Smoke Test（寫入試算表）', 'runLedgerSmokeTestFromMenu_')
     .addToUi();
@@ -23,4 +23,3 @@ function runLedgerSmokeTestFromMenu_() {
     : '失敗：' + result.message + '\n' + JSON.stringify(result.detail, null, 2);
   SpreadsheetApp.getUi().alert(msg.slice(0, 1800));
 }
-

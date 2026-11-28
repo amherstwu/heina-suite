@@ -2,8 +2,10 @@
  * 後台登入防火牆（本機）：連續錯誤鎖定、成功後清除計數。
  * 無法取代伺服器／CDN 層 IP 限制，但可擋簡單密碼暴力嘗試。
  */
-const STORAGE_FAILS = 'heina.admin.loginFailCount'
-const STORAGE_LOCK_UNTIL = 'heina.admin.loginLockUntil'
+import { brandStorage } from '../brand'
+
+const STORAGE_FAILS = brandStorage.adminLoginFails
+const STORAGE_LOCK_UNTIL = brandStorage.adminLoginLockUntil
 
 export type AdminFirewallPolicy = {
   maxAttempts: number

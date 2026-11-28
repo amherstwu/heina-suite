@@ -10,6 +10,8 @@ import {
   Sparkles,
   Truck,
 } from 'lucide-react'
+import { brandCoupons } from '../../brand'
+import { APP_BRAND_SHOP } from '../../daigou/constants'
 import { HEINA_OFFICIAL_LINE_URL } from '../../daigou/heinaPublicCopy'
 import { usePublicCatalog } from '../../storefront/usePublicCatalog'
 import { PublicProductCard } from '../storefront/PublicProductCard'
@@ -84,7 +86,7 @@ export function PortalMarketingHomeSections() {
         <div className="kp-mkt-gallery-hero">
           <img src={PORTAL_MARKETING_IMAGES.gallery} alt="動漫周邊代購熱門品項" loading="lazy" decoding="async" />
           <div className="kp-mkt-gallery-hero-cap">
-            <p className="kp-mkt-gallery-tag">Heina 代購實景</p>
+            <p className="kp-mkt-gallery-tag">{APP_BRAND_SHOP} 代購實景</p>
             <p className="kp-mkt-gallery-title">連線開團 · 現貨到台 · 開箱出貨</p>
           </div>
         </div>
@@ -114,9 +116,9 @@ export function PortalMarketingHomeSections() {
         <div className="kp-mkt-head">
           <span className="kp-mkt-kicker">
             <Sparkles size={14} aria-hidden />
-            為什麼跟 Heina？
+            為什麼跟 {APP_BRAND_SHOP}？
           </span>
-          <h2 className="kp-mkt-h2">日本動漫代購，一頁說清楚</h2>
+          <h2 className="kp-mkt-h2">代購 · 現購 · 團購，一頁說清楚</h2>
           <p className="kp-mkt-lead">從連線喊單到回國出貨，代購不只是買東西——是付款與物流都透明的完整服務。</p>
         </div>
         <div className="kp-mkt-bento">
@@ -154,7 +156,9 @@ export function PortalMarketingHomeSections() {
             <div className="kp-mkt-promo-content">
               <span className="kp-mkt-promo-tag">限時優惠</span>
               <h3>現貨滿千折百</h3>
-              <p>購物車輸入 HEINA100，現貨滿 NT$1,000 現折 $100。</p>
+              <p>
+                購物車輸入 {brandCoupons[0]?.code || 'SPOT95'}，現貨滿門檻即可折抵。
+              </p>
               <span className="kp-mkt-promo-link">
                 前往商城 <ArrowRight size={16} />
               </span>

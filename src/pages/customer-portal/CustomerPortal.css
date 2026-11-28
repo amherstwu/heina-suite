@@ -121,6 +121,14 @@
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35) inset;
 }
 
+img.kp-brand-mark--logo {
+  display: block;
+  object-fit: cover;
+  padding: 0;
+  background: transparent;
+  box-shadow: 0 0 0 1px rgba(61, 107, 92, 0.2);
+}
+
 .kp-brand-text {
   font-family: var(--kp-display);
   font-weight: 800;

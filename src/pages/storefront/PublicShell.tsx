@@ -3,6 +3,7 @@ import { Menu, MessageCircle, ShoppingBag, X } from 'lucide-react'
 import { useState } from 'react'
 import { HEINA_OFFICIAL_LINE_URL } from '../../daigou/heinaPublicCopy'
 import { APP_BRAND_SHOP } from '../../daigou/constants'
+import { brandLogoUrl, brandMarkLetter } from '../../brand/assets'
 import { useStorefrontCart } from '../../storefront/cartStore'
 import { PortalLayoutBadge } from '../customer-portal/PortalLayoutBadge'
 import { usePortalLayoutMode } from '../customer-portal/portalLayoutPreference'
@@ -27,9 +28,13 @@ export function PublicShell() {
       <header className="sf-header">
         <div className="sf-container flex h-16 items-center justify-between gap-3">
           <Link to="/lookup" className="flex items-center gap-2 no-underline">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-sm font-black text-white">
-              H
-            </span>
+            {brandLogoUrl ? (
+              <img src={brandLogoUrl} alt="" className="h-9 w-9 rounded-lg object-cover" />
+            ) : (
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-sm font-black text-white">
+                {brandMarkLetter}
+              </span>
+            )}
             <div>
               <div className="text-sm font-bold text-white">{APP_BRAND_SHOP}</div>
               <div className="hidden text-[10px] text-slate-400 sm:block">官方代購 · 現貨 · 查物流</div>
@@ -54,15 +59,17 @@ export function PublicShell() {
           <div className="flex items-center gap-2">
             <PortalLayoutBadge layout={effectiveLayout} />
             <StorefrontLayoutToggle mode={mode} onChange={setMode} />
-            <a
-              href={HEINA_OFFICIAL_LINE_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="sf-btn-ghost sf-line-btn hidden !py-2 !text-xs lg:inline-flex"
-            >
-              <MessageCircle size={16} />
-              LINE
-            </a>
+            {HEINA_OFFICIAL_LINE_URL ? (
+              <a
+                href={HEINA_OFFICIAL_LINE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="sf-btn-ghost sf-line-btn hidden !py-2 !text-xs lg:inline-flex"
+              >
+                <MessageCircle size={16} />
+                LINE
+              </a>
+            ) : null}
             <Link
               to="/cart"
               className="relative inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-200 no-underline"

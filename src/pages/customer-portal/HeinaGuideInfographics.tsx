@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { brand } from '../../brand'
 import { HEINA_GUIDE_INFOGRAPHICS, type HeinaGuideInfographic } from './heinaGuideInfographicData'
+import { MCuratorGuidePanels } from './MCuratorGuidePanels'
 import './heinaGuideInfographics.css'
 
 type Props = {
@@ -11,6 +13,14 @@ type Props = {
 }
 
 export function HeinaGuideInfographics({ variant = 'lookup', className = '', items }: Props) {
+  // MCurator uses structured cream panels; ignore JPG carousel overrides for brand fidelity.
+  if (brand.id === 'mcurator') {
+    return <MCuratorGuidePanels variant={variant} className={className} />
+  }
+  return <HeinaGuideInfographicsCarousel variant={variant} className={className} items={items} />
+}
+
+function HeinaGuideInfographicsCarousel({ variant = 'lookup', className = '', items }: Props) {
   const list = items?.length ? items : HEINA_GUIDE_INFOGRAPHICS
   const [active, setActive] = useState<HeinaGuideInfographic | null>(null)
   const [slide, setSlide] = useState(0)

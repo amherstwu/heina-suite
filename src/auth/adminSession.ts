@@ -2,13 +2,14 @@
  * 後台登入工作階段（僅 sessionStorage，關閉分頁即失效）。
  * 此為應用層閘道；正式環境仍建議於反向代理／Cloudflare Access／VPN 限制來源 IP 或路徑。
  */
+import { brandStorage } from '../brand'
 import { sha256Hex } from './sha256'
 
-const STORAGE_UNTIL = 'heina_suite_admin_sess_until'
-const STORAGE_MARK = 'heina_suite_admin_sess_v1'
-const STORAGE_TOKEN = 'heina_suite_admin_token'
+const STORAGE_UNTIL = brandStorage.adminSessUntil
+const STORAGE_MARK = brandStorage.adminSessMark
+const STORAGE_TOKEN = brandStorage.adminToken
 
-const PEPPER = 'heina-suite-admin-gate-v1'
+const PEPPER = brandStorage.adminPepper
 
 function toHex(buf: ArrayBuffer): string {
   return Array.from(new Uint8Array(buf))
