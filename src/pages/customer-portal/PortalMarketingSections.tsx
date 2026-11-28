@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import type { PortalConfig } from '../../api/types'
+import { brand } from '../../brand'
 import { APP_BRAND_SHOP } from '../../daigou/constants'
 import {
   announcementsFor,
@@ -306,9 +307,13 @@ export function PortalMarketingSections({ portal }: { portal: PortalConfig }) {
           </section>
 
           <section role="tabpanel" hidden={tab !== 'guide'} className={'kp-tab-panel' + (tab === 'guide' ? ' is-open' : '')}>
-            <h3 className="kp-h3-tab">代購流程說明</h3>
+            <h3 className="kp-h3-tab">
+              {brand.id === 'mcurator' ? '化石標本代購指南' : '代購流程說明'}
+            </h3>
             <p className="kp-support-text" style={{ marginBottom: '0.75rem' }}>
-              以下為官方流程圖（購物、交易規則、匯率）。點圖可放大閱讀。
+              {brand.id === 'mcurator'
+                ? '代購流程、標本與到貨須知、匯率與運費二補。請於確認訂單前核對 LINE 報價內容。'
+                : '左右滑動查看流程圖，點圖可放大。'}
             </p>
             <HeinaGuideInfographics variant="portal" />
             <h3 className="kp-h3-tab">購買流程摘要</h3>

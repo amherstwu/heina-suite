@@ -41,22 +41,23 @@ html[data-brand='mcurator'] {
   --font-display: 'Instrument Serif', 'Noto Serif TC', 'Fraunces', Georgia, serif;
   --font-body: 'Inter', 'Noto Sans TC', ui-sans-serif, system-ui, sans-serif;
 
-  --mc-ink: #172b24;
-  --mc-ink-soft: #3d5249;
-  --mc-muted: #61736b;
-  --mc-page: #f5f7f6;
-  --mc-page-deep: #eef2f0;
+  --mc-ink: #2e4d48;
+  --mc-ink-soft: #4a5f59;
+  --mc-muted: #6b736e;
+  --mc-page: #faf9f6;
+  --mc-page-deep: #f5f5ed;
   --mc-surface: #ffffff;
   --mc-card: #ffffff;
-  --mc-line: #dce5df;
-  --mc-line-strong: #b9c9bf;
-  --mc-primary: #245540;
-  --mc-primary-deep: #1b4232;
-  --mc-primary-soft: #e9f2ec;
+  --mc-line: #e2ddd4;
+  --mc-line-strong: #cfc8bc;
+  --mc-primary: #2e4d48;
+  --mc-primary-deep: #1f3834;
+  --mc-primary-soft: #e6ede8;
   --mc-mist: #8ccfa8;
   --mc-gold: #8a6d1f;
   --mc-gold-bright: #d8b26e;
   --mc-champagne: #a68d5e;
+  --mc-tan: #e8e4d9;
   --mc-night: #05080a;
   --mc-night-mid: #0f1613;
   --mc-night-raised: #16201b;
@@ -98,59 +99,59 @@ html[data-brand='mcurator'] {
 
 html[data-brand='mcurator'] .theme-light,
 html[data-brand='mcurator'].theme-light {
-  --color-ds-bg: #f5f7f6;
+  --color-ds-bg: #faf9f6;
   --color-ds-surface: #ffffff;
   --color-ds-surface-raised: #ffffff;
   --color-ds-card: #ffffff;
-  --color-ds-primary: #245540;
+  --color-ds-primary: #2e4d48;
   --color-ds-secondary: #8ccfa8;
-  --color-ds-highlight: #e9f2ec;
-  --color-ds-text: #172b24;
-  --color-ds-text-secondary: #3d5249;
-  --color-ds-text-muted: #61736b;
-  --color-ds-success: #245540;
+  --color-ds-highlight: #e6ede8;
+  --color-ds-text: #2e4d48;
+  --color-ds-text-secondary: #4a5f59;
+  --color-ds-text-muted: #6b736e;
+  --color-ds-success: #2e4d48;
   --color-ds-warning: #8a6d1f;
   --color-ds-danger: #b42318;
-  --ds-chrome-border: rgba(36, 85, 64, 0.16);
-  --ds-chrome-border-faint: rgba(36, 85, 64, 0.1);
-  --ds-chrome-hover-bg: rgba(36, 85, 64, 0.1);
-  --ds-chrome-active-bg: rgba(36, 85, 64, 0.18);
+  --ds-chrome-border: rgba(46, 77, 72, 0.16);
+  --ds-chrome-border-faint: rgba(46, 77, 72, 0.1);
+  --ds-chrome-hover-bg: rgba(46, 77, 72, 0.1);
+  --ds-chrome-active-bg: rgba(46, 77, 72, 0.18);
   --ds-chrome-inset-line: rgba(255, 255, 255, 0.7);
-  --ds-chrome-card-top: rgba(233, 242, 236, 0.85);
+  --ds-chrome-card-top: rgba(230, 237, 232, 0.85);
 }
 
 html[data-brand='mcurator'] .ds-app-bg {
   background-color: var(--color-ds-bg);
   background-image:
-    radial-gradient(ellipse 110% 65% at 0% 0%, color-mix(in srgb, #e9f2ec 70%, transparent), transparent 55%),
-    radial-gradient(ellipse 80% 50% at 100% 100%, color-mix(in srgb, #245540 10%, transparent), transparent 50%),
-    linear-gradient(180deg, #f5f7f6 0%, #eef2f0 100%);
+    radial-gradient(ellipse 110% 65% at 0% 0%, color-mix(in srgb, #e6ede8 70%, transparent), transparent 55%),
+    radial-gradient(ellipse 80% 50% at 100% 100%, color-mix(in srgb, #2e4d48 8%, transparent), transparent 50%),
+    linear-gradient(180deg, #faf9f6 0%, #f5f5ed 100%);
 }
 
 /* ── Customer lookup (#/lookup) ── */
 html[data-brand='mcurator'] .lk {
-  --lk-bg: #f5f7f6;
+  --lk-bg: #faf9f6;
   --lk-surface: #ffffff;
-  --lk-ink: #172b24;
-  --lk-muted: #61736b;
-  --lk-line: #dce5df;
-  --lk-primary: #245540;
-  --lk-primary-hover: #1b4232;
-  --lk-primary-soft: #e9f2ec;
-  --lk-accent: #245540;
-  --lk-accent-soft: #e9f2ec;
-  --lk-mint: #8ccfa8;
-  --lk-hero-bg: linear-gradient(180deg, #f9f8f6 0%, #eef2f0 100%);
-  --lk-sticker-line: #172b24;
-  --lk-ok: #1b4232;
-  --lk-ok-bg: #e9f2ec;
+  --lk-ink: #2e4d48;
+  --lk-muted: #6b736e;
+  --lk-line: #e2ddd4;
+  --lk-primary: #2e4d48;
+  --lk-primary-hover: #1f3834;
+  --lk-primary-soft: #e6ede8;
+  --lk-accent: #2e4d48;
+  --lk-accent-soft: #e6ede8;
+  --lk-mint: #e8e4d9;
+  --lk-hero-bg: linear-gradient(180deg, #faf9f6 0%, #f5f5ed 100%);
+  --lk-sticker-line: #2e4d48;
+  --lk-ok: #1f3834;
+  --lk-ok-bg: #e6ede8;
   --lk-warn: #8a6d1f;
   --lk-warn-bg: #f5efd8;
-  --lk-shadow: 0 1px 0 rgba(23, 43, 36, 0.06), 0 10px 28px rgba(23, 43, 36, 0.08);
+  --lk-shadow: 0 1px 0 rgba(46, 77, 72, 0.06), 0 10px 28px rgba(46, 77, 72, 0.08);
   --lk-font-cute: var(--font-display);
   accent-color: var(--lk-primary);
   background:
-    radial-gradient(ellipse 80% 40% at 100% 0%, rgba(140, 207, 168, 0.22), transparent 55%),
+    radial-gradient(ellipse 80% 40% at 100% 0%, rgba(232, 228, 217, 0.55), transparent 55%),
     var(--lk-bg);
 }
 
@@ -367,43 +368,60 @@ html[data-brand='mcurator'] .kp-layout-badge--mobile {
   border-color: rgba(180, 220, 200, 0.22) !important;
 }
 
-/* ── Marketing home (#/home) ── */
+/* ── Marketing home (#/home) — cream museum catalog ── */
 html[data-brand='mcurator'] .mkt-page {
-  --mkt-bg: #05080a;
-  --mkt-surface: rgba(255, 255, 255, 0.06);
-  --mkt-border: rgba(180, 220, 200, 0.14);
-  --mkt-pink: #d8b26e;
-  --mkt-teal: #8fd6b0;
-  --mkt-gold: #d8b26e;
-  --mkt-violet: #5a9a78;
-  background: var(--mkt-bg);
-  color: #f4f7f5;
+  --mkt-bg: #faf9f6;
+  --mkt-surface: #ffffff;
+  --mkt-border: rgba(46, 77, 72, 0.12);
+  --mkt-pink: #8c6b4f;
+  --mkt-teal: #2e4d48;
+  --mkt-gold: #8a6d1f;
+  --mkt-violet: #4a5f59;
+  background:
+    radial-gradient(ellipse 70% 40% at 100% 0%, rgba(232, 228, 217, 0.7), transparent 55%),
+    radial-gradient(ellipse 50% 35% at 0% 80%, rgba(230, 237, 232, 0.8), transparent 50%),
+    var(--mkt-bg);
+  color: #2e4d48;
 }
 
 html[data-brand='mcurator'] .mkt-hero h1,
 html[data-brand='mcurator'] .mkt-section-head h2,
 html[data-brand='mcurator'] .mkt-cta-band h2 {
   font-family: var(--font-display);
+  color: #2e4d48;
 }
 
 html[data-brand='mcurator'] .mkt-hero h1 {
   animation: mc-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+html[data-brand='mcurator'] .mkt-hero h1 span,
+html[data-brand='mcurator'] .mkt-hero-lead,
+html[data-brand='mcurator'] .mkt-section-head p,
+html[data-brand='mcurator'] .mkt-stat span,
+html[data-brand='mcurator'] .mkt-bento-card p,
+html[data-brand='mcurator'] .mkt-step p {
+  color: #4a5f59;
+}
+
+html[data-brand='mcurator'] .mkt-stat strong {
+  color: #2e4d48;
+}
+
 html[data-brand='mcurator'] .mkt-hero-glow::before {
-  background: radial-gradient(circle, rgba(143, 214, 176, 0.4), transparent 70%);
+  background: radial-gradient(circle, rgba(230, 237, 232, 0.9), transparent 70%);
   animation: mc-glow-breathe 9s ease-in-out infinite;
 }
 
 html[data-brand='mcurator'] .mkt-hero-glow::after {
-  background: radial-gradient(circle, rgba(216, 178, 110, 0.28), transparent 70%);
+  background: radial-gradient(circle, rgba(232, 228, 217, 0.75), transparent 70%);
   animation: mc-glow-breathe 11s ease-in-out 1.2s infinite;
 }
 
 html[data-brand='mcurator'] .mkt-badge {
-  color: #8fd6b0;
-  background: rgba(143, 214, 176, 0.14);
-  border: 1px solid rgba(180, 220, 200, 0.18);
+  color: #2e4d48;
+  background: #e6ede8;
+  border: 1px solid rgba(46, 77, 72, 0.12);
   border-radius: 0.55rem;
   text-transform: none;
   letter-spacing: 0.04em;
@@ -411,22 +429,60 @@ html[data-brand='mcurator'] .mkt-badge {
 }
 
 html[data-brand='mcurator'] .mkt-btn-glow {
-  background: linear-gradient(135deg, #d8b26e, #a68d5e) !important;
-  color: #0d1a14 !important;
+  background: #2e4d48 !important;
+  color: #faf9f6 !important;
   border-radius: 0.75rem !important;
+  box-shadow: 0 10px 24px rgba(46, 77, 72, 0.22) !important;
 }
 
 html[data-brand='mcurator'] .mkt-btn-outline {
-  border-color: rgba(180, 220, 200, 0.28) !important;
-  color: #c8d6d0 !important;
+  border-color: rgba(46, 77, 72, 0.22) !important;
+  color: #2e4d48 !important;
+  background: rgba(255, 255, 255, 0.72) !important;
   border-radius: 0.75rem !important;
 }
 
 html[data-brand='mcurator'] .mkt-float-card {
   border-radius: 1rem;
-  border: 1px solid rgba(180, 220, 200, 0.16);
-  background: rgba(11, 17, 21, 0.82);
+  border: 1px solid rgba(46, 77, 72, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  color: #2e4d48;
+  box-shadow: 0 12px 28px rgba(46, 77, 72, 0.1);
   animation: mc-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+html[data-brand='mcurator'] .mkt-bento-card {
+  background: #ffffff;
+  border: 1px solid rgba(46, 77, 72, 0.1);
+  color: #2e4d48;
+}
+
+html[data-brand='mcurator'] .mkt-bento-card h3,
+html[data-brand='mcurator'] .mkt-step h4,
+html[data-brand='mcurator'] .mkt-float-card h3,
+html[data-brand='mcurator'] .mkt-float-stat {
+  color: #2e4d48 !important;
+}
+
+html[data-brand='mcurator'] .mkt-bento-card p,
+html[data-brand='mcurator'] .mkt-step p,
+html[data-brand='mcurator'] .mkt-float-card p {
+  color: #4a5f59 !important;
+}
+
+html[data-brand='mcurator'] .mkt-stats {
+  color: #2e4d48;
+  border-color: rgba(46, 77, 72, 0.1);
+}
+
+html[data-brand='mcurator'] .lk-teach-go {
+  color: #2e4d48 !important;
+  background: #e6ede8 !important;
+}
+
+html[data-brand='mcurator'] .lk-teach-card {
+  border-color: rgba(46, 77, 72, 0.12);
+  background: #ffffff;
 }
 
 html[data-brand='mcurator'] .mkt-bento-card.pink::before {
@@ -437,49 +493,79 @@ html[data-brand='mcurator'] .mkt-bento-card.violet::before {
   background: var(--mkt-violet);
 }
 
+html[data-brand='mcurator'] .mkt-bento-card.teal::before {
+  background: var(--mkt-teal);
+}
+
 html[data-brand='mcurator'] .mkt-promo.hot {
-  background: linear-gradient(135deg, #1b4232 0%, #245540 48%, #a68d5e 100%);
+  background: linear-gradient(135deg, #2e4d48 0%, #1f3834 55%, #4a5f59 100%);
+  color: #faf9f6;
 }
 
 html[data-brand='mcurator'] .mkt-promo.cool {
-  background: linear-gradient(135deg, #0b1115 0%, #16201b 48%, #2a5f73 100%);
+  background: linear-gradient(135deg, #e6ede8 0%, #f5f5ed 48%, #e8e4d9 100%);
+  color: #2e4d48;
+  border: 1px solid rgba(46, 77, 72, 0.12);
+}
+
+html[data-brand='mcurator'] .mkt-promo.cool h3,
+html[data-brand='mcurator'] .mkt-promo.cool p,
+html[data-brand='mcurator'] .mkt-promo.cool .mkt-promo-tag,
+html[data-brand='mcurator'] .mkt-promo.cool .mkt-promo-arrow {
+  color: #2e4d48 !important;
+}
+
+html[data-brand='mcurator'] .mkt-promo.hot h3,
+html[data-brand='mcurator'] .mkt-promo.hot p,
+html[data-brand='mcurator'] .mkt-promo.hot .mkt-promo-tag,
+html[data-brand='mcurator'] .mkt-promo.hot .mkt-promo-arrow {
+  color: #faf9f6 !important;
 }
 
 html[data-brand='mcurator'] .mkt-step-num {
-  color: #0d1a14;
-  background: linear-gradient(135deg, #d8b26e, #a68d5e);
+  color: #faf9f6;
+  background: #2e4d48;
 }
 
 html[data-brand='mcurator'] .mkt-products {
-  background: linear-gradient(180deg, transparent, rgba(143, 214, 176, 0.06) 40%, transparent);
+  background: linear-gradient(180deg, transparent, rgba(230, 237, 232, 0.55) 40%, transparent);
 }
 
 html[data-brand='mcurator'] .mkt-cta-band {
-  background: linear-gradient(135deg, rgba(36, 85, 64, 0.45), rgba(168, 141, 94, 0.22));
-  border-color: rgba(180, 220, 200, 0.22);
-  box-shadow: 0 24px 80px rgba(5, 8, 10, 0.35);
+  background: linear-gradient(135deg, #e6ede8, #f5f5ed 55%, #e8e4d9);
+  border: 1px solid rgba(46, 77, 72, 0.12);
+  color: #2e4d48;
+  box-shadow: 0 18px 40px rgba(46, 77, 72, 0.08);
+}
+
+html[data-brand='mcurator'] .mkt-cta-band h2,
+html[data-brand='mcurator'] .mkt-cta-band p {
+  color: #2e4d48;
 }
 
 /* ── Customer portal / kp ── */
 html[data-brand='mcurator'] .kp-portal {
-  --kp-bg0: #0f1613;
-  --kp-bg1: #16201b;
-  --kp-ink: #0d1a14;
-  --kp-ink-soft: #172b24;
-  --kp-text: #e7eeea;
-  --kp-text-muted: rgba(231, 238, 234, 0.72);
-  --kp-pink: #d8b26e;
-  --kp-pink-deep: #a68d5e;
-  --kp-teal: #8fd6b0;
-  --kp-teal-deep: #245540;
-  --kp-yellow: #d7c16d;
+  --kp-bg0: #faf9f6;
+  --kp-bg1: #f5f5ed;
+  --kp-ink: #2e4d48;
+  --kp-ink-soft: #4a5f59;
+  --kp-text: #2e4d48;
+  --kp-text-muted: #6b736e;
+  --kp-pink: #8c6b4f;
+  --kp-pink-deep: #6f5340;
+  --kp-teal: #2e4d48;
+  --kp-teal-deep: #1f3834;
+  --kp-yellow: #8a6d1f;
   --kp-card: #ffffff;
-  --kp-card-soft: #f5f7f6;
-  --kp-line: rgba(180, 220, 200, 0.14);
-  --kp-shadow: 0 18px 50px rgba(5, 8, 10, 0.45);
+  --kp-card-soft: #e6ede8;
+  --kp-line: rgba(46, 77, 72, 0.12);
+  --kp-shadow: 0 18px 40px rgba(46, 77, 72, 0.1);
   --kp-display: var(--font-display);
   --kp-font: var(--font-body);
-  background: linear-gradient(165deg, #0f1613 0%, #0b110e 48%, #16201b 100%);
+  background:
+    radial-gradient(ellipse 70% 40% at 100% 0%, rgba(232, 228, 217, 0.65), transparent 55%),
+    linear-gradient(165deg, #faf9f6 0%, #f5f5ed 100%);
+  color: #2e4d48;
 }
 
 html[data-brand='mcurator'] .kp-brand-mark {
@@ -491,13 +577,13 @@ html[data-brand='mcurator'] .kp-brand-mark {
 
 html[data-brand='mcurator'] .kp-btn-primary,
 html[data-brand='mcurator'] .kp-btn-cta {
-  background: linear-gradient(160deg, #aef0c8, #5a9a78) !important;
-  color: #0d1a14 !important;
+  background: #2e4d48 !important;
+  color: #faf9f6 !important;
 }
 
 html[data-brand='mcurator'] .kp-desktop-pill--brand {
-  background: rgba(36, 85, 64, 0.9) !important;
-  color: #e7eeea !important;
+  background: #2e4d48 !important;
+  color: #faf9f6 !important;
 }
 
 /* ── Admin login ── */

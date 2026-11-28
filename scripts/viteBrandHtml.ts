@@ -22,9 +22,9 @@ const BRANDS: Record<string, BrandTitles> = {
     fontsHref: HEINA_FONTS,
   },
   mcurator: {
-    documentTitle: 'MCurator — 代購 · 現購商城 · 團購 · HelpMeBuy Pro',
-    gasDocumentTitle: 'HelpMeBuy Pro MCurator — 團務後台',
-    themeColor: '#245540',
+    documentTitle: '跡錄 MCurator — 化石標本代購 · 代尋 · HelpMeBuy Pro',
+    gasDocumentTitle: 'HelpMeBuy Pro 跡錄 MCurator — 團務後台',
+    themeColor: '#2e4d48',
     fontsHref: MCURATOR_FONTS,
   },
 }

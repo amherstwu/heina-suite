@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type MouseEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import { brand } from '../brand'
 import { APP_BRAND_SHOP } from '../daigou/constants'
 import { brandLogoUrl, brandMarkLetter } from '../brand/assets'
 import { useApi } from '../context/useApi'
@@ -10,13 +11,14 @@ import { CustomerLookupSiteSections } from './customer-portal/CustomerLookupSite
 import { useCustomerPortalSearch } from './customer-portal/useCustomerPortalSearch'
 
 const BRAND_SYSTEM = '訂單自助查詢'
+const isMc = brand.id === 'mcurator'
 
 const NAV = [
   { href: '#order-search', label: '訂單查詢' },
   { href: '#closing-soon', label: '即將結單' },
   { href: '#open-groups', label: '開團專區' },
   { href: '#news', label: '最新公告' },
-  { href: '#guide', label: '代購流程' },
+  { href: '#guide', label: isMc ? '化石代購指南' : '代購流程' },
   { href: '#faq', label: '常見問題' },
   { href: '#contact', label: '聯絡客服' },
 ] as const

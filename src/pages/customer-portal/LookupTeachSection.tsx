@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { BookOpen } from 'lucide-react'
+import { brand } from '../../brand'
 import type { PortalConfig } from '../../api/types'
 import { faqFor, processStepsFor } from './staticContent'
 import { guideInfographicsFor } from './mergePortal'
@@ -76,7 +77,7 @@ const ILLUSTRATIONS: Record<OpenId, ReactNode> = {
   ),
 }
 
-const CARDS: { id: OpenId; title: string; hint: string }[] = [
+const HEINA_CARDS: { id: OpenId; title: string; hint: string }[] = [
   { id: 'guide', title: '代購流程', hint: '流程圖與文字摘要' },
   { id: 'search-tips', title: '搜尋商品小撇步', hint: '找商品的方式' },
   { id: 'thread-usage', title: '討論串使用', hint: '討論串怎麼用' },
@@ -85,12 +86,18 @@ const CARDS: { id: OpenId; title: string; hint: string }[] = [
   { id: 'faq', title: '常見問題', hint: '查單、付款與出貨' },
 ]
 
+const MCURATOR_CARDS: { id: OpenId; title: string; hint: string }[] = [
+  { id: 'guide', title: '化石代購指南', hint: '流程、品相、匯率與運費' },
+  { id: 'faq', title: '常見問題', hint: '報價、二補、破損與退貨' },
+]
+
 export function LookupTeachSection({ portal }: { portal: PortalConfig }) {
   const [open, setOpen] = useState<OpenId | null>(null)
   const steps = processStepsFor(portal)
   const faq = faqFor(portal).slice(0, 8)
   const imageCards = teachCardsFor(portal)
-  const current = CARDS.find((c) => c.id === open)
+  const cards = brand.id === 'mcurator' ? MCURATOR_CARDS : HEINA_CARDS
+  const current = cards.find((c) => c.id === open)
   const imageCard = imageCards.find((c) => c.id === open)
 
   useEffect(() => {
@@ -107,12 +114,16 @@ export function LookupTeachSection({ portal }: { portal: PortalConfig }) {
       <div className="lk-teach-head">
         <h2 id="lk-teach-title" className="lk-teach-banner">
           <BookOpen className="lk-teach-banner-icon" aria-hidden />
-          使用教學
+          {brand.id === 'mcurator' ? '化石代購指南' : '使用教學'}
         </h2>
-        <p className="lk-teach-lead">點擊卡片即可展開詳細說明與步驟</p>
+        <p className="lk-teach-lead">
+          {brand.id === 'mcurator'
+            ? '確認訂單前請閱讀代購流程與交易須知'
+            : '點擊卡片即可展開詳細說明與步驟'}
+        </p>
       </div>
       <div className="lk-teach-grid">
-        {CARDS.map((card, i) => {
+        {cards.map((card, i) => {
           return (
           <button
             key={card.id}
@@ -155,25 +166,29 @@ export function LookupTeachSection({ portal }: { portal: PortalConfig }) {
             </div>
             <div className="lk-teach-dialog-body">
               {open === 'guide' ? (
-                <>
-                  <p className="lk-site-block-desc">官方流程圖：購物、交易規則與匯率計算（點圖可放大）</p>
-                  <HeinaGuideInfographics variant="lookup" items={guideInfographicsFor(portal)} />
-                  <div className="lk-site-block-head lk-site-block-head--sub">
-                    <h3 className="lk-site-block-subtitle">文字摘要</h3>
-                    <p className="lk-site-block-desc">從下單到取貨的步驟說明</p>
-                  </div>
-                  <ol className="lk-steps">
-                    {steps.map((s) => (
-                      <li key={s.n} className="lk-step">
-                        <span className="lk-step-num">{s.n}</span>
-                        <div>
-                          <p className="lk-step-title">{s.title}</p>
-                          <p className="lk-step-detail">{s.detail}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </>
+                brand.id === 'mcurator' ? (
+                  <HeinaGuideInfographics variant="lookup" />
+                ) : (
+                  <>
+                    <p className="lk-site-block-desc">官方流程圖：購物、交易規則與匯率計算（點圖可放大）</p>
+                    <HeinaGuideInfographics variant="lookup" items={guideInfographicsFor(portal)} />
+                    <div className="lk-site-block-head lk-site-block-head--sub">
+                      <h3 className="lk-site-block-subtitle">文字摘要</h3>
+                      <p className="lk-site-block-desc">從下單到取貨的步驟說明</p>
+                    </div>
+                    <ol className="lk-steps">
+                      {steps.map((s) => (
+                        <li key={s.n} className="lk-step">
+                          <span className="lk-step-num">{s.n}</span>
+                          <div>
+                            <p className="lk-step-title">{s.title}</p>
+                            <p className="lk-step-detail">{s.detail}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                )
               ) : null}
               {open === 'faq' ? (
                 <div className="lk-faq-list">

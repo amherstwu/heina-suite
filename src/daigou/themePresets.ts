@@ -78,16 +78,16 @@ export const MCURATOR_DARK_SHELL = {
   danger: '#d08080',
 }
 
-/** MCurator 淺色殼 — MCurator-App workspace light */
+/** MCurator 淺色殼 — 跡錄 cream catalog */
 export const MCURATOR_LIGHT_SHELL = {
-  bg: '#f5f7f6',
+  bg: '#faf9f6',
   surface: '#ffffff',
   surfaceRaised: '#ffffff',
   card: '#ffffff',
-  text: '#172b24',
-  textSecondary: '#3d5249',
-  textMuted: '#61736b',
-  success: '#245540',
+  text: '#2e4d48',
+  textSecondary: '#4a5f59',
+  textMuted: '#6b736e',
+  success: '#2e4d48',
   warning: '#8a6d1f',
   danger: '#b42318',
 }
@@ -128,11 +128,11 @@ export const MCURATOR_CHROME_LIGHT = {
   cardTopLine: 'rgba(233, 242, 236, 0.85)',
 }
 
-/** MCurator 預設強調色 — App primary / mint / soft */
+/** MCurator 預設強調色 — 跡錄 teal / sage */
 export const MCURATOR_DEFAULT_ACCENT: AccentSet = {
-  primary: '#245540',
+  primary: '#2e4d48',
   secondary: '#8ccfa8',
-  highlight: '#e9f2ec',
+  highlight: '#e6ede8',
 }
 
 export function resolveAccentColors(

@@ -9,7 +9,7 @@ import { ApiProvider } from './context/ApiProvider.tsx'
 document.documentElement.dataset.brand = brand.id
 if (brand.id === 'mcurator') {
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', '#245540')
+  if (meta) meta.setAttribute('content', '#2e4d48')
 }
 
 createRoot(document.getElementById('root')!).render(
