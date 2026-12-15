@@ -1,9 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
-import { FileDown, FileSpreadsheet, Upload, ShieldAlert, CheckCircle2 } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { FileDown, FileSpreadsheet, Upload, ShieldAlert, CheckCircle2, RotateCcw } from 'lucide-react'
 import { Btn, Card, PageHeader } from '../components/ui'
 import { useDaigouStore } from '../daigou/store'
 import { useApi } from '../context/useApi'
-import type { ExportDataPackResult, ImportDataPackResult } from '../api/types'
+import type { ExportDataPackResult, GroupBuyAppData, GroupBuySavePayload, ImportDataPackResult } from '../api/types'
+import {
+  mergeRecoveredGroups,
+  recoverGroupsFromDaigouState,
+} from '../modules/groupbuy/recoverGroupsFromDaigou'
+import { syncV50GroupOrdersToDaigou } from '../modules/groupbuy/v50DaigouSync'
 import {
   downloadHeinaDataPackXlsx,
   parseHeinaDataPackFromXlsx,
@@ -46,13 +51,77 @@ export function IntegrationsPage() {
   const [packBusy, setPackBusy] = useState(false)
   const [packMode, setPackMode] = useState<DataPackImportMode>('merge')
   const [packPreview, setPackPreview] = useState<string>('')
+  const [recoverBusy, setRecoverBusy] = useState(false)
+  const [recoverMsg, setRecoverMsg] = useState('')
 
   useEffect(() => {
     if (!registerGroupId && s.groups[0]?.id) setRegisterGroupId(s.groups[0].id)
   }, [s.groups, registerGroupId])
 
+  const recoveredPreview = useMemo(
+    () =>
+      recoverGroupsFromDaigouState({
+        groups: s.groups,
+        orders: s.orders,
+        customers: s.customers,
+      }),
+    [s.groups, s.orders, s.customers],
+  )
+
   const defaultGroup = s.groups[0]?.id
   const img = 'https://picsum.photos/seed/import/200/200'
+
+  async function restoreGroupsFromLocalMirror() {
+    const recovered = recoverGroupsFromDaigouState({
+      groups: s.groups,
+      orders: s.orders,
+      customers: s.customers,
+    })
+    if (!recovered.groups.length) {
+      addToast('本機沒有可還原的團務鏡像（需曾從雲端同步過的客單）', 'err')
+      return
+    }
+    const lines = recovered.summaries
+      .slice(0, 12)
+      .map((x) => `· ${x.name}（${x.status}｜客訂 ${x.orderCount}）`)
+      .join('\n')
+    const more =
+      recovered.summaries.length > 12 ? `\n…另有 ${recovered.summaries.length - 12} 團` : ''
+    const ok = window.confirm(
+      `將用本機客單鏡像還原雲端團務（合併，不覆蓋日記帳）。\n\n可還原 ${recovered.groups.length} 團、客訂合計 ${recovered.summaries.reduce((a, x) => a + x.orderCount, 0)} 筆：\n${lines}${more}\n\n請確認這台裝置就是金額還在的那支手機／電腦。`,
+    )
+    if (!ok) return
+    setRecoverBusy(true)
+    setRecoverMsg('讀取雲端…')
+    try {
+      const data = await api.call<GroupBuyAppData>({ module: 'groupbuy', action: 'getAppData' })
+      const merged = mergeRecoveredGroups(data.groups || [], recovered.groups)
+      const payload: GroupBuySavePayload = {
+        groups: merged,
+        exchangeRate: data.exchangeRate ?? 0.22,
+        portalConfig: data.portalConfig || {
+          title: '訂單自助查詢',
+          intro: '',
+          websiteUrl: '',
+          groupUrl: '',
+          extraNote: '',
+        },
+        paymentReports: data.paymentReports,
+        consolidationShipments: data.consolidationShipments,
+      }
+      setRecoverMsg('寫回雲端…')
+      await api.call({ module: 'groupbuy', action: 'saveAppData', payload })
+      for (const g of merged) syncV50GroupOrdersToDaigou(g)
+      setRecoverMsg(`已還原並合併：雲端現有 ${merged.length} 團`)
+      addToast(`已還原 ${recovered.groups.length} 團至雲端（合併後共 ${merged.length} 團）`, 'ok')
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : '還原失敗'
+      setRecoverMsg(msg)
+      addToast(msg, 'err')
+    } finally {
+      setRecoverBusy(false)
+    }
+  }
 
   async function downloadDataPack() {
     setPackBusy(true)
@@ -273,6 +342,51 @@ export function IntegrationsPage() {
           </Btn>
         }
       />
+
+      <Card className="!mb-6 !p-5 border-amber-200 bg-amber-50/40">
+        <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-zinc-900">
+          <RotateCcw className="h-5 w-5 text-amber-700" />
+          緊急：從本機客單還原雲端團務
+        </h2>
+        <p className="mb-3 text-sm leading-relaxed text-zinc-700">
+          若雲端「訂單明細」被清空、但這台裝置營運總覽仍顯示待收訂金／尾款，可用本機鏡像重建團務並合併回雲端（不改銀行日記帳）。
+          優先仍建議先用 Google 試算表版本紀錄還原；此工具是備援。
+        </p>
+        <p className="mb-3 text-sm text-zinc-700">
+          本機可還原：
+          <strong className="mx-1">{recoveredPreview.groups.length}</strong>
+          團、客訂
+          <strong className="mx-1">
+            {recoveredPreview.summaries.reduce((a, x) => a + x.orderCount, 0)}
+          </strong>
+          筆
+          {recoveredPreview.orphanOrderCount
+            ? `（另有 ${recoveredPreview.orphanOrderCount} 筆缺團 ID）`
+            : ''}
+        </p>
+        {recoveredPreview.summaries.length > 0 ? (
+          <ul className="mb-4 max-h-40 overflow-auto rounded-lg border border-amber-100 bg-white px-3 py-2 text-sm text-zinc-700">
+            {recoveredPreview.summaries.slice(0, 20).map((x) => (
+              <li key={x.id}>
+                {x.name} · {x.status} · 客訂 {x.orderCount} · 訂金 {x.depositSum.toLocaleString()} / 尾款{' '}
+                {x.balanceSum.toLocaleString()}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mb-4 text-sm text-zinc-600">這台裝置目前沒有可還原的團務鏡像。</p>
+        )}
+        <div className="flex flex-wrap gap-2">
+          <Btn
+            disabled={recoverBusy || recoveredPreview.groups.length === 0}
+            onClick={() => void restoreGroupsFromLocalMirror()}
+          >
+            <RotateCcw className="h-4 w-4" />
+            {recoverBusy ? '還原中…' : '合併還原到雲端'}
+          </Btn>
+        </div>
+        {recoverMsg ? <p className="mt-3 text-sm text-zinc-600">{recoverMsg}</p> : null}
+      </Card>
 
       <Card className="!mb-6 !p-5">
         <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-zinc-900">
