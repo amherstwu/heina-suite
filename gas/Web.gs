@@ -102,6 +102,25 @@ function heinaIsPublicAction_(mod, act) {
  * @param {string} json JSON.stringify({ module, action, payload, adminToken? })
  * @return {*}
  */
+function heinaNeedsScriptLock_(mod, act) {
+  if (mod === 'groupbuy') {
+    return (
+      act === 'saveAppData' ||
+      act === 'saveBankJournal' ||
+      act === 'syncPortalLookupCustomers' ||
+      act === 'importDataPack' ||
+      act === 'confirmPaymentReport' ||
+      act === 'deletePaymentReport' ||
+      act === 'revertPaymentReport' ||
+      act === 'supplementPaymentReport' ||
+      act === 'changeLookupPin' ||
+      act === 'saveBankViewer'
+    );
+  }
+  if (mod === 'preorder' && act === 'save') return true;
+  return false;
+}
+
 function unifiedApi(json) {
   var req = JSON.parse(json);
   var mod = req.module;
@@ -114,6 +133,26 @@ function unifiedApi(json) {
     }
   }
 
+  var lock = null;
+  if (heinaNeedsScriptLock_(mod, act)) {
+    lock = LockService.getScriptLock();
+    if (!lock.tryLock(30000)) {
+      throw new Error('系統忙碌中（其他存檔尚未完成），請稍後再試');
+    }
+  }
+
+  try {
+    return heinaUnifiedApiBody_(mod, act, pl, req);
+  } finally {
+    if (lock) {
+      try {
+        lock.releaseLock();
+      } catch (e) {}
+    }
+  }
+}
+
+function heinaUnifiedApiBody_(mod, act, pl, req) {
   if (mod === 'auth') {
     if (act === 'login') return heinaAdminLogin_(pl);
     if (act === 'changePassword') return heinaAdminChangePassword_(pl);

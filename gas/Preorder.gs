@@ -75,12 +75,24 @@ function po_safeId_(v) {
   return String(v).trim();
 }
 
-function po_writeAllData_(groups) {
+function po_writeAllData_(pl) {
+  var groups = pl;
+  var confirmEmpty = false;
+  if (pl && !Array.isArray(pl)) {
+    groups = pl.groups || [];
+    confirmEmpty = !!pl.confirmEmptyOverwrite;
+  }
+  if (!Array.isArray(groups)) groups = [];
+
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   po_ensureSheets_(ss);
   var shG = ss.getSheetByName(PO_SHEET_GROUPS);
   var shO = ss.getSheetByName(PO_SHEET_ORDERS);
   var shI = ss.getSheetByName(PO_SHEET_ITEMS);
+  var hasRows = shG.getLastRow() > 1 || shO.getLastRow() > 1 || shI.getLastRow() > 1;
+  if (!groups.length && hasRows && !confirmEmpty) {
+    throw new Error('拒絕以空白資料覆蓋現有預購。請先成功讀取後再同步；若確定要清空，請在畫面上再次確認。');
+  }
   po_clearData_(shG);
   po_clearData_(shO);
   po_clearData_(shI);

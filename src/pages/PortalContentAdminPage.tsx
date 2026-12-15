@@ -11,6 +11,7 @@ import {
   Save,
   Trash2,
 } from 'lucide-react'
+import { CLOUD_LOAD_REQUIRED_MSG } from '../adapters/groupbuySaveSafety'
 import { useApi } from '../context/useApi'
 import type {
   GroupBuyAppData,
@@ -72,6 +73,7 @@ function readImageAsDataUrl(file: File): Promise<string> {
 export function PortalContentAdminPage() {
   const api = useApi()
   const [loading, setLoading] = useState(true)
+  const [loadedFromCloud, setLoadedFromCloud] = useState(false)
   const [saving, setSaving] = useState(false)
   const [statusMsg, setStatusMsg] = useState('')
   const [activeTab, setActiveTab] = useState<AdminTab>('basic')
@@ -83,6 +85,7 @@ export function PortalContentAdminPage() {
 
   const load = useCallback(async () => {
     setLoading(true)
+    setLoadedFromCloud(false)
     try {
       const data = await api.call<GroupBuyAppData>({ module: 'groupbuy', action: 'getAppData' })
       setGroups(data.groups || [])
@@ -99,6 +102,7 @@ export function PortalContentAdminPage() {
         socialIconSlots: socialIconSlotsFor(merged),
         teachCards: teachCardsFor(merged),
       })
+      setLoadedFromCloud(true)
       setStatusMsg('')
     } catch (e) {
       console.error(e)
@@ -113,6 +117,12 @@ export function PortalContentAdminPage() {
   }, [load])
 
   const save = useCallback(async () => {
+    // Portal 頁會連同 groups 一起送 saveAppData；讀取失敗時 groups 常是 []，不可寫回雲端。
+    // 讀取成功且雲端本來就空，則允許只更新 portal（伺服器仍會擋「空白覆蓋有資料的訂單表」）。
+    if (!loadedFromCloud) {
+      setStatusMsg(CLOUD_LOAD_REQUIRED_MSG)
+      return
+    }
     setSaving(true)
     setStatusMsg('儲存中…')
     try {
@@ -158,11 +168,11 @@ export function PortalContentAdminPage() {
       )
     } catch (e) {
       console.error(e)
-      setStatusMsg('儲存失敗')
+      setStatusMsg(e instanceof Error ? e.message : '儲存失敗')
     } finally {
       setSaving(false)
     }
-  }, [api, bankJournal, exchangeRate, groups, paymentReports, portal])
+  }, [api, bankJournal, exchangeRate, groups, loadedFromCloud, paymentReports, portal])
 
   const announcements = Array.isArray(portal.announcements) ? portal.announcements : []
   const faqItems = Array.isArray(portal.faqItems) ? portal.faqItems : []

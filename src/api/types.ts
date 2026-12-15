@@ -297,12 +297,16 @@ export type GroupBuySavePayload = {
   portalLookupCustomers?: PortalLookupCustomer[]
   customerBalanceMemos?: SharedCustomerBalanceMemo[]
   consolidationShipments?: ConsolidationShipment[]
+  /** 明確同意用空白訂單覆蓋試算表上已有的團務 */
+  confirmEmptyOverwrite?: boolean
 }
 
 export type SaveBankJournalPayload = {
   bankJournal: BankJournalRow[]
   /** replace：日記帳頁整份覆蓋；upsert：沖銷／確認只寫入該幾筆 */
   mode?: 'replace' | 'upsert'
+  /** replace 模式下同意用空白日記帳覆蓋 */
+  confirmEmptyOverwrite?: boolean
 }
 
 /** 顧客自助查單用：姓名／LINE 與 4 碼密碼 */

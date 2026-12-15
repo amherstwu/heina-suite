@@ -2,8 +2,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { RefreshCw } from 'lucide-react'
 import { Btn, PageHeader } from '../components/ui'
+import { resolveGroupBuySaveGate } from '../adapters/groupbuySaveSafety'
 import { useApi } from '../context/useApi'
-import type { GroupBuyAppData, GroupBuySavePayload } from '../api/types'
+import type { GroupBuyAppData, GroupBuyGroup, GroupBuySavePayload } from '../api/types'
 import { V50BillingReconcile } from '../modules/groupbuy/V50BillingReconcile'
 import { syncV50OrderToDaigou } from '../modules/groupbuy/v50DaigouSync'
 import { createAdminReviewPaymentReport } from '../modules/groupbuy/paymentReportLogic'
@@ -12,6 +13,7 @@ import '../modules/groupbuy/groupbuy.css'
 export function PaymentReviewPage() {
   const api = useApi()
   const [loading, setLoading] = useState(true)
+  const [loadedFromCloud, setLoadedFromCloud] = useState(false)
   const [groups, setGroups] = useState<GroupBuyAppData['groups']>([])
   const [bankJournal, setBankJournal] = useState<GroupBuyAppData['bankJournal']>([])
   const [exchangeRate, setExchangeRate] = useState(0.22)
@@ -21,6 +23,7 @@ export function PaymentReviewPage() {
 
   const load = useCallback(async () => {
     setLoading(true)
+    setLoadedFromCloud(false)
     try {
       const data = await api.call<GroupBuyAppData>({ module: 'groupbuy', action: 'getAppData' })
       setGroups(data.groups || [])
@@ -28,6 +31,7 @@ export function PaymentReviewPage() {
       setExchangeRate(data.exchangeRate ?? 0.22)
       setPortalConfig(data.portalConfig)
       setPaymentReports(data.paymentReports || [])
+      setLoadedFromCloud(true)
     } catch (e) {
       console.error(e)
       setStatusMsg('讀取失敗')
@@ -46,10 +50,17 @@ export function PaymentReviewPage() {
       nextJournal = bankJournal,
       nextPaymentReports = paymentReports,
     ) => {
+      const gate = resolveGroupBuySaveGate({ loadedFromCloud, groups: nextGroups })
+      if (!gate.ok) {
+        setStatusMsg(gate.message)
+        setTimeout(() => setStatusMsg(''), 2500)
+        return
+      }
       setStatusMsg('儲存中…')
       try {
+        const groupsToSave = gate.groups as GroupBuyGroup[]
         const payload: GroupBuySavePayload = {
-          groups: nextGroups,
+          groups: groupsToSave,
           bankJournal: nextJournal,
           exchangeRate,
           portalConfig: portalConfig || {
@@ -60,6 +71,7 @@ export function PaymentReviewPage() {
             extraNote: '',
           },
           paymentReports: nextPaymentReports,
+          confirmEmptyOverwrite: gate.confirmEmptyOverwrite,
         }
         await api.call({ module: 'groupbuy', action: 'saveAppData', payload })
         if (nextJournal !== bankJournal) {
@@ -75,16 +87,16 @@ export function PaymentReviewPage() {
             setBankJournal(nextJournal)
           }
         }
-        setGroups(nextGroups)
+        setGroups(groupsToSave)
         setPaymentReports(nextPaymentReports)
         setStatusMsg('已儲存')
       } catch (e) {
         console.error(e)
-        setStatusMsg('儲存失敗')
+        setStatusMsg(e instanceof Error ? e.message : '儲存失敗')
       }
       setTimeout(() => setStatusMsg(''), 2200)
     },
-    [api, bankJournal, exchangeRate, portalConfig, paymentReports],
+    [api, bankJournal, exchangeRate, loadedFromCloud, portalConfig, paymentReports],
   )
 
   if (loading) {

@@ -460,7 +460,11 @@ function gb_syncPortalLookupCustomers_(pl) {
   gb_initSheets_();
   var ss = SpreadsheetApp.getActive();
   var settingsSheet = ss.getSheetByName(GB_SHEET_SETTINGS);
+  var existing = gb_fetchAllData_().portalLookupCustomers || [];
   var list = pl && pl.portalLookupCustomers ? pl.portalLookupCustomers : [];
+  if (!list.length && existing.length && !(pl && pl.confirmEmptyOverwrite)) {
+    throw new Error('拒絕以空白客人名單覆蓋現有查單密碼。');
+  }
   gb_writePortalLookupCustomers_(settingsSheet, list);
   if (pl && pl.customerBalanceMemos) {
     gb_writeCustomerBalanceMemos_(settingsSheet, pl.customerBalanceMemos);
@@ -669,6 +673,10 @@ function gb_saveBankJournal_(pl) {
   var all = gb_fetchAllData_();
   var incoming = (pl && pl.bankJournal) || [];
   var mode = pl && pl.mode ? String(pl.mode) : 'replace';
+  var confirmedEmpty = !!(pl && pl.confirmEmptyOverwrite);
+  if (mode !== 'upsert' && !incoming.length && (all.bankJournal || []).length && !confirmedEmpty) {
+    throw new Error('拒絕以空白日記帳覆蓋現有帳務。請先成功讀取後再同步；若確定要清空，請在畫面上再次確認。');
+  }
   var next = mode === 'upsert' ? gb_upsertJournalRows_(all.bankJournal || [], incoming) : incoming;
   gb_writeJournalSheet_(next);
   return { status: 'success', bankJournal: next };
@@ -679,11 +687,18 @@ function gb_performSave_(payload) {
   var ss = SpreadsheetApp.getActive();
   var orderSheet = ss.getSheetByName(GB_SHEET_ORDERS);
   var settingsSheet = ss.getSheetByName(GB_SHEET_SETTINGS);
+  var groupsIn = payload && payload.groups ? payload.groups : [];
+  var confirmedEmpty = !!(payload && payload.confirmEmptyOverwrite);
+  // 先清空再寫入：空白 groups 會把「訂單明細」整表抹掉，而銀行日記帳已分開寫入，
+  // 症狀會變成「團務消失、訂金／尾款金額還在」。必須擋下未確認的空白覆蓋。
+  if (!groupsIn.length && orderSheet.getLastRow() > 1 && !confirmedEmpty) {
+    throw new Error('拒絕以空白訂單覆蓋現有團務資料。請先成功讀取後再同步；若確定要清空，請在畫面上再次確認。');
+  }
 
   var last = orderSheet.getLastRow();
   if (last > 1) orderSheet.getRange(2, 1, last, GB_COLS).clearContent();
 
-  var rows = gb_buildFlatRows_(payload.groups || []);
+  var rows = gb_buildFlatRows_(groupsIn);
   if (rows.length > 0) {
     orderSheet.getRange(2, 1, rows.length, GB_COLS).setValues(rows);
   }

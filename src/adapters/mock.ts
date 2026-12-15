@@ -315,8 +315,14 @@ export function createMockClient(): UnifiedClient {
         if (action === 'saveAppData') {
           const p = payload as GroupBuySavePayload
           const existing = loadGroupBuyStored()
+          const nextGroups = p.groups ?? []
+          if (nextGroups.length === 0 && (existing.groups?.length ?? 0) > 0 && !p.confirmEmptyOverwrite) {
+            throw new Error(
+              '拒絕以空白訂單覆蓋現有團務資料。請先成功讀取後再同步；若確定要清空，請在畫面上再次確認。',
+            )
+          }
           persistGroupBuy({
-            groups: p.groups,
+            groups: nextGroups,
             bankJournal: existing.bankJournal || [],
             exchangeRate: p.exchangeRate,
             portalConfig: { ...defaultPortal, ...p.portalConfig },
@@ -842,8 +848,16 @@ export function createMockClient(): UnifiedClient {
           return loadJson(KEYS.preorder, preorderDefault()) as T
         }
         if (action === 'save') {
-          const groups = payload as PreorderGroup[]
-          saveJson(KEYS.preorder, Array.isArray(groups) ? groups : [])
+          const body = payload as PreorderGroup[] | { groups?: PreorderGroup[]; confirmEmptyOverwrite?: boolean }
+          const groups = Array.isArray(body) ? body : (body?.groups ?? [])
+          const confirmEmpty = !Array.isArray(body) && !!body?.confirmEmptyOverwrite
+          const existing = loadJson(KEYS.preorder, preorderDefault()) as PreorderGroup[]
+          if (groups.length === 0 && existing.length > 0 && !confirmEmpty) {
+            throw new Error(
+              '拒絕以空白資料覆蓋現有預購。請先成功讀取後再同步；若確定要清空，請在畫面上再次確認。',
+            )
+          }
+          saveJson(KEYS.preorder, groups)
           return {
             ok: true,
             spreadsheetUrl: '',

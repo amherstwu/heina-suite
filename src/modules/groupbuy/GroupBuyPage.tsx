@@ -8,6 +8,7 @@ import type {
   GroupBuySavePayload,
   PortalConfig,
 } from '../../api/types'
+import { resolveGroupBuySaveGate } from '../../adapters/groupbuySaveSafety'
 import { agentLog } from '../../debug/agentLog'
 import '../../ui.css'
 import './groupbuy.css'
@@ -46,6 +47,7 @@ function calcOrderTwd(items: GroupBuyOrder['items']) {
 export function GroupBuyPage() {
   const api = useApi()
   const [loading, setLoading] = useState(true)
+  const [loadedFromCloud, setLoadedFromCloud] = useState(false)
   const [appMode, setAppMode] = useState<'gateway' | 'admin'>('gateway')
   const [groups, setGroups] = useState<GroupBuyGroup[]>([])
   const [bankJournal, setBankJournal] = useState<BankJournalRow[]>([])
@@ -105,6 +107,7 @@ export function GroupBuyPage() {
 
   const load = useCallback(async () => {
     setLoading(true)
+    setLoadedFromCloud(false)
     try {
       // #region agent log
       agentLog({
@@ -126,6 +129,7 @@ export function GroupBuyPage() {
       setBankJournal(data.bankJournal || [])
       setExchangeRate(data.exchangeRate ?? 0.22)
       if (data.portalConfig) setPortalConfig((p) => ({ ...p, ...data.portalConfig }))
+      setLoadedFromCloud(true)
     } catch (e) {
       console.error(e)
       setStatusMsg('讀取失敗')
@@ -143,20 +147,26 @@ export function GroupBuyPage() {
   }, [])
 
   const uploadToCloud = async () => {
+    const gate = resolveGroupBuySaveGate({ loadedFromCloud, groups })
+    if (!gate.ok) {
+      setStatusMsg(gate.message)
+      setTimeout(() => setStatusMsg(''), 2500)
+      return
+    }
     setStatusMsg('同步中…')
     try {
-      const realGroups = groups.filter((g) => g.id !== 'demo-123')
       const payload: GroupBuySavePayload = {
-        groups: realGroups,
+        groups: gate.groups as GroupBuyGroup[],
         bankJournal,
         exchangeRate,
         portalConfig,
+        confirmEmptyOverwrite: gate.confirmEmptyOverwrite,
       }
       await api.call({ module: 'groupbuy', action: 'saveAppData', payload })
       setStatusMsg('已同步')
     } catch (e) {
       console.error(e)
-      setStatusMsg('同步失敗')
+      setStatusMsg(e instanceof Error ? e.message : '同步失敗')
     }
     setTimeout(() => setStatusMsg(''), 2500)
   }

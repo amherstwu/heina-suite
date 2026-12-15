@@ -43,6 +43,7 @@ import { V50GroupCostPanel, type GroupCostSavePatch } from './V50GroupCostPanel'
 import { useAdminLayoutMode } from '../../layout/adminLayoutPreference'
 import { normalizeGroupImageUrls, primaryGroupImageUrl } from '../../pages/open-groups/openGroupImages'
 import { openGroupManageHref } from '../../pages/open-groups/openGroupsUtils'
+import { resolveGroupBuySaveGate } from '../../adapters/groupbuySaveSafety'
 import { isInGroupOps } from './groupLifecycle'
 import { groupStatusesNeedSync, syncShipmentsFromGroupStatuses } from './consolidationLogic'
 import './v50GroupCard.css'
@@ -140,6 +141,7 @@ export function V50GroupOpsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const api = useApi()
   const [loading, setLoading] = useState(true)
+  const [loadedFromCloud, setLoadedFromCloud] = useState(false)
   const [groups, setGroups] = useState<GroupBuyGroup[]>([])
   const [bankJournal, setBankJournal] = useState<BankJournalRow[]>([])
   const [paymentReports, setPaymentReports] = useState<GroupBuyAppData['paymentReports']>([])
@@ -181,6 +183,7 @@ export function V50GroupOpsPage() {
 
   const load = useCallback(async () => {
     setLoading(true)
+    setLoadedFromCloud(false)
     try {
       const data = await api.call<GroupBuyAppData>({ module: 'groupbuy', action: 'getAppData' })
       const ships = data.consolidationShipments || []
@@ -195,7 +198,8 @@ export function V50GroupOpsPage() {
       setPaymentReports(data.paymentReports || [])
       setExchangeRate(data.exchangeRate ?? 0.22)
       setPortalConfig(data.portalConfig)
-      if (synced || nextShips !== ships) {
+      setLoadedFromCloud(true)
+      if ((synced || nextShips !== ships) && nextGroups.length > 0) {
         await api.call({
           module: 'groupbuy',
           action: 'saveAppData',
@@ -236,11 +240,18 @@ export function V50GroupOpsPage() {
       nextJournal = bankJournal,
       nextPaymentReports = paymentReports,
     ) => {
+      const gate = resolveGroupBuySaveGate({ loadedFromCloud, groups: nextGroups })
+      if (!gate.ok) {
+        setStatusMsg(gate.message)
+        setTimeout(() => setStatusMsg(''), 2500)
+        return
+      }
       setStatusMsg('儲存中…')
       try {
-        const nextShips = syncShipmentsFromGroupStatuses(nextGroups, consolidationShipments)
+        const groupsToSave = gate.groups as GroupBuyGroup[]
+        const nextShips = syncShipmentsFromGroupStatuses(groupsToSave, consolidationShipments)
         const payload: GroupBuySavePayload = {
-          groups: nextGroups,
+          groups: groupsToSave,
           bankJournal: nextJournal,
           exchangeRate,
           portalConfig: portalConfig || {
@@ -252,20 +263,21 @@ export function V50GroupOpsPage() {
           },
           paymentReports: nextPaymentReports,
           consolidationShipments: nextShips,
+          confirmEmptyOverwrite: gate.confirmEmptyOverwrite,
         }
         await api.call({ module: 'groupbuy', action: 'saveAppData', payload })
-        setGroups(nextGroups)
+        setGroups(groupsToSave)
         setBankJournal(nextJournal)
         setPaymentReports(nextPaymentReports)
         setConsolidationShipments(nextShips)
         setStatusMsg('已儲存')
       } catch (e) {
         console.error(e)
-        setStatusMsg('儲存失敗')
+        setStatusMsg(e instanceof Error ? e.message : '儲存失敗')
       }
       setTimeout(() => setStatusMsg(''), 2200)
     },
-    [api, bankJournal, exchangeRate, paymentReports, portalConfig, consolidationShipments],
+    [api, bankJournal, consolidationShipments, exchangeRate, loadedFromCloud, paymentReports, portalConfig],
   )
 
   const opsGroups = useMemo(() => groups.filter(isInGroupOps), [groups])

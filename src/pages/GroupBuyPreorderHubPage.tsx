@@ -39,6 +39,7 @@ import {
   type ImminentClosingRow,
   type ImminentShippingRow,
 } from '../modules/groupbuy/groupBuyHubAnalytics'
+import { resolveGroupBuySaveGate } from '../adapters/groupbuySaveSafety'
 import { isMailOrderChannel } from '../modules/groupbuy/groupLifecycle'
 import {
   customerDisplayName,
@@ -83,6 +84,7 @@ function monthStartIso() {
 export function GroupBuyPreorderHubPage() {
   const api = useApi()
   const [loading, setLoading] = useState(true)
+  const [loadedFromCloud, setLoadedFromCloud] = useState(false)
   const [groups, setGroups] = useState<GroupBuyGroup[]>([])
   const [bankJournal, setBankJournal] = useState<GroupBuyAppData['bankJournal']>([])
   const [paymentReports, setPaymentReports] = useState<GroupBuyAppData['paymentReports']>([])
@@ -143,6 +145,7 @@ export function GroupBuyPreorderHubPage() {
 
   const load = useCallback(async () => {
     setLoading(true)
+    setLoadedFromCloud(false)
     try {
       const data = await api.call<GroupBuyAppData>({ module: 'groupbuy', action: 'getAppData' })
       setGroups(data.groups || [])
@@ -152,6 +155,7 @@ export function GroupBuyPreorderHubPage() {
       setPaymentReports(data.paymentReports || [])
       setExchangeRate(data.exchangeRate ?? 0.22)
       setPortalConfig(data.portalConfig)
+      setLoadedFromCloud(true)
     } catch (e) {
       console.error(e)
       setStatusMsg('讀取失敗')
@@ -177,10 +181,16 @@ export function GroupBuyPreorderHubPage() {
       nextJournal = bankJournal,
       nextPaymentReports = paymentReports,
     ) => {
+      const gate = resolveGroupBuySaveGate({ loadedFromCloud, groups: nextGroups })
+      if (!gate.ok) {
+        setStatusMsg(gate.message)
+        setTimeout(() => setStatusMsg(''), 2500)
+        return
+      }
       setStatusMsg('儲存中…')
       try {
         const payload: GroupBuySavePayload = {
-          groups: nextGroups,
+          groups: gate.groups as GroupBuyGroup[],
           bankJournal: nextJournal,
           exchangeRate,
           portalConfig: portalConfig || {
@@ -191,19 +201,20 @@ export function GroupBuyPreorderHubPage() {
             extraNote: '',
           },
           paymentReports: nextPaymentReports,
+          confirmEmptyOverwrite: gate.confirmEmptyOverwrite,
         }
         await api.call({ module: 'groupbuy', action: 'saveAppData', payload })
-        setGroups(nextGroups)
+        setGroups(gate.groups as GroupBuyGroup[])
         setBankJournal(nextJournal)
         setPaymentReports(nextPaymentReports)
         setStatusMsg('已儲存')
       } catch (e) {
         console.error(e)
-        setStatusMsg('儲存失敗')
+        setStatusMsg(e instanceof Error ? e.message : '儲存失敗')
       }
       setTimeout(() => setStatusMsg(''), 2200)
     },
-    [api, bankJournal, exchangeRate, paymentReports, portalConfig],
+    [api, bankJournal, exchangeRate, loadedFromCloud, paymentReports, portalConfig],
   )
 
   const stats = useMemo(() => {

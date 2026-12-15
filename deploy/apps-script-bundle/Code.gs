@@ -267,7 +267,7 @@ function gb_ensureDefaultSettings_() {
   }
   if (appendRows.length) {
     var start = settingsSheet.getLastRow() + 1;
-    settingsSheet.getRange(start, 1, start + appendRows.length - 1, 2).setValues(appendRows);
+    settingsSheet.getRange(start, 1, appendRows.length, 2).setValues(appendRows);
   }
 }
 
@@ -320,6 +320,8 @@ function gb_setGroupPortalFields_(group) {
   else gb_upsertSetting_(sh, 'gb_opsActive_' + id, '1');
   if (group.portalListed === false) gb_upsertSetting_(sh, 'gb_portalListed_' + id, '0');
   else gb_upsertSetting_(sh, 'gb_portalListed_' + id, '1');
+  gb_upsertSetting_(sh, 'gb_stockAlert_' + id, group.stockAlert ? '1' : '0');
+  gb_upsertSetting_(sh, 'gb_stockAlertNote_' + id, String(group.stockAlertNote || ''));
   gb_writeGroupImages_(sh, id, imageUrls);
 }
 
@@ -389,6 +391,8 @@ function gb_attachGroupPortalFields_(group) {
   group.opsActive = opsRaw === '0' ? false : true;
   var listedRaw = String(gb_getGroupPortalField_(id, 'portalListed') || '').trim();
   group.portalListed = listedRaw === '0' ? false : true;
+  group.stockAlert = String(gb_getGroupPortalField_(id, 'stockAlert') || '').trim() === '1';
+  group.stockAlertNote = String(gb_getGroupPortalField_(id, 'stockAlertNote') || '');
   return group;
 }
 
@@ -538,7 +542,8 @@ function gb_buildPortalConfigFromSettings_(settings) {
     threadsUrl: String(settings.portalThreadsUrl || ''),
     preorderShopUrl: String(settings.portalPreorderShopUrl || ''),
     spotShopUrl: String(settings.portalSpotShopUrl || ''),
-    footer: String(settings.portalFooter || '')
+    footer: String(settings.portalFooter || ''),
+    avatarUrl: String(settings.portalAvatarUrl || '')
   };
   if (announcements) pc.announcements = announcements;
   if (faqItems) pc.faqItems = faqItems;
@@ -550,6 +555,14 @@ function gb_buildPortalConfigFromSettings_(settings) {
   var guideInfographics = gb_parseJsonArray_(settings.portalGuideInfographicsJson);
   if (guideInfographics && guideInfographics.length) {
     pc.guideInfographics = guideInfographics;
+  }
+  var socialIconSlots = gb_parseJsonArray_(settings.portalSocialIconSlotsJson);
+  if (socialIconSlots && socialIconSlots.length) {
+    pc.socialIconSlots = socialIconSlots;
+  }
+  var teachCards = gb_parseJsonArray_(settings.portalTeachCardsJson);
+  if (teachCards && teachCards.length) {
+    pc.teachCards = teachCards;
   }
   return pc;
 }
@@ -574,7 +587,9 @@ function gb_fetchAllData_() {
     ? journalSheet.getRange(2, 1, journalSheet.getLastRow(), 7).getValues()
     : [];
   var bankJournal = journalRows.map(function (r) {
-    return { id: r[0], date: r[1], bank: r[2], type: r[3], amount: r[4], category: r[5], note: r[6] };
+    var note = String(r[6] || '');
+    var m = note.match(/#(\d{5})/) || note.match(/後五碼\s*(\d{5})/);
+    return { id: r[0], date: r[1], bank: r[2], type: r[3], amount: r[4], category: r[5], note: note, lastFive: m ? m[1] : '' };
   });
 
   var settings = {};
@@ -597,6 +612,7 @@ function gb_fetchAllData_() {
     paymentReports: gb_readPaymentReports_(settings),
     portalLookupCustomers: gb_readPortalLookupCustomers_(settings),
     customerBalanceMemos: gb_readCustomerBalanceMemos_(settings),
+    consolidationShipments: gb_readConsolidationShipments_(settings),
     bankViewer: gb_bankViewerPublicMeta_(bankViewerCfg)
   };
 }
@@ -632,7 +648,11 @@ function gb_syncPortalLookupCustomers_(pl) {
   gb_initSheets_();
   var ss = SpreadsheetApp.getActive();
   var settingsSheet = ss.getSheetByName(GB_SHEET_SETTINGS);
+  var existing = gb_fetchAllData_().portalLookupCustomers || [];
   var list = pl && pl.portalLookupCustomers ? pl.portalLookupCustomers : [];
+  if (!list.length && existing.length && !(pl && pl.confirmEmptyOverwrite)) {
+    throw new Error('拒絕以空白客人名單覆蓋現有查單密碼。');
+  }
   gb_writePortalLookupCustomers_(settingsSheet, list);
   if (pl && pl.customerBalanceMemos) {
     gb_writeCustomerBalanceMemos_(settingsSheet, pl.customerBalanceMemos);
@@ -786,30 +806,92 @@ function gb_buildFlatRows_(groups) {
   return rows;
 }
 
+function gb_journalNoteWithFive_(j) {
+  var five = String(j.lastFive || '').replace(/\D/g, '');
+  if (five.length >= 5) five = five.slice(-5);
+  var note = String(j.note || '').trim();
+  if (five && note.indexOf('#' + five) < 0 && note.indexOf('後五碼 ' + five) < 0) {
+    note = note ? (note + ' #' + five) : ('#' + five);
+  }
+  return note;
+}
+
+function gb_writeJournalSheet_(bankJournal) {
+  gb_initSheets_();
+  var sheet = SpreadsheetApp.getActive().getSheetByName(GB_SHEET_JOURNAL);
+  var last = sheet.getLastRow();
+  if (last > 1) sheet.getRange(2, 1, last, 7).clearContent();
+  var list = bankJournal || [];
+  var jRows = [];
+  for (var i = 0; i < list.length; i++) {
+    var j = list[i];
+    jRows.push([j.id, j.date, j.bank, j.type, j.amount, j.category, gb_journalNoteWithFive_(j)]);
+  }
+  if (jRows.length > 0) {
+    sheet.getRange(2, 1, jRows.length, 7).setValues(jRows);
+  }
+}
+
+function gb_upsertJournalRows_(existing, incoming) {
+  var byId = {};
+  var i;
+  var row;
+  var id;
+  for (i = 0; i < (existing || []).length; i++) {
+    id = String(existing[i].id || '');
+    if (id) byId[id] = existing[i];
+  }
+  var fresh = [];
+  for (i = 0; i < (incoming || []).length; i++) {
+    row = incoming[i];
+    id = String(row.id || '');
+    if (!id) continue;
+    if (byId[id]) byId[id] = row;
+    else fresh.push(row);
+  }
+  var out = fresh.slice();
+  for (i = 0; i < (existing || []).length; i++) {
+    id = String(existing[i].id || '');
+    out.push(id && byId[id] ? byId[id] : existing[i]);
+  }
+  return out;
+}
+
+function gb_saveBankJournal_(pl) {
+  var all = gb_fetchAllData_();
+  var incoming = (pl && pl.bankJournal) || [];
+  var mode = pl && pl.mode ? String(pl.mode) : 'replace';
+  var confirmedEmpty = !!(pl && pl.confirmEmptyOverwrite);
+  if (mode !== 'upsert' && !incoming.length && (all.bankJournal || []).length && !confirmedEmpty) {
+    throw new Error('拒絕以空白日記帳覆蓋現有帳務。請先成功讀取後再同步；若確定要清空，請在畫面上再次確認。');
+  }
+  var next = mode === 'upsert' ? gb_upsertJournalRows_(all.bankJournal || [], incoming) : incoming;
+  gb_writeJournalSheet_(next);
+  return { status: 'success', bankJournal: next };
+}
+
 function gb_performSave_(payload) {
   gb_initSheets_();
   var ss = SpreadsheetApp.getActive();
   var orderSheet = ss.getSheetByName(GB_SHEET_ORDERS);
-  var journalSheet = ss.getSheetByName(GB_SHEET_JOURNAL);
   var settingsSheet = ss.getSheetByName(GB_SHEET_SETTINGS);
+  var groupsIn = payload && payload.groups ? payload.groups : [];
+  var confirmedEmpty = !!(payload && payload.confirmEmptyOverwrite);
+  // 先清空再寫入：空白 groups 會把「訂單明細」整表抹掉，而銀行日記帳已分開寫入，
+  // 症狀會變成「團務消失、訂金／尾款金額還在」。必須擋下未確認的空白覆蓋。
+  if (!groupsIn.length && orderSheet.getLastRow() > 1 && !confirmedEmpty) {
+    throw new Error('拒絕以空白訂單覆蓋現有團務資料。請先成功讀取後再同步；若確定要清空，請在畫面上再次確認。');
+  }
 
   var last = orderSheet.getLastRow();
   if (last > 1) orderSheet.getRange(2, 1, last, GB_COLS).clearContent();
 
-  var rows = gb_buildFlatRows_(payload.groups || []);
+  var rows = gb_buildFlatRows_(groupsIn);
   if (rows.length > 0) {
-    orderSheet.getRange(2, 1, 1 + rows.length, GB_COLS).setValues(rows);
+    orderSheet.getRange(2, 1, rows.length, GB_COLS).setValues(rows);
   }
 
-  var jLast = journalSheet.getLastRow();
-  if (jLast > 1) journalSheet.getRange(2, 1, jLast, 7).clearContent();
-  var bankJournal = payload.bankJournal || [];
-  var jRows = bankJournal.map(function (j) {
-    return [j.id, j.date, j.bank, j.type, j.amount, j.category, j.note];
-  });
-  if (jRows.length > 0) {
-    journalSheet.getRange(2, 1, 1 + jRows.length, 7).setValues(jRows);
-  }
+  // 日記帳與團務分開寫入，避免 saveAppData 覆蓋銀行日記帳
 
   if (payload.exchangeRate != null) {
     gb_upsertSetting_(settingsSheet, 'exchangeRate', String(payload.exchangeRate));
@@ -829,6 +911,7 @@ function gb_performSave_(payload) {
     if (pc.preorderShopUrl != null) gb_upsertSetting_(settingsSheet, 'portalPreorderShopUrl', pc.preorderShopUrl || '');
     if (pc.spotShopUrl != null) gb_upsertSetting_(settingsSheet, 'portalSpotShopUrl', pc.spotShopUrl || '');
     if (pc.footer != null) gb_upsertSetting_(settingsSheet, 'portalFooter', pc.footer || '');
+    if (pc.avatarUrl != null) gb_upsertSetting_(settingsSheet, 'portalAvatarUrl', pc.avatarUrl || '');
     if (pc.announcements != null) gb_upsertSetting_(settingsSheet, 'portalAnnouncementsJson', JSON.stringify(pc.announcements));
     if (pc.faqItems != null) gb_upsertSetting_(settingsSheet, 'portalFaqJson', JSON.stringify(pc.faqItems));
     if (pc.processSteps != null) gb_upsertSetting_(settingsSheet, 'portalProcessStepsJson', JSON.stringify(pc.processSteps));
@@ -839,6 +922,12 @@ function gb_performSave_(payload) {
       var ids = (pc.homeOpenGroupIds || []).map(function (x) { return String(x || ''); }).filter(Boolean).slice(0, 3);
       gb_upsertSetting_(settingsSheet, 'portalHomeOpenGroupIdsJson', JSON.stringify(ids));
     }
+    if (pc.socialIconSlots != null) {
+      gb_upsertSetting_(settingsSheet, 'portalSocialIconSlotsJson', JSON.stringify(pc.socialIconSlots));
+    }
+    if (pc.teachCards != null) {
+      gb_upsertSetting_(settingsSheet, 'portalTeachCardsJson', JSON.stringify(pc.teachCards));
+    }
   }
   if (payload.paymentReports) {
     gb_writePaymentReports_(settingsSheet, payload.paymentReports);
@@ -848,6 +937,9 @@ function gb_performSave_(payload) {
   }
   if (payload.customerBalanceMemos) {
     gb_writeCustomerBalanceMemos_(settingsSheet, payload.customerBalanceMemos);
+  }
+  if (payload.consolidationShipments) {
+    gb_writeConsolidationShipments_(settingsSheet, payload.consolidationShipments);
   }
   return { status: 'success' };
 }
@@ -911,6 +1003,21 @@ function gb_readCustomerBalanceMemos_(settings) {
 
 function gb_writeCustomerBalanceMemos_(sheet, list) {
   gb_upsertSetting_(sheet, 'customerBalanceMemosJson', JSON.stringify(list || []));
+}
+
+function gb_readConsolidationShipments_(settings) {
+  try {
+    var raw = settings.consolidationShipmentsJson;
+    if (!raw) return [];
+    var parsed = JSON.parse(String(raw));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function gb_writeConsolidationShipments_(sheet, list) {
+  gb_upsertSetting_(sheet, 'consolidationShipmentsJson', JSON.stringify(list || []));
 }
 
 var GB_BANK_VIEWER_LOG_LIMIT = 400;
@@ -1196,7 +1303,7 @@ function gb_importDataPack_(pl) {
           for (var c = 0; c < GB_COLS; c++) row.push(r[c] != null ? r[c] : '');
           return row;
         });
-        orderSheet.getRange(2, 1, 1 + ovals.length, GB_COLS).setValues(ovals);
+        orderSheet.getRange(2, 1, ovals.length, GB_COLS).setValues(ovals);
       }
     } else {
       var all = gb_fetchAllData_();
@@ -1219,7 +1326,7 @@ function gb_importDataPack_(pl) {
       var olast2 = orderSheet.getLastRow();
       if (olast2 > 1) orderSheet.getRange(2, 1, olast2, GB_COLS).clearContent();
       if (merged.length) {
-        orderSheet.getRange(2, 1, 1 + merged.length, GB_COLS).setValues(merged);
+        orderSheet.getRange(2, 1, merged.length, GB_COLS).setValues(merged);
       }
     }
   }
@@ -1234,7 +1341,7 @@ function gb_importDataPack_(pl) {
         var jvals = jBody.map(function (r) {
           return [r[0] || '', r[1] || '', r[2] || '', r[3] || '', r[4] || '', r[5] || '', r[6] || ''];
         });
-        journalSheet.getRange(2, 1, 1 + jvals.length, 7).setValues(jvals);
+        journalSheet.getRange(2, 1, jvals.length, 7).setValues(jvals);
       }
     } else {
       var existingJ = {};
@@ -1252,7 +1359,7 @@ function gb_importDataPack_(pl) {
       }
       var jlast2 = journalSheet.getLastRow();
       if (jlast2 > 1) journalSheet.getRange(2, 1, jlast2, 7).clearContent();
-      if (jMerged.length) journalSheet.getRange(2, 1, 1 + jMerged.length, 7).setValues(jMerged);
+      if (jMerged.length) journalSheet.getRange(2, 1, jMerged.length, 7).setValues(jMerged);
     }
   }
 
@@ -1597,13 +1704,14 @@ function gb_confirmPaymentReport_(pl) {
     });
   }
   var journalRow = {
-    id: 'j_pr_' + Date.now(),
+    id: report.journalEntryId || ('j_pr_' + Date.now()),
     date: report.remittanceDate,
     bank: bank || '待分類',
     type: '收入',
     amount: totalIn,
     category: '團購訂金',
-    note: report.customerName + ' 付款回報 ' + confirmedLines.length + ' 筆 · 後五碼 ' + report.lastFive
+    lastFive: String(report.lastFive || '').replace(/\D/g, '').slice(-5),
+    note: report.customerName + ' ' + confirmedLines.map(function (l) { return l.groupName; }).join('、')
   };
   var confirmedOrderIds = [];
   for (var coi = 0; coi < confirmedLines.length; coi++) confirmedOrderIds.push(confirmedLines[coi].orderId);
@@ -1666,11 +1774,11 @@ function gb_confirmPaymentReport_(pl) {
   }
   gb_performSave_({
     groups: groups,
-    bankJournal: [journalRow].concat(all.bankJournal || []),
     exchangeRate: all.exchangeRate,
     portalConfig: all.portalConfig,
     paymentReports: nextReports
   });
+  gb_writeJournalSheet_(gb_upsertJournalRows_(all.bankJournal || [], [journalRow]));
   return { ok: true, message: '已確認付款' };
 }
 
@@ -1784,11 +1892,11 @@ function gb_supplementPaymentReport_(pl) {
   };
   gb_performSave_({
     groups: groups,
-    bankJournal: [journalRow].concat(all.bankJournal || []),
     exchangeRate: all.exchangeRate,
     portalConfig: all.portalConfig,
     paymentReports: reports
   });
+  gb_writeJournalSheet_(gb_upsertJournalRows_(all.bankJournal || [], [journalRow]));
   return { ok: true, message: '補款已入帳' };
 }
 
@@ -1814,15 +1922,7 @@ function gb_findPaymentReportJournal_(bankJournal, report) {
 }
 
 function gb_applyRevertPaymentReport_(groups, bankJournal, report) {
-  var journal = gb_findPaymentReportJournal_(bankJournal || [], report);
-  var nextJournal = [];
-  if (journal) {
-    for (var ji = 0; ji < bankJournal.length; ji++) {
-      if (bankJournal[ji].id !== journal.id) nextJournal.push(bankJournal[ji]);
-    }
-  } else {
-    nextJournal = bankJournal || [];
-  }
+  var nextJournal = bankJournal || [];
   var target = {};
   for (var ti = 0; ti < report.orderIds.length; ti++) target[report.orderIds[ti]] = true;
   var expectedByOrder = {};
@@ -1865,7 +1965,8 @@ function gb_applyRevertPaymentReport_(groups, bankJournal, report) {
     orderIds: report.orderIds,
     lines: nextLines,
     status: 'pending',
-    submittedAt: report.submittedAt
+    submittedAt: report.submittedAt,
+    journalEntryId: report.journalEntryId
   };
   return { groups: groups, bankJournal: nextJournal, report: nextReport };
 }
@@ -2851,12 +2952,24 @@ function po_safeId_(v) {
   return String(v).trim();
 }
 
-function po_writeAllData_(groups) {
+function po_writeAllData_(pl) {
+  var groups = pl;
+  var confirmEmpty = false;
+  if (pl && !Array.isArray(pl)) {
+    groups = pl.groups || [];
+    confirmEmpty = !!pl.confirmEmptyOverwrite;
+  }
+  if (!Array.isArray(groups)) groups = [];
+
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   po_ensureSheets_(ss);
   var shG = ss.getSheetByName(PO_SHEET_GROUPS);
   var shO = ss.getSheetByName(PO_SHEET_ORDERS);
   var shI = ss.getSheetByName(PO_SHEET_ITEMS);
+  var hasRows = shG.getLastRow() > 1 || shO.getLastRow() > 1 || shI.getLastRow() > 1;
+  if (!groups.length && hasRows && !confirmEmpty) {
+    throw new Error('拒絕以空白資料覆蓋現有預購。請先成功讀取後再同步；若確定要清空，請在畫面上再次確認。');
+  }
   po_clearData_(shG);
   po_clearData_(shO);
   po_clearData_(shI);
@@ -3226,7 +3339,7 @@ function shub_put_(category, key, value, note) {
     }
   }
   if (row > 0) {
-    sh.getRange(row, 3, row, 5).setValues([[json, now, n]]);
+    sh.getRange(row, 3, 1, 3).setValues([[json, now, n]]);
   } else {
     sh.appendRow([cat, k, json, now, n]);
     row = sh.getLastRow();
@@ -3543,6 +3656,25 @@ function heinaIsPublicAction_(mod, act) {
  * @param {string} json JSON.stringify({ module, action, payload, adminToken? })
  * @return {*}
  */
+function heinaNeedsScriptLock_(mod, act) {
+  if (mod === 'groupbuy') {
+    return (
+      act === 'saveAppData' ||
+      act === 'saveBankJournal' ||
+      act === 'syncPortalLookupCustomers' ||
+      act === 'importDataPack' ||
+      act === 'confirmPaymentReport' ||
+      act === 'deletePaymentReport' ||
+      act === 'revertPaymentReport' ||
+      act === 'supplementPaymentReport' ||
+      act === 'changeLookupPin' ||
+      act === 'saveBankViewer'
+    );
+  }
+  if (mod === 'preorder' && act === 'save') return true;
+  return false;
+}
+
 function unifiedApi(json) {
   var req = JSON.parse(json);
   var mod = req.module;
@@ -3555,6 +3687,26 @@ function unifiedApi(json) {
     }
   }
 
+  var lock = null;
+  if (heinaNeedsScriptLock_(mod, act)) {
+    lock = LockService.getScriptLock();
+    if (!lock.tryLock(30000)) {
+      throw new Error('系統忙碌中（其他存檔尚未完成），請稍後再試');
+    }
+  }
+
+  try {
+    return heinaUnifiedApiBody_(mod, act, pl, req);
+  } finally {
+    if (lock) {
+      try {
+        lock.releaseLock();
+      } catch (e) {}
+    }
+  }
+}
+
+function heinaUnifiedApiBody_(mod, act, pl, req) {
   if (mod === 'auth') {
     if (act === 'login') return heinaAdminLogin_(pl);
     if (act === 'changePassword') return heinaAdminChangePassword_(pl);
@@ -3563,6 +3715,7 @@ function unifiedApi(json) {
   if (mod === 'groupbuy') {
     if (act === 'getAppData') return gb_fetchAllData_();
     if (act === 'saveAppData') return gb_performSave_(pl);
+    if (act === 'saveBankJournal') return gb_saveBankJournal_(pl);
     if (act === 'syncPortalLookupCustomers') return gb_syncPortalLookupCustomers_(pl);
     if (act === 'changeLookupPin') return gb_changeLookupPin_(pl);
     if (act === 'customerLookup') return gb_customerLookup_(pl);
