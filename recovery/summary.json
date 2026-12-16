@@ -1,0 +1,1495 @@
+{
+  "recoveredAt": "2026-12-16T08:30:00+08:00",
+  "source": "開團明細",
+  "sourceSpreadsheetId": "1h6EuiBvEZTMaant-Z1iwWnm6SlcBepfhwu4c_6z3100",
+  "recoverySpreadsheetId": "1Q9B0A0X9N6QrPoe4ygeA1MVlJICOd7Y-yPjVl3vAlu0",
+  "recoverySpreadsheetUrl": "https://docs.google.com/spreadsheets/d/1Q9B0A0X9N6QrPoe4ygeA1MVlJICOd7Y-yPjVl3vAlu0/edit",
+  "groupCount": 247,
+  "orderCount": 5942,
+  "journalCount": 4144,
+  "dataPackFile": "HeinaDataPack-recovery-2026-12-16.xlsx",
+  "groups": [
+    {
+      "id": "g_rec_6_28_63bd48c58694",
+      "name": "6/28已購買-排少 消暑系列(貨到)",
+      "status": "已結束",
+      "orders": 6
+    },
+    {
+      "id": "g_rec_6_28_89d3662fa9b1",
+      "name": "6/28已購買-防風 花火(貨到)",
+      "status": "已結束",
+      "orders": 4
+    },
+    {
+      "id": "g_rec_6_17_789269850ab7",
+      "name": "6/17已購買-咒術 一番賞",
+      "status": "已結束",
+      "orders": 7
+    },
+    {
+      "id": "g_rec_6_20_10_1710044f21e4",
+      "name": "6/20已購買-我英10周年 第三彈",
+      "status": "已結束",
+      "orders": 26
+    },
+    {
+      "id": "g_rec_JSO_6_16_5c9ec028be1f",
+      "name": "JSO 6/16",
+      "status": "已登記",
+      "orders": 26
+    },
+    {
+      "id": "g_rec_6_24_93dacd515432",
+      "name": "6/24已購買-咒術 文化祭",
+      "status": "已結束",
+      "orders": 7
+    },
+    {
+      "id": "g_rec_6_4_10_7cd4b972ed39",
+      "name": "6/4已購買-我英10週年第二彈",
+      "status": "已結束",
+      "orders": 32
+    },
+    {
+      "id": "g_rec_6_3_58801b1e50da",
+      "name": "6/3已購買-我英 視覺第二彈",
+      "status": "已結束",
+      "orders": 81
+    },
+    {
+      "id": "g_rec_6_10_92cfda627ee5",
+      "name": "6/10已購買-我英 足球",
+      "status": "已結束",
+      "orders": 25
+    },
+    {
+      "id": "g_rec_6_8_eafb7850363a",
+      "name": "6/8已購買-我英 卡片",
+      "status": "已結束",
+      "orders": 6
+    },
+    {
+      "id": "g_rec_6_20_07e7d59d5df9",
+      "name": "6/20已購買-排少 冬季娃娃",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_6_4_bf94118b49c9",
+      "name": "6/4已購買-坂本 浴衣系列",
+      "status": "已結束",
+      "orders": 1
+    },
+    {
+      "id": "g_rec_6_10_8_33845755807f",
+      "name": "6/10已購買-我英 8月新品",
+      "status": "已結束",
+      "orders": 23
+    },
+    {
+      "id": "g_rec_JSO_5_22_9baa841be656",
+      "name": "JSO 5/22",
+      "status": "已登記",
+      "orders": 12
+    },
+    {
+      "id": "g_rec_7_3_aed322d900cb",
+      "name": "7/3已購買-日版 抬頭公仔",
+      "status": "已結束",
+      "orders": 13
+    },
+    {
+      "id": "g_rec_6_7_858276f3f1c5",
+      "name": "6/7已購買-大交流展",
+      "status": "已結束",
+      "orders": 10
+    },
+    {
+      "id": "g_rec_6_22_ad63a63336b6",
+      "name": "6/22已購買-排少 努努娃第二彈",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_6_20_Wari_de55f6e6cff3",
+      "name": "6/20已購買-我英 Wari卡包",
+      "status": "已結束",
+      "orders": 10
+    },
+    {
+      "id": "g_rec_5_21_sweet_p_7246e41ed1d9",
+      "name": "5/21已購買-咒術 sweet paridise",
+      "status": "已結束",
+      "orders": 7
+    },
+    {
+      "id": "g_rec_6_7_Mo_nife_b3d52b0a6285",
+      "name": "6/7已購買-咒術 Mo nife",
+      "status": "已結束",
+      "orders": 5
+    },
+    {
+      "id": "g_rec_5_20_b55a82828b67",
+      "name": "5/20已購買-咒術 遙遙立牌",
+      "status": "已結束",
+      "orders": 1
+    },
+    {
+      "id": "g_rec_5_15_Tapioca_3613617144cd",
+      "name": "5/15已購買－我英披風娃娃+Tapioca",
+      "status": "已結束",
+      "orders": 51
+    },
+    {
+      "id": "g_rec_5_16_8552f78a9634",
+      "name": "5/16已購買-我英 海生館",
+      "status": "已結束",
+      "orders": 21
+    },
+    {
+      "id": "g_rec_3_21_457627ff8355",
+      "name": "3/21已購買-多聞 努努娃",
+      "status": "已結束",
+      "orders": 13
+    },
+    {
+      "id": "g_rec_5_20_476cd4667af5",
+      "name": "5/20已購買-我英 動物日常",
+      "status": "已結束",
+      "orders": 12
+    },
+    {
+      "id": "g_rec_4_25_Gratte_6c08b505a86f",
+      "name": "4/25已購買-多聞Gratte通販",
+      "status": "已結束",
+      "orders": 16
+    },
+    {
+      "id": "g_rec_4_27_JS_4ed06c0b62e6",
+      "name": "4/27已購買-JS 咒術名場面",
+      "status": "已結束",
+      "orders": 37
+    },
+    {
+      "id": "g_rec_4_25_744be391cab0",
+      "name": "4/25已購買-我英 動物吊飾娃娃",
+      "status": "已結束",
+      "orders": 28
+    },
+    {
+      "id": "g_rec_JSO_5_15_4f68cebacdf0",
+      "name": "JSO 5/15新品",
+      "status": "已登記",
+      "orders": 57
+    },
+    {
+      "id": "g_rec_5_19_a48ce0f59920",
+      "name": "5/19已購買-我英 郵局聯名",
+      "status": "已結束",
+      "orders": 6
+    },
+    {
+      "id": "g_rec_5_10_e2601004ffa2",
+      "name": "5/10已購買-進擊 海邊系列",
+      "status": "已結束",
+      "orders": 17
+    },
+    {
+      "id": "g_rec_JSO_4_24_84d2b5fa3531",
+      "name": "JSO 4/24新品(搶購)",
+      "status": "已登記",
+      "orders": 23
+    },
+    {
+      "id": "g_rec_4_20_OPED_Fa_e8a5448a0a87",
+      "name": "4/20已購買-我英 OPED Fair",
+      "status": "已結束",
+      "orders": 54
+    },
+    {
+      "id": "g_rec_4_8_448d7821bb48",
+      "name": "4/8已購買-我英 東京鐵塔",
+      "status": "已結束",
+      "orders": 32
+    },
+    {
+      "id": "g_rec_3_28_AJ2026_3189d3d55c2b",
+      "name": "3/28已購買-AJ2026",
+      "status": "已結束",
+      "orders": 44
+    },
+    {
+      "id": "g_rec_3_16_JS_3_9_746c91ddeb06",
+      "name": "3/16已購買-JS 3/9受注",
+      "status": "已結束",
+      "orders": 130
+    },
+    {
+      "id": "g_rec_4_12_JC_JF20_ef6822c294eb",
+      "name": "4/12已購買-JC JF2026 受注",
+      "status": "已結束",
+      "orders": 31
+    },
+    {
+      "id": "g_rec_5_23_Sukajan_a43914a0a5f3",
+      "name": "5/23已購買-我英Sukajan Q版",
+      "status": "已結束",
+      "orders": 24
+    },
+    {
+      "id": "g_rec_6_3_0333b816e168",
+      "name": "6/3已購買-我英 飯友",
+      "status": "已結束",
+      "orders": 18
+    },
+    {
+      "id": "g_rec_4_17_JSO_4_1_0ee4b7cefe77",
+      "name": "4/17已購買-JSO 4/17 再販",
+      "status": "已結束",
+      "orders": 18
+    },
+    {
+      "id": "g_rec_5_17_78e5152ae858",
+      "name": "5/17已購買-我英寶寶娃第三彈",
+      "status": "已結束",
+      "orders": 1
+    },
+    {
+      "id": "g_rec_5_6_86fd112c12f8",
+      "name": "5/6已購買-我英 綠谷幼年(受注)",
+      "status": "已結束",
+      "orders": 7
+    },
+    {
+      "id": "g_rec_4_16_022b2e4b0781",
+      "name": "4/16已購買-咒術 個人場面立牌",
+      "status": "已結束",
+      "orders": 6
+    },
+    {
+      "id": "g_rec_5_5_7adf2a396ac4",
+      "name": "5/5已購買-葬送芙莉蓮",
+      "status": "已結束",
+      "orders": 7
+    },
+    {
+      "id": "g_rec_4_29_only_sh_c13a82d4519d",
+      "name": "4/29已購買-多聞 安美only shop",
+      "status": "已結束",
+      "orders": 10
+    },
+    {
+      "id": "g_rec_5_16_7_4645d5c6dc16",
+      "name": "5/16已購買-我英 7 月個人新品",
+      "status": "已結束",
+      "orders": 11
+    },
+    {
+      "id": "g_rec_4_20_80a493ffc285",
+      "name": "4/20已購買-咒術 幻影夜行一番賞",
+      "status": "已結束",
+      "orders": 73
+    },
+    {
+      "id": "g_rec_3_29_2_21_382881f2f134",
+      "name": "3/29已購買-鬼滅 2/21幽浮站",
+      "status": "已結束",
+      "orders": 44
+    },
+    {
+      "id": "g_rec_5_22_5_31c5621b19fb",
+      "name": "5/22已購買-咒術 5周年紀念",
+      "status": "已結束",
+      "orders": 7
+    },
+    {
+      "id": "g_rec_4_16_90901f5b3707",
+      "name": "4/16已購買-我英 綠谷幼年",
+      "status": "已結束",
+      "orders": 23
+    },
+    {
+      "id": "g_rec_5_22_JCS_8905c14b6fcc",
+      "name": "5/22已購買-JCS 咒術徽章",
+      "status": "已結束",
+      "orders": 19
+    },
+    {
+      "id": "g_rec_4_17_42f14fe12f60",
+      "name": "4/17已購買-粧美堂",
+      "status": "已結束",
+      "orders": 10
+    },
+    {
+      "id": "g_rec_4_29_6ddb2fd34239",
+      "name": "4/29已購買-咒術 極樂湯",
+      "status": "已結束",
+      "orders": 25
+    },
+    {
+      "id": "g_rec_4_20_73953b1ece00",
+      "name": "4/20已購買-我英搖搖立牌第二彈",
+      "status": "已結束",
+      "orders": 8
+    },
+    {
+      "id": "g_rec_4_20_AJ2026_dc3e5f36ad1d",
+      "name": "4/20已購買-鬼滅AJ2026一番賞",
+      "status": "已結束",
+      "orders": 33
+    },
+    {
+      "id": "g_rec_5_17_7_c1ec16cfb18e",
+      "name": "5/17已購買-我英 7 月新品",
+      "status": "已結束",
+      "orders": 3
+    },
+    {
+      "id": "g_rec_4_9_Air_Twok_d5ed067f3a57",
+      "name": "4/9已購買-我英 Air Twokyo",
+      "status": "已結束",
+      "orders": 26
+    },
+    {
+      "id": "g_rec_5_24_55110454eebd",
+      "name": "5/24已購買-終末的女武神",
+      "status": "已結束",
+      "orders": 5
+    },
+    {
+      "id": "g_rec_4_12_569097c3c1c5",
+      "name": "4/12已購買-咒術 日車/高羽",
+      "status": "已結束",
+      "orders": 10
+    },
+    {
+      "id": "g_rec_3_23_JS_2026_72f981dcb2fa",
+      "name": "3/23已購買-JS 2026/07月生日",
+      "status": "已結束",
+      "orders": 41
+    },
+    {
+      "id": "g_rec_3_22_449618971faa",
+      "name": "3/22已購買-咒術 死滅洄遊坐姿娃娃",
+      "status": "已結束",
+      "orders": 39
+    },
+    {
+      "id": "g_rec_3_21_JS_3_6_715822008f52",
+      "name": "3/21已購買-JS 3/6新品受注",
+      "status": "已結束",
+      "orders": 4
+    },
+    {
+      "id": "g_rec_4_8_Aniplex_e895fc4a629c",
+      "name": "4/8已購買-鬼滅Aniplex AJ2026",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_3_10_914453f3b643",
+      "name": "3/10已購買-我英 坐姿第二彈",
+      "status": "已結束",
+      "orders": 203
+    },
+    {
+      "id": "g_rec_5_9_10_f8bf7fdedb18",
+      "name": "5/9已購買-我英 10周年紀念卡片",
+      "status": "已結束",
+      "orders": 4
+    },
+    {
+      "id": "g_rec_3_31_given_3cb51a0e7a21",
+      "name": "3/31已購買-given 通販",
+      "status": "已結束",
+      "orders": 12
+    },
+    {
+      "id": "g_rec_3_15_f19d962b2cfd",
+      "name": "3/15已購買-鬼滅 明治博物館",
+      "status": "已結束",
+      "orders": 38
+    },
+    {
+      "id": "g_rec_4_12_6_5dacac653de8",
+      "name": "4/12已購買-戀愛吧 假面天使 6月新品",
+      "status": "已結束",
+      "orders": 16
+    },
+    {
+      "id": "g_rec_3_8_af6be1620f6a",
+      "name": "3/8已購買-骨頭社 通販",
+      "status": "已結束",
+      "orders": 17
+    },
+    {
+      "id": "g_rec_3_8_c61eec5a2269",
+      "name": "3/8已購買-我英 松屋淺草",
+      "status": "已結束",
+      "orders": 10
+    },
+    {
+      "id": "g_rec_4_8_fab9567074c5",
+      "name": "4/8已購買-我英 動物園第一彈",
+      "status": "已結束",
+      "orders": 19
+    },
+    {
+      "id": "g_rec_2_4_2026_24bd1417306a",
+      "name": "2/4已購買-坂本 2026生日卡",
+      "status": "已結束",
+      "orders": 8
+    },
+    {
+      "id": "g_rec_4_3_de7d44bf9a8b",
+      "name": "4/3已購買-可動公仔 第二彈",
+      "status": "已結束",
+      "orders": 16
+    },
+    {
+      "id": "g_rec_3_2_JS_8ec319bd0f42",
+      "name": "3/2已購買-JS 鏈鋸人名場面",
+      "status": "已結束",
+      "orders": 6
+    },
+    {
+      "id": "g_rec_3_28_50b5e9e87eab",
+      "name": "3/28已購買-多聞事後通販 第一彈",
+      "status": "已結束",
+      "orders": 18
+    },
+    {
+      "id": "g_rec_3_15_b5ba5982167c",
+      "name": "3/15已購買-我英睡衣",
+      "status": "已結束",
+      "orders": 5
+    },
+    {
+      "id": "g_rec_3_10_ffc50af9257b",
+      "name": "3/10已購買-我英 動物園系列 第二彈",
+      "status": "已結束",
+      "orders": 4
+    },
+    {
+      "id": "g_rec_3_22_d100830b9ee2",
+      "name": "3/22已購買-銀魂 回眸",
+      "status": "已結束",
+      "orders": 3
+    },
+    {
+      "id": "g_rec_3_29_e5ba1fcdbc72",
+      "name": "3/29已購買-暗殺教室 咖啡廳",
+      "status": "已結束",
+      "orders": 3
+    },
+    {
+      "id": "g_rec_12_11_JS_b10f59afbd93",
+      "name": "12/11-已購買-JS個人 相澤",
+      "status": "已結束",
+      "orders": 5
+    },
+    {
+      "id": "g_rec_2_16_JS_c6100d2a8949",
+      "name": "2/16已購買-JS 個人池 轟/荼/校長",
+      "status": "已結束",
+      "orders": 29
+    },
+    {
+      "id": "g_rec_3_8_5_b59d188e574c",
+      "name": "3/8已購買-我英 5 月新品",
+      "status": "已結束",
+      "orders": 66
+    },
+    {
+      "id": "g_rec_3_12_7f8296f8db81",
+      "name": "3/12已購買-我英 徽章",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_3_2_621fe0f2a6a1",
+      "name": "3/2已購買-銀魂 吉原大炎上 娃娃",
+      "status": "已結束",
+      "orders": 3
+    },
+    {
+      "id": "g_rec_3_1_04ebfd4b72c6",
+      "name": "3/1已購買-我英 厭世娃娃",
+      "status": "已結束",
+      "orders": 20
+    },
+    {
+      "id": "g_rec_3_2_5443be452e23",
+      "name": "3/2已購買-鬼滅狛戀篇",
+      "status": "已結束",
+      "orders": 10
+    },
+    {
+      "id": "g_rec_2_27_14edb2b8c8e6",
+      "name": "2/27已購買-銀魂 雪月風花",
+      "status": "已結束",
+      "orders": 6
+    },
+    {
+      "id": "g_rec_3_2_e539c55ce6af",
+      "name": "3/2已購買-我英 冰淇淋球",
+      "status": "已結束",
+      "orders": 6
+    },
+    {
+      "id": "g_rec_2_27_d94c86af8ff9",
+      "name": "2/27已購買-進擊 遙遙立牌",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_2_27_4dd1b2b6eb59",
+      "name": "2/27已購買-咒術 娃娃",
+      "status": "已結束",
+      "orders": 49
+    },
+    {
+      "id": "g_rec_2_24_e92f8ab3d754",
+      "name": "2/24已購買-我英視覺海報",
+      "status": "已結束",
+      "orders": 18
+    },
+    {
+      "id": "g_rec_3_6_8d93ddccf899",
+      "name": "3/6已購買-鬼滅 絆之軌跡",
+      "status": "已結束",
+      "orders": 6
+    },
+    {
+      "id": "g_rec_2_24_JS_2026_58a7dff8a944",
+      "name": "2/24已購買-JS 2026/06 生日",
+      "status": "已結束",
+      "orders": 1
+    },
+    {
+      "id": "g_rec_2_27_d6aa5407edb3",
+      "name": "2/27已購買-我英 粧美堂",
+      "status": "已結束",
+      "orders": 14
+    },
+    {
+      "id": "g_rec_2_13_Ani_Art_a19f6e7c3929",
+      "name": "2/13已購買-我英 Ani Art",
+      "status": "已結束",
+      "orders": 23
+    },
+    {
+      "id": "g_rec_2_28_Fan_Par_5356631acb6d",
+      "name": "2/28已購買-排少 Fan Park",
+      "status": "已結束",
+      "orders": 10
+    },
+    {
+      "id": "g_rec_2_14_3db7adf66452",
+      "name": "2/14已購買-多聞 安美",
+      "status": "已結束",
+      "orders": 7
+    },
+    {
+      "id": "g_rec_2_16_JS_a6178dfedc13",
+      "name": "2/16已購買-JS境界觸發",
+      "status": "已結束",
+      "orders": 7
+    },
+    {
+      "id": "g_rec_2_14_f4ebf834f2e9",
+      "name": "2/14已購買-多聞 專輯",
+      "status": "已結束",
+      "orders": 3
+    },
+    {
+      "id": "g_rec_1_31_1a22680f1ceb",
+      "name": "1/31已購買-谷美新品",
+      "status": "已結束",
+      "orders": 35
+    },
+    {
+      "id": "g_rec_2_23_10f70926576e",
+      "name": "2/23已購買-坂本 恐龍裝",
+      "status": "已結束",
+      "orders": 11
+    },
+    {
+      "id": "g_rec_2_4_JS_2026_fcdf11c8f9ac",
+      "name": "2/4已購買-JS 2026/5月生日",
+      "status": "已結束",
+      "orders": 3
+    },
+    {
+      "id": "g_rec_2_14_10_2b8a49205c4d",
+      "name": "2/14已購買-我英 10周年",
+      "status": "已結束",
+      "orders": 32
+    },
+    {
+      "id": "g_rec_2_24_5e68eedbc247",
+      "name": "2/24已購買-抬頭公仔",
+      "status": "已結束",
+      "orders": 37
+    },
+    {
+      "id": "g_rec_2_14_Gachiak_475522a6b649",
+      "name": "2/14已購買-Gachiakuta 便服系列",
+      "status": "已結束",
+      "orders": 11
+    },
+    {
+      "id": "g_rec_2_13_9ec74024d94e",
+      "name": "2/13已購買-我英 懸掛系列",
+      "status": "已結束",
+      "orders": 13
+    },
+    {
+      "id": "g_rec_12_28_2026_0_d05fac2fb7a5",
+      "name": "12/28已購買-2026/04 生日受注",
+      "status": "已結束",
+      "orders": 51
+    },
+    {
+      "id": "g_rec_1_25_0f3b8e7a0874",
+      "name": "1/25已購買-我英 視覺系列",
+      "status": "已結束",
+      "orders": 54
+    },
+    {
+      "id": "g_rec_2_6_Palude_8868c75d3dbf",
+      "name": "2/6已購買-我英 Palude",
+      "status": "已結束",
+      "orders": 8
+    },
+    {
+      "id": "g_rec_JSO_1_23_81a25edd7f2c",
+      "name": "JSO 1/23新品",
+      "status": "已登記",
+      "orders": 23
+    },
+    {
+      "id": "g_rec_12_21_JF2026_35ad84c04e75",
+      "name": "12/21已購買-JF2026 先行",
+      "status": "已結束",
+      "orders": 140
+    },
+    {
+      "id": "g_rec_JSO_1_16_4e8979513de8",
+      "name": "JSO 1/16新品",
+      "status": "已登記",
+      "orders": 76
+    },
+    {
+      "id": "g_rec_2_13_197252bf61fb",
+      "name": "2/13已購買-我英 可動壓克力",
+      "status": "已結束",
+      "orders": 8
+    },
+    {
+      "id": "g_rec_1_24_66ff32da2d63",
+      "name": "1/24已購買-天野明展",
+      "status": "已結束",
+      "orders": 11
+    },
+    {
+      "id": "g_rec_12_2_Fukuya_3d2c1455720d",
+      "name": "12/2已購買-Fukuya rirne",
+      "status": "已結束",
+      "orders": 9
+    },
+    {
+      "id": "g_rec_2_10_7df7ff009e18",
+      "name": "2/10已購買-排少 吉祥物趴娃",
+      "status": "已結束",
+      "orders": 9
+    },
+    {
+      "id": "g_rec_1_26_Sweet_f_efcf41657d95",
+      "name": "1/26已購買-坂本日常 Sweet fruit",
+      "status": "已結束",
+      "orders": 8
+    },
+    {
+      "id": "g_rec_2_8_2026_cdf7520956e2",
+      "name": "2/8已購買-鬼滅 2026新年",
+      "status": "已結束",
+      "orders": 20
+    },
+    {
+      "id": "g_rec_2_6_703a4072dad2",
+      "name": "2/6已購買-我英 美式復古 第二彈",
+      "status": "已結束",
+      "orders": 3
+    },
+    {
+      "id": "g_rec_2_7_74fd77c5a6cc",
+      "name": "2/7已購買-多聞 漫畫含特典",
+      "status": "已結束",
+      "orders": 26
+    },
+    {
+      "id": "g_rec_1_20_JF2026_45054d75af71",
+      "name": "1/20已購買-JF2026 TOHO",
+      "status": "已結束",
+      "orders": 85
+    },
+    {
+      "id": "g_rec_1_27_8d22d8f194bd",
+      "name": "1/27已購買-戀愛吧假面天使",
+      "status": "已結束",
+      "orders": 8
+    },
+    {
+      "id": "g_rec_2_9_3718c2b4b9d3",
+      "name": "2/9已購買-我英 保齡球",
+      "status": "已結束",
+      "orders": 9
+    },
+    {
+      "id": "g_rec_1_27_4491419094a4",
+      "name": "1/27已購買-終代末女神 郵局聯名",
+      "status": "已結束",
+      "orders": 65
+    },
+    {
+      "id": "g_rec_1_13_JCS_4c74cdd91600",
+      "name": "1/13已購買-鬼滅JCS限定卡片",
+      "status": "已結束",
+      "orders": 154
+    },
+    {
+      "id": "g_rec_1_21_8_6e5eff960680",
+      "name": "1/21已購買-怪8 暖桌系列",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_1_13_8_Ani_A_47fdfd1c31cb",
+      "name": "1/13已購買-怪獸8號 Ani-Art",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_1_7_711_138c723d6e5b",
+      "name": "1/7已購買-我英711秋季",
+      "status": "已結束",
+      "orders": 24
+    },
+    {
+      "id": "g_rec_1_12_JS_3f388997d45a",
+      "name": "1/12已購買-JS 個人 霍克斯/麗日",
+      "status": "已結束",
+      "orders": 14
+    },
+    {
+      "id": "g_rec_1_8_ae73a72e11da",
+      "name": "1/8已購買-葬送的芙莉蓮",
+      "status": "已結束",
+      "orders": 24
+    },
+    {
+      "id": "g_rec_12_13_TOHO_1_e694c7e24c7f",
+      "name": "12/13已購買-TOHO 10週年",
+      "status": "已結束",
+      "orders": 26
+    },
+    {
+      "id": "g_rec_1_20_JF2026_aa6b90ee599e",
+      "name": "1/20已購買-境界 JF2026 事後通販",
+      "status": "已結束",
+      "orders": 6
+    },
+    {
+      "id": "g_rec_1_19_3_8044250bc350",
+      "name": "1/19已購買-我英 3月新品",
+      "status": "已結束",
+      "orders": 16
+    },
+    {
+      "id": "g_rec_11_21_8_c34aac28c735",
+      "name": "11/21已購買-怪獸8號展",
+      "status": "已結束",
+      "orders": 55
+    },
+    {
+      "id": "g_rec_1_13_b63fb89ea915",
+      "name": "1/13已購買-鬼滅 刀匠插畫集",
+      "status": "已結束",
+      "orders": 7
+    },
+    {
+      "id": "g_rec_1_10_c7f3fbb30437",
+      "name": "1/10已購買-我英 新年初書",
+      "status": "已結束",
+      "orders": 46
+    },
+    {
+      "id": "g_rec_1_10_186ee1d1c51a",
+      "name": "1/10已購買-我英 灑豆子",
+      "status": "已結束",
+      "orders": 27
+    },
+    {
+      "id": "g_rec_1_14_3b7a7620f205",
+      "name": "1/14已購買-我英努努娃第三彈",
+      "status": "已結束",
+      "orders": 37
+    },
+    {
+      "id": "g_rec_1_8_7f961d4a18ab",
+      "name": "1/8已購買-鬼滅 散步系列",
+      "status": "已結束",
+      "orders": 5
+    },
+    {
+      "id": "g_rec_1_8_86_91e0d6c2e89d",
+      "name": "1/8已購買-86不存在的戰役",
+      "status": "已結束",
+      "orders": 14
+    },
+    {
+      "id": "g_rec_1_1_Mega_cat_b3eba4ad0331",
+      "name": "1/1已購買-Mega cat大貓貓",
+      "status": "已結束",
+      "orders": 18
+    },
+    {
+      "id": "g_rec_12_21_JF2026_449fdf98f729",
+      "name": "12/21已購買-JF2026 Chara",
+      "status": "已結束",
+      "orders": 19
+    },
+    {
+      "id": "g_rec_12_5_JSO_d98d4e364f9d",
+      "name": "12/5已購買-JSO 個人立牌",
+      "status": "已結束",
+      "orders": 27
+    },
+    {
+      "id": "g_rec_12_22_cospa_a5ce0af01ecc",
+      "name": "12/22已購買-我英 cospa新品",
+      "status": "已結束",
+      "orders": 11
+    },
+    {
+      "id": "g_rec_12_19_Gachia_658f16060897",
+      "name": "12/19已購買-Gachiakuta 2月新品",
+      "status": "已結束",
+      "orders": 10
+    },
+    {
+      "id": "g_rec_12_11_TOHO_c03b18496f68",
+      "name": "12/11已購買-TOHO 代購",
+      "status": "已結束",
+      "orders": 36
+    },
+    {
+      "id": "g_rec_12_9_PLAY_NE_06639fcb0216",
+      "name": "12/9已購買-我英 PLAY NESTA",
+      "status": "已結束",
+      "orders": 21
+    },
+    {
+      "id": "g_rec_12_6_13cfc04c5fed",
+      "name": "12/6已購買-我英超大抱枕",
+      "status": "已結束",
+      "orders": 1
+    },
+    {
+      "id": "g_rec_12_2_cc9e169b7faf",
+      "name": "12/2已購買-我英洋芋片",
+      "status": "已結束",
+      "orders": 8
+    },
+    {
+      "id": "g_rec_12_17_90ae0ab73c43",
+      "name": "12/17已購買-極樂街",
+      "status": "已結束",
+      "orders": 4
+    },
+    {
+      "id": "g_rec_11_7_3abce6a748d7",
+      "name": "11/7已購買-鏈鋸人 黑色波奇塔",
+      "status": "已結束",
+      "orders": 14
+    },
+    {
+      "id": "g_rec_12_30_Gigo_d2cd8a18c7b2",
+      "name": "12/30已購買-Gigo應募",
+      "status": "已結束",
+      "orders": 5
+    },
+    {
+      "id": "g_rec_12_6_21a169b8bc72",
+      "name": "12/6已購買-暗殺教室",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_12_17_9e18c9ea82fb",
+      "name": "12/17已購買-敵聯娃娃",
+      "status": "已結束",
+      "orders": 3
+    },
+    {
+      "id": "g_rec_11_30_Dignuf_a0f14ebad71a",
+      "name": "11/30已購買-進巨 Dignufied",
+      "status": "已結束",
+      "orders": 11
+    },
+    {
+      "id": "g_rec_11_27_3dbdef7c259a",
+      "name": "11/27已購買-我英 杯子蛋糕娃娃",
+      "status": "已結束",
+      "orders": 17
+    },
+    {
+      "id": "g_rec_11_23_PIGG_p_ba1769d6d9f7",
+      "name": "11/23已購買-我英 PIGG party+蘑菇",
+      "status": "已結束",
+      "orders": 21
+    },
+    {
+      "id": "g_rec_12_6_AGF2025_a08d57c41de4",
+      "name": "12/6 已購買-鬼滅 AGF2025(幽浮站)",
+      "status": "已結束",
+      "orders": 8
+    },
+    {
+      "id": "g_rec_12_1_cfaa107b6409",
+      "name": "12/1已購買-鬼滅 百景",
+      "status": "已結束",
+      "orders": 20
+    },
+    {
+      "id": "g_rec_11_12_dae3f90a96fc",
+      "name": "11/12已購買-鏈鋸人 小娃",
+      "status": "已結束",
+      "orders": 6
+    },
+    {
+      "id": "g_rec_11_17_Amnibu_168c4268aee8",
+      "name": "11/17已購買-鬼滅 Amnibus",
+      "status": "已結束",
+      "orders": 56
+    },
+    {
+      "id": "g_rec_11_29_9486c325219e",
+      "name": "11/29已購買-銀魂 吉原大炎上",
+      "status": "已結束",
+      "orders": 7
+    },
+    {
+      "id": "g_rec_11_19_3f903e4677f4",
+      "name": "11/19已購買-火影、咒術生日卡",
+      "status": "已結束",
+      "orders": 9
+    },
+    {
+      "id": "g_rec_11_15_CD_2bceb07401ad",
+      "name": "11/15已購買-我英CD",
+      "status": "已結束",
+      "orders": 3
+    },
+    {
+      "id": "g_rec_11_11_0dbb33d2034d",
+      "name": "11/11已購買-海賊王生日卡",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_11_18_8fccef96baa0",
+      "name": "11/18已購買-晨曦公主",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_11_10_fukuya_b5ac529bc2fe",
+      "name": "11/10已購買-fukuya 鬼滅 受注",
+      "status": "已結束",
+      "orders": 8
+    },
+    {
+      "id": "g_rec_11_22_912a7cffb419",
+      "name": "11/22已購買-我英 極樂湯",
+      "status": "已結束",
+      "orders": 11
+    },
+    {
+      "id": "g_rec_11_8_f9d5cd622821",
+      "name": "11/8已購買-史萊姆一番賞",
+      "status": "已結束",
+      "orders": 16
+    },
+    {
+      "id": "g_rec_11_6_58c67b513eea",
+      "name": "11/6已購買-我英 蒸氣龐克",
+      "status": "已結束",
+      "orders": 16
+    },
+    {
+      "id": "g_rec_11_9_43d2f4bc538d",
+      "name": "11/9已購買-鬼滅回憶錄",
+      "status": "已結束",
+      "orders": 4
+    },
+    {
+      "id": "g_rec_11_17_JS_2ca824a772b9",
+      "name": "11/17已購買-JS個人池 牛仔/波動",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_11_17_AGF202_8a637976a6d3",
+      "name": "11/17已購買-鬼滅 AGF2025(aniplex)",
+      "status": "已結束",
+      "orders": 28
+    },
+    {
+      "id": "g_rec_11_6_12_9a9834c98b6b",
+      "name": "11/6已購買-鬼滅12月 新品",
+      "status": "已結束",
+      "orders": 76
+    },
+    {
+      "id": "g_rec_11_13_1fa2b033b4e4",
+      "name": "11/13已購買-鬼滅圓滾滾努努",
+      "status": "已結束",
+      "orders": 9
+    },
+    {
+      "id": "g_rec_10_22_88161efbe277",
+      "name": "10/22已購買-閃電十一人-一番賞",
+      "status": "已結束",
+      "orders": 21
+    },
+    {
+      "id": "g_rec_10_20_b28c95d7b218",
+      "name": "10/20已購買-我英生日卡",
+      "status": "已結束",
+      "orders": 64
+    },
+    {
+      "id": "g_rec_11_17_2_7b1a95bdfeda",
+      "name": "11/17已購買-鬼滅之刃 咖啡廳-2",
+      "status": "已結束",
+      "orders": 56
+    },
+    {
+      "id": "g_rec_10_27_Mofu_Q_bd42c46c951a",
+      "name": "10/27已購買-我英 Mofu坐姿Q版",
+      "status": "已結束",
+      "orders": 17
+    },
+    {
+      "id": "g_rec_11_10_138c925e9725",
+      "name": "11/10已購買-鬼滅 萬聖節",
+      "status": "已結束",
+      "orders": 17
+    },
+    {
+      "id": "g_rec_11_6_83845e3ed9de",
+      "name": "11/6已購買-我英 粧美堂",
+      "status": "已結束",
+      "orders": 66
+    },
+    {
+      "id": "g_rec_10_26_mocchi_d319731a751c",
+      "name": "10/26已購買-我英 mocchibi系列",
+      "status": "已結束",
+      "orders": 54
+    },
+    {
+      "id": "g_rec_11_6_3cba2db45b6d",
+      "name": "11/6已購買-排球少年 食玩",
+      "status": "已結束",
+      "orders": 4
+    },
+    {
+      "id": "g_rec_11_5_11_9fe2da584574",
+      "name": "11/5已購買-垃圾人 11月",
+      "status": "已結束",
+      "orders": 6
+    },
+    {
+      "id": "g_rec_10_22_JS_202_3833271168a6",
+      "name": "10/22已購買-JS 2026/2月生日",
+      "status": "已結束",
+      "orders": 26
+    },
+    {
+      "id": "g_rec_10_21_Figuar_dd261b71e5cb",
+      "name": "10/21已購買-爆豪 Figuarts",
+      "status": "已結束",
+      "orders": 9
+    },
+    {
+      "id": "g_rec_11_5_28eb7f565751",
+      "name": "11/5已購買-鬼滅 抬頭娃娃",
+      "status": "已結束",
+      "orders": 17
+    },
+    {
+      "id": "g_rec_11_3_44c540d6797e",
+      "name": "11/3已購買-我英新年系列",
+      "status": "已結束",
+      "orders": 10
+    },
+    {
+      "id": "g_rec_10_17_Fukuya_5426e7b0e294",
+      "name": "10/17-已購買-鬼滅Fukuya",
+      "status": "已結束",
+      "orders": 37
+    },
+    {
+      "id": "g_rec_10_21_885ee403bb28",
+      "name": "10/21已購買-惡靈剋星 努努娃",
+      "status": "已結束",
+      "orders": 10
+    },
+    {
+      "id": "g_rec_10_18_d78c9d24587b",
+      "name": "10/18已購買-鬼滅 坐姿/敷巾",
+      "status": "已結束",
+      "orders": 8
+    },
+    {
+      "id": "g_rec_10_18_ec6d727296c8",
+      "name": "10/18已購買-我英 冰淇淋系列",
+      "status": "已結束",
+      "orders": 15
+    },
+    {
+      "id": "g_rec_10_17_1377e6f33be4",
+      "name": "10/17已購買-我英 手錶",
+      "status": "已結束",
+      "orders": 4
+    },
+    {
+      "id": "g_rec_10_17_75d25f3fdc01",
+      "name": "10/17已購買-鬼滅之刃 築地銀章魚",
+      "status": "已結束",
+      "orders": 3
+    },
+    {
+      "id": "g_rec_10_16_12_551cbeeec133",
+      "name": "10/16已購買-鬼滅 12月新品",
+      "status": "已結束",
+      "orders": 36
+    },
+    {
+      "id": "g_rec_10_15_bd34b59a307a",
+      "name": "10/15已購買-我英/排少 迷你站立娃娃",
+      "status": "已結束",
+      "orders": 22
+    },
+    {
+      "id": "g_rec_10_14_21dc6afb6908",
+      "name": "10/14已購買-鬼滅 二次元之森",
+      "status": "已結束",
+      "orders": 26
+    },
+    {
+      "id": "g_rec_10_18_Thank_9e760fcd67cc",
+      "name": "10/18已購買-Thank you mart 排少",
+      "status": "已結束",
+      "orders": 14
+    },
+    {
+      "id": "g_rec_10_18_touch_02111b1e412c",
+      "name": "10/18已購買-排少 touch",
+      "status": "已結束",
+      "orders": 17
+    },
+    {
+      "id": "g_rec_10_17_7d8c3b3e67d1",
+      "name": "10/17已購買-我英 搖搖立牌",
+      "status": "已結束",
+      "orders": 43
+    },
+    {
+      "id": "g_rec_10_17_34767d05a67a",
+      "name": "10/17已購買-膽大黨 搖搖立牌",
+      "status": "已結束",
+      "orders": 16
+    },
+    {
+      "id": "g_rec_10_14_127ed36fb53c",
+      "name": "10/14已購買-鬼滅耳機",
+      "status": "已結束",
+      "orders": 1
+    },
+    {
+      "id": "g_rec_10_12_372c78dec301",
+      "name": "10/12已購買-鬼滅拆信刀",
+      "status": "已結束",
+      "orders": 37
+    },
+    {
+      "id": "g_rec_10_19_1_d2b0eddf7b3a",
+      "name": "10/19已購買-坂本 熊裝娃娃-1",
+      "status": "已結束",
+      "orders": 57
+    },
+    {
+      "id": "g_rec_10_14_cf3842180386",
+      "name": "10/14已購買-銀魂貓貓",
+      "status": "已結束",
+      "orders": 1
+    },
+    {
+      "id": "g_rec_10_10_chibi_5710e1bef097",
+      "name": "10/10已購買-鬼滅 chibi",
+      "status": "已結束",
+      "orders": 30
+    },
+    {
+      "id": "g_rec_10_8_Given_187fda875bc5",
+      "name": "10/8已購買-Given 同人",
+      "status": "已結束",
+      "orders": 18
+    },
+    {
+      "id": "g_rec_10_8_earth_1ae471bff5ab",
+      "name": "10/8已購買-我英 earth衣服",
+      "status": "已結束",
+      "orders": 33
+    },
+    {
+      "id": "g_rec_10_5_aniplex_4e8edd037c8a",
+      "name": "10/5已購買-aniplex 京都展",
+      "status": "已結束",
+      "orders": 28
+    },
+    {
+      "id": "g_rec_10_5_TOHO_84028c0092ea",
+      "name": "10/5已購買-TOHO 排球少年",
+      "status": "已結束",
+      "orders": 7
+    },
+    {
+      "id": "g_rec_10_5_mochoch_c8489e69a2c6",
+      "name": "10/5已購買-我英第七季周邊/我英 聖誕節mochocho",
+      "status": "已結束",
+      "orders": 14
+    },
+    {
+      "id": "g_rec_10_3_b0cf527f381a",
+      "name": "10/3 已購買-我英 聖誕 爆/牛/紙",
+      "status": "已結束",
+      "orders": 8
+    },
+    {
+      "id": "g_rec_10_3_af94ce7d4458",
+      "name": "10/3已購買-我英 聖誕節系列",
+      "status": "已結束",
+      "orders": 77
+    },
+    {
+      "id": "g_rec_10_3_JCS_d307a26432d3",
+      "name": "10/3已購買-我英伸手JCS",
+      "status": "已結束",
+      "orders": 79
+    },
+    {
+      "id": "g_rec_9_30_2026_01_fce43fd49c63",
+      "name": "9/30已購買-2026/01 jump",
+      "status": "已結束",
+      "orders": 33
+    },
+    {
+      "id": "g_rec_9_28_1_a29bb9743581",
+      "name": "9/28已購買-鬼滅之刃 咖啡廳-1",
+      "status": "已結束",
+      "orders": 7
+    },
+    {
+      "id": "g_rec_9_25_M_e2b03c25a789",
+      "name": "9/25已購買-我英M%",
+      "status": "已結束",
+      "orders": 90
+    },
+    {
+      "id": "g_rec_9_18_Toho_efd880aaefdb",
+      "name": "9/18已購買Toho 補貨",
+      "status": "已結束",
+      "orders": 50
+    },
+    {
+      "id": "g_rec_9_21_Ufotabl_a36c80351463",
+      "name": "9/21已購買-鬼滅Ufotable",
+      "status": "已結束",
+      "orders": 200
+    },
+    {
+      "id": "g_rec_9_21_ANIPLEX_3bb3b99ca555",
+      "name": "9/21已購買-鬼滅ANIPLEX",
+      "status": "已結束",
+      "orders": 47
+    },
+    {
+      "id": "g_rec_9_14_466006ca8e37",
+      "name": "9/14已購買-鬼滅全集中",
+      "status": "已結束",
+      "orders": 276
+    },
+    {
+      "id": "g_rec_9_21_Sukajan_bf515edcaf8b",
+      "name": "9/21已購買-我英Sukajan",
+      "status": "已結束",
+      "orders": 64
+    },
+    {
+      "id": "g_rec_9_16_JS_62fcf59cb10a",
+      "name": "9/16已購買-JS個人池",
+      "status": "已結束",
+      "orders": 1
+    },
+    {
+      "id": "g_rec_9_9_29_7b960eccc825",
+      "name": "9/9已購買-我英 再販系列29款",
+      "status": "已結束",
+      "orders": 89
+    },
+    {
+      "id": "g_rec_9_4_f191817a1e72",
+      "name": "9/4已購買-鬼滅 硬卡套",
+      "status": "已結束",
+      "orders": 19
+    },
+    {
+      "id": "g_rec_8_31_b52d1f98e8d8",
+      "name": "8/31 已購買-我英 美式復古",
+      "status": "已結束",
+      "orders": 11
+    },
+    {
+      "id": "g_rec_8_23_JS_sv_e3703dcd8ba1",
+      "name": "8/23已購買-JS排球少年sv聯賽",
+      "status": "已結束",
+      "orders": 5
+    },
+    {
+      "id": "g_rec_8_24_39d1575f3987",
+      "name": "8/24已購買-我英 玩水系列",
+      "status": "已結束",
+      "orders": 4
+    },
+    {
+      "id": "g_rec_8_23_e7596380bf44",
+      "name": "8/23已購買-我英 動物抱枕",
+      "status": "已結束",
+      "orders": 23
+    },
+    {
+      "id": "g_rec_8_23_5ce18d2ad3e8",
+      "name": "8/23已購買-我英 可動娃娃",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_8_19_5280ada1f04d",
+      "name": "8/19已購買-我英坐姿系列",
+      "status": "已結束",
+      "orders": 61
+    },
+    {
+      "id": "g_rec_8_19_696d70f765fb",
+      "name": "8/19已購買-我英寶寶娃",
+      "status": "已結束",
+      "orders": 11
+    },
+    {
+      "id": "g_rec_8_19_4e96f9dd399d",
+      "name": "8/19已購買-我英 豆眼公仔",
+      "status": "已結束",
+      "orders": 10
+    },
+    {
+      "id": "g_rec_8_19_c0f07c7668c5",
+      "name": "8/19已購買-我英水彩畫",
+      "status": "已結束",
+      "orders": 5
+    },
+    {
+      "id": "g_rec_8_12_Final_S_57299c330e6b",
+      "name": "8/12已購買-我英 Final Season",
+      "status": "已結束",
+      "orders": 9
+    },
+    {
+      "id": "g_rec_8_10_efa6cf86349d",
+      "name": "8/10已購買-我英 攜帶小公仔",
+      "status": "已結束",
+      "orders": 2
+    },
+    {
+      "id": "g_rec_8_10_JCS_589422dfb73b",
+      "name": "8/10已購買-JCS 我英個人池",
+      "status": "已結束",
+      "orders": 5
+    },
+    {
+      "id": "g_rec_8_4_752b4bfd5018",
+      "name": "8/4已購買-我英 厭世娃娃",
+      "status": "已結束",
+      "orders": 4
+    },
+    {
+      "id": "g_rec_8_4_7721b53520d8",
+      "name": "8/4已購買-我英 動物裝吊飾",
+      "status": "已結束",
+      "orders": 9
+    },
+    {
+      "id": "g_rec_7_31_04b2a788a55a",
+      "name": "7/31已購買-柯南一番賞",
+      "status": "已結束",
+      "orders": 6
+    },
+    {
+      "id": "g_rec_7_27_4b5dc1d0331a",
+      "name": "7/27已購買-我英動物氣球",
+      "status": "已結束",
+      "orders": 21
+    },
+    {
+      "id": "g_rec_7_26_Jump_GI_635a951172cc",
+      "name": "7/26已購買-Jump GIGA 雜誌",
+      "status": "已結束",
+      "orders": 20
+    },
+    {
+      "id": "g_rec_8_4_651f822818c7",
+      "name": "8/4已購買-發光卡夾",
+      "status": "已結束",
+      "orders": 39
+    },
+    {
+      "id": "g_rec_7_18_7a814e982df9",
+      "name": "7/18已購買-光逝去的夏天",
+      "status": "已結束",
+      "orders": 4
+    },
+    {
+      "id": "g_rec_7_21_7a717161f364",
+      "name": "7/21已購買-我英甜甜圈",
+      "status": "已結束",
+      "orders": 15
+    },
+    {
+      "id": "g_rec_7_13_9035a8903c93",
+      "name": "7/13購買-我英 紅衣系列",
+      "status": "已登記",
+      "orders": 41
+    },
+    {
+      "id": "g_rec_5_30_fdbbe8b299e1",
+      "name": "5/30已購買-進擊巨人-郵局",
+      "status": "已結束",
+      "orders": 5
+    }
+  ]
+}

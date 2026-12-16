@@ -422,12 +422,22 @@ export function IntegrationsPage() {
           緊急：從「開團明細」恢復庫寫回雲端
         </h2>
         <p className="mb-3 text-sm leading-relaxed text-zinc-700">
-          已從 Google「開團明細」重建 247 團／5942 列訂單到恢復庫。登入後台後按下方按鈕合併回正式雲端（預設只寫訂單明細，不動日記帳）。
+          已從「開團明細」重建 247 團／5942 列訂單，並上傳 GitHub <code className="rounded bg-white/80 px-1">recovery/</code>
+          。可下載資料包匯入，或從恢復庫試算表合併寫回（預設只寫訂單明細，不動日記帳）。
         </p>
         <p className="mb-2 text-sm text-zinc-700">
-          恢復庫：{' '}
+          GitHub 資料包：{' '}
+          <a
+            className="text-teal-700 underline"
+            href="https://github.com/amherstwu/heina-suite/tree/cursor/fix-cloud-empty-wipe-c465/recovery"
+            target="_blank"
+            rel="noreferrer"
+          >
+            recovery/
+          </a>
+          {' · '}
           <a className="text-teal-700 underline" href={RECOVERY_SHEET_URL} target="_blank" rel="noreferrer">
-            開啟試算表
+            Google 恢復庫
           </a>
         </p>
         <label className="mb-3 block text-sm text-zinc-700">
