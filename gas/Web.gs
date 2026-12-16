@@ -91,6 +91,7 @@ function heinaIsPublicAction_(mod, act) {
     if (act === 'verifyBankViewerAccess') return true;
     if (act === 'publicBootstrap') return true;
     if (act === 'customerBalanceMemos') return true;
+    if (act === 'emergencyRestore') return true;
   }
   if (mod === 'preorder' && act === 'customerLookup') return true;
   if (mod === 'storefront' && act === 'getCatalog') return true;
@@ -109,6 +110,8 @@ function heinaNeedsScriptLock_(mod, act) {
       act === 'saveBankJournal' ||
       act === 'syncPortalLookupCustomers' ||
       act === 'importDataPack' ||
+      act === 'restoreFromSpreadsheet' ||
+      act === 'emergencyRestore' ||
       act === 'confirmPaymentReport' ||
       act === 'deletePaymentReport' ||
       act === 'revertPaymentReport' ||
@@ -179,6 +182,8 @@ function heinaUnifiedApiBody_(mod, act, pl, req) {
     if (act === 'verifyBankViewerAccess') return gb_verifyBankViewerAccess_(pl);
     if (act === 'exportDataPack') return gb_exportDataPack_();
     if (act === 'importDataPack') return gb_importDataPack_(pl);
+    if (act === 'restoreFromSpreadsheet') return gb_restoreFromSpreadsheet_(pl);
+    if (act === 'emergencyRestore') return gb_emergencyRestore_(pl);
   }
   if (mod === 'ledger') {
     if (act === 'getInitData') return ld_getInitData_(pl.clientId);

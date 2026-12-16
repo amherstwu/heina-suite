@@ -53,6 +53,9 @@ export function IntegrationsPage() {
   const [packPreview, setPackPreview] = useState<string>('')
   const [recoverBusy, setRecoverBusy] = useState(false)
   const [recoverMsg, setRecoverMsg] = useState('')
+  const RECOVERY_SHEET_ID = '1Q9B0A0X9N6QrPoe4ygeA1MVlJICOd7Y-yPjVl3vAlu0'
+  const RECOVERY_SHEET_URL = `https://docs.google.com/spreadsheets/d/${RECOVERY_SHEET_ID}/edit`
+  const [recoverySheetId, setRecoverySheetId] = useState(RECOVERY_SHEET_ID)
 
   useEffect(() => {
     if (!registerGroupId && s.groups[0]?.id) setRegisterGroupId(s.groups[0].id)
@@ -70,6 +73,76 @@ export function IntegrationsPage() {
 
   const defaultGroup = s.groups[0]?.id
   const img = 'https://picsum.photos/seed/import/200/200'
+
+  async function restoreFromRecoverySpreadsheet(mode: 'merge' | 'replace' = 'merge') {
+    const id = recoverySheetId.trim()
+    if (!id) {
+      addToast('請填寫恢復庫試算表 ID', 'err')
+      return
+    }
+    const ok = window.confirm(
+      mode === 'replace'
+        ? `確定以覆蓋模式，從恢復庫寫入雲端「訂單明細」？\n來源：${id}`
+        : `確定以合併模式，從恢復庫寫入雲端「訂單明細」（不改日記帳）？\n來源：${id}`,
+    )
+    if (!ok) return
+    setRecoverBusy(true)
+    setRecoverMsg('從恢復庫匯入…')
+    try {
+      const res = await api.call<{ ok: boolean; message?: string; counts?: { orderRows?: number } }>({
+        module: 'groupbuy',
+        action: 'restoreFromSpreadsheet',
+        payload: { spreadsheetId: id, mode, sheets: ['訂單明細'] },
+      })
+      if (!res.ok) {
+        addToast(res.message || '還原失敗', 'err')
+        setRecoverMsg(res.message || '還原失敗')
+        return
+      }
+      const msg = res.message || `已匯入 ${res.counts?.orderRows ?? '?'} 列訂單`
+      setRecoverMsg(msg)
+      addToast(msg, 'ok')
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : '還原失敗'
+      setRecoverMsg(msg)
+      addToast(msg, 'err')
+    } finally {
+      setRecoverBusy(false)
+    }
+  }
+
+  async function runEmergencyRestore() {
+    const ok = window.confirm(
+      '僅在雲端團務幾乎被清空時使用。將合併寫入恢復庫的訂單明細（不改日記帳）。確定執行？',
+    )
+    if (!ok) return
+    setRecoverBusy(true)
+    setRecoverMsg('緊急還原中…')
+    try {
+      const res = await api.call<{ ok: boolean; message?: string; counts?: { orderRows?: number } }>({
+        module: 'groupbuy',
+        action: 'emergencyRestore',
+        payload: {
+          confirm: 'RESTORE_FROM_KAITO_20261216',
+          spreadsheetId: recoverySheetId.trim() || RECOVERY_SHEET_ID,
+        },
+      })
+      if (!res.ok) {
+        addToast(res.message || '緊急還原失敗', 'err')
+        setRecoverMsg(res.message || '緊急還原失敗')
+        return
+      }
+      const msg = res.message || `緊急還原完成（${res.counts?.orderRows ?? '?'} 列）`
+      setRecoverMsg(msg)
+      addToast(msg, 'ok')
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : '緊急還原失敗'
+      setRecoverMsg(msg)
+      addToast(msg, 'err')
+    } finally {
+      setRecoverBusy(false)
+    }
+  }
 
   async function restoreGroupsFromLocalMirror() {
     const recovered = recoverGroupsFromDaigouState({
@@ -343,14 +416,47 @@ export function IntegrationsPage() {
         }
       />
 
+      <Card className="!mb-6 !border-rose-200 !bg-rose-50/50 !p-5">
+        <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-zinc-900">
+          <ShieldAlert className="h-5 w-5 text-rose-700" />
+          緊急：從「開團明細」恢復庫寫回雲端
+        </h2>
+        <p className="mb-3 text-sm leading-relaxed text-zinc-700">
+          已從 Google「開團明細」重建 247 團／5942 列訂單到恢復庫。登入後台後按下方按鈕合併回正式雲端（預設只寫訂單明細，不動日記帳）。
+        </p>
+        <p className="mb-2 text-sm text-zinc-700">
+          恢復庫：{' '}
+          <a className="text-teal-700 underline" href={RECOVERY_SHEET_URL} target="_blank" rel="noreferrer">
+            開啟試算表
+          </a>
+        </p>
+        <label className="mb-3 block text-sm text-zinc-700">
+          試算表 ID
+          <input
+            className="mt-1 w-full rounded-lg border border-zinc-200 px-3 py-2 font-mono text-xs"
+            value={recoverySheetId}
+            onChange={(e) => setRecoverySheetId(e.target.value)}
+          />
+        </label>
+        <div className="mb-4 flex flex-wrap gap-2">
+          <Btn disabled={recoverBusy} onClick={() => void restoreFromRecoverySpreadsheet('merge')}>
+            <Upload className="h-4 w-4" />
+            {recoverBusy ? '還原中…' : '合併寫入雲端訂單'}
+          </Btn>
+          <Btn disabled={recoverBusy} onClick={() => void runEmergencyRestore()}>
+            <ShieldAlert className="h-4 w-4" />
+            一鍵緊急還原（需新版 Code.gs）
+          </Btn>
+        </div>
+      </Card>
+
       <Card className="!mb-6 !p-5 border-amber-200 bg-amber-50/40">
         <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-zinc-900">
           <RotateCcw className="h-5 w-5 text-amber-700" />
-          緊急：從本機客單還原雲端團務
+          備援：從本機客單還原雲端團務
         </h2>
         <p className="mb-3 text-sm leading-relaxed text-zinc-700">
-          若雲端「訂單明細」被清空、但這台裝置營運總覽仍顯示待收訂金／尾款，可用本機鏡像重建團務並合併回雲端（不改銀行日記帳）。
-          優先仍建議先用 Google 試算表版本紀錄還原；此工具是備援。
+          若這台裝置營運總覽仍顯示待收訂金／尾款，可用本機鏡像重建團務並合併回雲端（不改銀行日記帳）。
         </p>
         <p className="mb-3 text-sm text-zinc-700">
           本機可還原：

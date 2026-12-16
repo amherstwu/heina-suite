@@ -1198,6 +1198,109 @@ function gb_importDataPack_(pl) {
   };
 }
 
+/**
+ * Copy 訂單明細／銀行日記帳／系統設定 from another spreadsheet the script can open.
+ * Used to restore after an empty wipe from the prepared recovery workbook.
+ * @param {{ spreadsheetId?: string, mode?: string, sheets?: string[] }} pl
+ * @return {{ ok: boolean, message: string, counts?: Object }}
+ */
+function gb_restoreFromSpreadsheet_(pl) {
+  var sourceId = pl && pl.spreadsheetId ? String(pl.spreadsheetId).trim() : '';
+  if (!sourceId) return { ok: false, message: '缺少 spreadsheetId' };
+  var source;
+  try {
+    source = SpreadsheetApp.openById(sourceId);
+  } catch (eOpen) {
+    return {
+      ok: false,
+      message: '無法開啟恢復試算表（請確認已分享給 Apps Script 執行身分）：' + (eOpen && eOpen.message ? eOpen.message : eOpen)
+    };
+  }
+  var orderSrc = source.getSheetByName(GB_SHEET_ORDERS);
+  if (!orderSrc || orderSrc.getLastRow() < 2) {
+    return { ok: false, message: '恢復試算表沒有訂單明細資料' };
+  }
+  var pack = {
+    packVersion: 1,
+    exportedAt: new Date().toISOString(),
+    source: 'restoreFromSpreadsheet',
+    orderRows: gb_sheetToAoa_(orderSrc),
+    journalRows: gb_sheetToAoa_(source.getSheetByName(GB_SHEET_JOURNAL)),
+    settingsRows: gb_sheetToAoa_(source.getSheetByName(GB_SHEET_SETTINGS))
+  };
+  var mode = pl && pl.mode === 'replace' ? 'replace' : 'merge';
+  var sheets = pl && pl.sheets && pl.sheets.length ? pl.sheets : [GB_SHEET_ORDERS];
+  // Default: restore orders only so intact 銀行日記帳 is not overwritten.
+  var result = gb_importDataPack_({ mode: mode, pack: pack, sheets: sheets });
+  try {
+    if (typeof shub_log_ === 'function') {
+      shub_log_(
+        'recovery',
+        'restoreFromSpreadsheet',
+        sourceId,
+        JSON.stringify(result.counts || {}),
+        mode
+      );
+    }
+  } catch (eLog) {}
+  if (result && result.ok) {
+    result.message =
+      (mode === 'replace' ? '已從恢復庫覆蓋匯入' : '已從恢復庫合併匯入') +
+      '（來源 ' +
+      source.getName() +
+      '）';
+    result.sourceSpreadsheetId = sourceId;
+  }
+  return result;
+}
+
+/**
+ * One-shot public disaster restore when cloud groups were wiped.
+ * Requires confirm phrase; refuses if more than a handful of groups remain
+ * or if already marked done in 系統設定.
+ * @param {{ confirm?: string, spreadsheetId?: string }} pl
+ */
+function gb_emergencyRestore_(pl) {
+  var CONFIRM = 'RESTORE_FROM_KAITO_20261216';
+  var DEFAULT_ID = '1Q9B0A0X9N6QrPoe4ygeA1MVlJICOd7Y-yPjVl3vAlu0';
+  if (!pl || String(pl.confirm || '') !== CONFIRM) {
+    return { ok: false, message: '確認碼不正確' };
+  }
+  gb_initSheets_();
+  var settingsSheet = SpreadsheetApp.getActive().getSheetByName(GB_SHEET_SETTINGS);
+  var settings = {};
+  var sLast = settingsSheet.getLastRow();
+  if (sLast >= 2) {
+    var sRows = settingsSheet.getRange(2, 1, sLast, 2).getValues();
+    for (var si = 0; si < sRows.length; si++) {
+      if (sRows[si][0]) settings[String(sRows[si][0])] = sRows[si][1];
+    }
+  }
+  if (String(settings.emergencyRestoreDone || '') === '1') {
+    return { ok: false, message: '緊急還原已執行過，請改用管理員「從恢復庫匯入」' };
+  }
+  var live = gb_fetchAllData_();
+  var liveCount = (live.groups || []).length;
+  if (liveCount > 10) {
+    return {
+      ok: false,
+      message: '雲端仍有 ' + liveCount + ' 團，拒絕自動覆蓋。請登入後台用合併匯入。'
+    };
+  }
+  var sourceId = pl.spreadsheetId ? String(pl.spreadsheetId).trim() : DEFAULT_ID;
+  var result = gb_restoreFromSpreadsheet_({
+    spreadsheetId: sourceId,
+    mode: 'merge',
+    sheets: [GB_SHEET_ORDERS]
+  });
+  if (result && result.ok) {
+    gb_upsertSetting_(settingsSheet, 'emergencyRestoreDone', '1');
+    gb_upsertSetting_(settingsSheet, 'emergencyRestoreAt', new Date().toISOString());
+    gb_upsertSetting_(settingsSheet, 'emergencyRestoreSource', sourceId);
+  }
+  return result;
+}
+
 function gb_findPortalLookupCustomer_(name, list) {
   var q = String(name || '').trim();
   if (!q) return null;
